@@ -1,5 +1,4 @@
-package users;
+package user;
 
 public class User {
-
 }
