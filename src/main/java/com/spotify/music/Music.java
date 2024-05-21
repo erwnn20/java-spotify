@@ -1,0 +1,37 @@
+package com.spotify.music;
+
+import java.util.Date;
+
+public class Music extends Listen
+{
+    private String album;
+
+
+    public Music(String title, String artist, String album, String genre, int length, int nbrListeners, Date date)
+    {
+        super(title, artist, genre, length, nbrListeners, date);
+
+        this.album = album;
+    }
+
+
+    public String getAlbum()
+    {
+        return album;
+    }
+
+    public void setAlbum(String newAlbum)
+    {
+        this.album = newAlbum;
+    }
+
+
+
+    @Override
+    public void play(){
+        System.out.println("You are listening: " + getTitle() + "\nWrote by: " + getArtist() + "\nThis music is in this album: " + getAlbum() + "\nGenre: " + getGenre() + "\nThe music duration is: " + getLength() + "\nNbr listeners: " + getNbrListeners() + "\n");
+        setNbrListeners(getNbrListeners()+1);
+    }
+
+
+}
