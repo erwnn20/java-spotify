@@ -7,7 +7,7 @@ import com.spotify.music.Podcast;
 
 import java.util.ArrayList;
 
-public abstract class User {
+abstract class User {
     protected String userName;
     protected String email;
     protected String password;
@@ -15,8 +15,6 @@ public abstract class User {
     protected ArrayList<Music> musicLike;
     protected ArrayList<Album> AlbumLike;
     protected ArrayList<Podcast> PodcastLike;
-
-
 
     public User(String userName, String email, String password, ArrayList<Music> musicLike, ArrayList<Album> albumLike, ArrayList<Podcast> podcastLike) {
         this.userName = userName;
@@ -26,27 +24,6 @@ public abstract class User {
         this.AlbumLike = albumLike;
         this.PodcastLike = podcastLike;
     }
-
-    public void addMusicLike(Music musicLike) {
-        this.musicLike.add(musicLike);
-    }
-    public void addAlbumLike(Album albumLike) {
-        this.AlbumLike.add(albumLike);
-    }
-    public void addPodcastLike(Podcast podcastLike) {
-        this.PodcastLike.add(podcastLike);
-    }
-
-    public void removeMusicLike(Music musicLike) {
-        this.musicLike.remove(musicLike);
-    }
-    public void removeAlbumLike(Album albumLike) {
-        this.AlbumLike.remove(albumLike);
-    }
-    public void removePodcastLike(Podcast podcastLike) {
-        this.PodcastLike.remove(podcastLike);
-    }
-
 
     public String getUserName() {
         return userName;
@@ -76,5 +53,26 @@ public abstract class User {
         return PodcastLike;
     }
 
+    //
+
+    public void addMusicLike(Music musicLike) {
+        this.musicLike.add(musicLike);
+    }
+    public void addAlbumLike(Album albumLike) {
+        this.AlbumLike.add(albumLike);
+    }
+    public void addPodcastLike(Podcast podcastLike) {
+        this.PodcastLike.add(podcastLike);
+    }
+
+    public void removeMusicLike(Music musicLike) {
+        this.musicLike.remove(musicLike);
+    }
+    public void removeAlbumLike(Album albumLike) {
+        this.AlbumLike.remove(albumLike);
+    }
+    public void removePodcastLike(Podcast podcastLike) {
+        this.PodcastLike.remove(podcastLike);
+    }
 
 }

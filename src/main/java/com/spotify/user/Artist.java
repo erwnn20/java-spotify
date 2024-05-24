@@ -7,9 +7,8 @@ import com.spotify.music.Podcast;
 import java.util.ArrayList;
 
 public class Artist extends User {
-
-
     public Artist(String name, String email, String password, ArrayList<Music> musicLike, ArrayList<Album> albumLike, ArrayList<Podcast> podcastLike) {
         super(name, email, password, musicLike, albumLike, podcastLike);
     }
+
 }
