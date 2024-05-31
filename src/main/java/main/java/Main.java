@@ -1,19 +1,19 @@
 package main.java;
 
+import com.spotify.music.Album;
 import com.spotify.music.Music;
+import com.spotify.music.MusicalGenre;
+import com.spotify.music.Playlist;
+import com.spotify.user.Admin;
+import com.spotify.user.Artist;
+import com.spotify.user.User;
 
-import java.util.Date;
+import java.time.LocalDate;
+import java.util.*;
 
 
-public class main {
+public class Main {
     public static void main(String[] args) {
-        Music music = new Music("Chihiro", "Billie Eilish", "HIT ME HARD AND SOFT", "POP", 303, 608_710, new Date(2024, 5, 17));
-        music.play();
-
-
-
-        //Music music2 = new Music("Chihiro", "Billie Eilish", "HIT ME HARD AND SOFT", "POP", 303, 608_710, new Date(2024, 5, 17));
-
-        //Album testAlbum = new Album("HIT ME HARD AND SOFT", "Billie Eilish", music+music2, "POP", 2630, 1_000_000, );
+        
     }
 }

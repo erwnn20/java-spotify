@@ -3,11 +3,12 @@ package com.spotify.user;
 
 import com.spotify.music.Album;
 import com.spotify.music.Music;
+import com.spotify.music.Playlist;
 import com.spotify.music.Podcast;
 
 import java.util.ArrayList;
 
-public abstract class User {
+public abstract class Account {
     protected String userName;
     protected String email;
     protected String password;
@@ -16,7 +17,7 @@ public abstract class User {
     protected ArrayList<Album> AlbumLike;
     protected ArrayList<Podcast> PodcastLike;
 
-    public User(String userName, String email, String password, ArrayList<Music> musicLike, ArrayList<Album> albumLike, ArrayList<Podcast> podcastLike) {
+    public Account(String userName, String email, String password, ArrayList<Music> musicLike, ArrayList<Album> albumLike, ArrayList<Podcast> podcastLike) {
         this.userName = userName;
         this.email = email;
         this.password = password;
@@ -73,6 +74,13 @@ public abstract class User {
     }
     public void removePodcastLike(Podcast podcastLike) {
         this.PodcastLike.remove(podcastLike);
+    }
+
+
+    //*//
+
+    public boolean getRight(Playlist playlist) {
+        return (this.equals(playlist.getOwner()) || playlist.getCollaborators().contains(this) || this instanceof Admin);
     }
 
 }

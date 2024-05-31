@@ -6,6 +6,7 @@ import com.spotify.user.Artist;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.StringJoiner;
 
 public class Music implements Listenable {
     private String title;
@@ -95,17 +96,19 @@ public class Music implements Listenable {
             output.append(artists.get(i));
             if (i < artists.size() - 1) output.append(", ");
         }
+        output.append("\n");
 
         return output.toString();
     }
 
     public String toStringMid() {
         StringBuilder output = new StringBuilder();
-        output.append(title).append(" (").append(album).append(") by ");
+        output.append(title).append(" (").append(album != null ? album.getTitle() : "No album").append(") by ");
         for (int i = 0; i < artists.size(); i++) {
             output.append(artists.get(i));
             if (i < artists.size() - 1) output.append(", ");
         }
+        output.append("\n");
 
         return output.toString();
     }
@@ -118,7 +121,6 @@ public class Music implements Listenable {
             for (Artist artist : artists) {
                 output.append(artist.getUserName()).append(", ");
             }
-            // Remove the trailing comma and space
             output.setLength(output.length() - 2);
         } else {
             output.append("No artists listed");
@@ -135,7 +137,11 @@ public class Music implements Listenable {
 
     @Override
     public void listen(Account executor, boolean random) {
-        System.out.println(executor.getUserName() + " listening : " + title + " (" + ")");
+        StringJoiner joiner = new StringJoiner(", ");
+        for (Account artist : artists) {
+            joiner.add(artist.getUserName());
+        }
+        System.out.println(executor.getUserName() + " listening : " + title + " by " + joiner);
         listeners++;
     }
 }
