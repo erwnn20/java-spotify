@@ -10,6 +10,10 @@ abstract class Listenable {
     protected int nbrListeners;
     protected Date releaseDate;
 
+    public Listenable(){
+
+    }
+
     public Listenable(String title, String artist, String genre, int length, int nbrListeners, Date releaseDate) {
         this.title = title;
         this.artist = artist;

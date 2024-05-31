@@ -5,6 +5,11 @@ import java.util.Date;
 public class Music extends Listenable {
     private String album;
 
+    public Music(){
+
+
+    }
+
     public Music(String title, String artist, String album, String genre, int length, int nbrListeners, Date date) {
         super(title, artist, genre, length, nbrListeners, date);
 

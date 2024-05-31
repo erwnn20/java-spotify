@@ -6,6 +6,10 @@ import java.util.Date;
 public class Album extends Listenable {
     private ArrayList<Music> album;
 
+    public Album(){
+
+    }
+
     public Album(String title, String artist, ArrayList<Music> album, String genre, int length, int nbrListeners, Date releaseDate) {
         super(title, artist, genre, length, nbrListeners, releaseDate);
 

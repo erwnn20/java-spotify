@@ -4,6 +4,10 @@ import java.util.Date;
 
 public class Podcast extends Listenable {
 
+    public Podcast(){
+
+    }
+
     public Podcast(String title, String artist, String genre, int length, int nbrListeners, Date releaseDate) {
         super(title, artist, genre, length, nbrListeners, releaseDate);
     }
