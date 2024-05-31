@@ -14,7 +14,7 @@ public class Main {
 
         final List<User> usersAutomatic = DataBase.readUsers();
         System.out.println(usersAutomatic);
-        
+
 
 
         //Album testAlbum = new Album("HIT ME HARD AND SOFT", "Billie Eilish", music+music2, "POP", 2630, 1_000_000, );
