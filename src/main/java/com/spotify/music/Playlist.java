@@ -245,9 +245,17 @@ public class Playlist implements Listenable {
             System.out.println("Error: " + executor.getName() + " is not allowed to add to this playlist\n");
             return;
         }
+        if (playlist.contains(music)) {
+            System.out.println("Error: " + executor.getName() + " is already added to this playlist\n");
+            return;
+        }
         this.playlist.add(music);
         this.size = playlist.size();
         this.time = updateTime();
+
+        if (this.getClass().equals(Album.class)) {
+            music.setAlbum((Album) this);
+        }
     }
 
     public void remove(Music music, Account executor) {
@@ -260,6 +268,10 @@ public class Playlist implements Listenable {
         else {
             this.size = playlist.size();
             this.time = updateTime();
+
+            if (this.getClass().equals(Album.class)) {
+                music.setAlbum(null);
+            }
         }
     }
 

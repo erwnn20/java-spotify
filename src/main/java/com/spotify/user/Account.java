@@ -71,7 +71,5 @@ public abstract class Account {
         return (this.equals(account) || this instanceof Admin);
     }
 
-//    public abstract String toSelect();
-
     public abstract String toStringFull();
 }

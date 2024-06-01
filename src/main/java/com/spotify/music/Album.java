@@ -18,10 +18,14 @@ public class Album extends Playlist {
 
     public Album(String name, Artist artist, List<Artist> collaborators, List<Music> musicList, LocalDate releaseDate) {
         super(name, artist, collaborators != null ? new ArrayList<>(collaborators) : null, musicList);
-        for (Music music : musicList) {
-            music.setAlbum(this);
-        }
         this.releaseDate = releaseDate;
+
+        artist.newAlbum(this, artist);
+        if (musicList != null) {
+            for (Music music : musicList) {
+                music.setAlbum(this);
+            }
+        }
     }
 
     public LocalDate getReleaseDate() {

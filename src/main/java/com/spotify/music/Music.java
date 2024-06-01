@@ -1,6 +1,7 @@
 package com.spotify.music;
 
 import com.spotify.user.Account;
+import com.spotify.user.Admin;
 import com.spotify.user.Artist;
 
 import java.time.LocalDate;
@@ -29,6 +30,8 @@ public class Music implements Listenable {
         this.time = time;
         this.releaseDate = releaseDate;
         this.listeners = 0;
+
+        if (album != null) album.add(this, new Admin());
     }
 
     public String getTitle() {
@@ -125,7 +128,7 @@ public class Music implements Listenable {
             output.append("No artist listed");
         }
         output.append("\n");
-        output.append("Album: ").append(album != null ? album.getTitle() : "No album").append("\n");
+        output.append(album != null ? "Album: " + album.getTitle() : "No album").append("\n");
         output.append("Genre: ").append(genre != null ? genre : "No genre").append("\n");
         output.append("Time: ").append(String.format("%d:%02d", time / 60, time % 60)).append("\n");
         output.append("Listeners: ").append(listeners).append("\n");
