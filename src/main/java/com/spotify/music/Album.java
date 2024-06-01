@@ -4,8 +4,10 @@ import com.spotify.user.Account;
 import com.spotify.user.Artist;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.StringJoiner;
 
 public class Album extends Playlist {
@@ -16,6 +18,9 @@ public class Album extends Playlist {
 
     public Album(String name, Artist artist, List<Artist> collaborators, List<Music> musicList, LocalDate releaseDate) {
         super(name, artist, collaborators != null ? new ArrayList<>(collaborators) : null, musicList);
+        for (Music music : musicList) {
+            music.setAlbum(this);
+        }
         this.releaseDate = releaseDate;
     }
 
@@ -27,6 +32,20 @@ public class Album extends Playlist {
         this.releaseDate = releaseDate;
     }
 
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        if (!super.equals(o)) return false;
+        Album album = (Album) o;
+        return Objects.equals(getReleaseDate(), album.getReleaseDate());
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(super.hashCode(), getReleaseDate());
+    }
+
     //
 
     private void displayMusic(StringBuilder output, Music music) {
@@ -34,7 +53,7 @@ public class Album extends Playlist {
         if (music.getArtists().size() > 1) {
             StringJoiner joiner = new StringJoiner(", ");
             for (Artist collaborator : music.getArtists()) {
-                if (!collaborator.equals(getOwner())) joiner.add(collaborator.getUserName());
+                if (!collaborator.equals(getOwner())) joiner.add(collaborator.getName());
             }
             output.append(" - with ").append(joiner);
         }
@@ -42,7 +61,7 @@ public class Album extends Playlist {
     }
 
     @Override
-    public String toString() {
+    public String toSelect() {
         StringBuilder output = new StringBuilder();
 
         if (getPlaylist().isEmpty()) {
@@ -60,14 +79,10 @@ public class Album extends Playlist {
         return output.toString();
     }
 
-    public String toStringMid() {
-        return this.toString();
-    }
-
     public String toStringFull() {
         StringBuilder output = new StringBuilder();
         output.append("Title: ").append(getTitle()).append("\n");
-        output.append("Playlist (").append(getSize()).append(") ").append(getTime() >= 3600 ? String.format("%dh%02d", getTime() / 3600, (getTime() % 3600) / 60) : String.format("%d:%02d", getTime() / 60, getTime() % 60) + " : \n");
+        output.append("Playlist (").append(getSize()).append(") ").append(formatTime()).append(" : \n");
         if (getPlaylist() != null && !getPlaylist().isEmpty()) {
             for (Music music : getPlaylist()) {
                 output.append("\t- ");
@@ -76,19 +91,25 @@ public class Album extends Playlist {
         } else {
             output.append("  No music in the playlist\n");
         }
-        output.append("Owner: ").append(getOwner() != null ? getOwner().getUserName() : "No owner").append("\n");
-        output.append("Collaborators: ");
+        output.append("Owner: ").append(getOwner() != null ? getOwner().getName() : "No owner").append("\n");
         if (getCollaborators() != null && !getCollaborators().isEmpty()) {
+            output.append("Collaborators: ");
             StringJoiner joiner = new StringJoiner(", ");
             for (Account collaborator : getCollaborators()) {
-                joiner.add(collaborator.getUserName());
+                joiner.add(collaborator.getName());
             }
             output.append(joiner);
         } else {
             output.append("No collaborators");
         }
+        output.append("\nRelease Date: ").append(formatReleaseDate());
+
         output.append("\n");
 
         return output.toString();
+    }
+
+    public String formatReleaseDate() {
+        return releaseDate != null ? releaseDate.format(DateTimeFormatter.ofPattern("dd MMM. yyyy", new java.util.Locale("en"))).toLowerCase() : "No release date";
     }
 }

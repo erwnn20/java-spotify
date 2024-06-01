@@ -1,86 +1,77 @@
 package com.spotify.user;
 
 
-import com.spotify.music.Album;
-import com.spotify.music.Music;
 import com.spotify.music.Playlist;
-import com.spotify.music.Podcast;
 
-import java.util.ArrayList;
+import java.util.Objects;
 
 public abstract class Account {
-    protected String userName;
-    protected String email;
-    protected String password;
+    private String name;
+    private String email;
+    private String password;
 
-    protected ArrayList<Music> musicLike;
-    protected ArrayList<Album> AlbumLike;
-    protected ArrayList<Podcast> PodcastLike;
+    public Account() {
+    }
 
-    public Account(String userName, String email, String password, ArrayList<Music> musicLike, ArrayList<Album> albumLike, ArrayList<Podcast> podcastLike) {
-        this.userName = userName;
+    protected Account(String name, String email, String password) {
+        this.name = name;
         this.email = email;
         this.password = password;
-        this.musicLike = musicLike;
-        this.AlbumLike = albumLike;
-        this.PodcastLike = podcastLike;
     }
 
-    public String getUserName() {
-        return userName;
+    public String getName() {
+        return name;
     }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
     public String getEmail() {
         return email;
     }
-    public String getPassword() {
-        return password;
-    }
-    public void setPassword(String password) {
-        this.password = password;
-    }
+
     public void setEmail(String email) {
         this.email = email;
     }
-    public void setUserName(String userName) {
-        this.userName = userName;
+
+    public String getPassword() {
+        return password;
     }
-    public ArrayList<Music> getMusicLike() {
-        return musicLike;
+
+    public void setPassword(String password) {
+        this.password = password;
     }
-    public ArrayList<Album> getAlbumLike() {
-        return AlbumLike;
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Account account = (Account) o;
+        return Objects.equals(getName(), account.getName()) && Objects.equals(getEmail(), account.getEmail()) && Objects.equals(getPassword(), account.getPassword());
     }
-    public ArrayList<Podcast> getPodcastLike() {
-        return PodcastLike;
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(getName(), getEmail(), getPassword());
+    }
+
+    @Override
+    public String toString() {
+        return getName();
     }
 
     //
-
-    public void addMusicLike(Music musicLike) {
-        this.musicLike.add(musicLike);
-    }
-    public void addAlbumLike(Album albumLike) {
-        this.AlbumLike.add(albumLike);
-    }
-    public void addPodcastLike(Podcast podcastLike) {
-        this.PodcastLike.add(podcastLike);
-    }
-
-    public void removeMusicLike(Music musicLike) {
-        this.musicLike.remove(musicLike);
-    }
-    public void removeAlbumLike(Album albumLike) {
-        this.AlbumLike.remove(albumLike);
-    }
-    public void removePodcastLike(Podcast podcastLike) {
-        this.PodcastLike.remove(podcastLike);
-    }
-
-
-    //*//
 
     public boolean getRight(Playlist playlist) {
         return (this.equals(playlist.getOwner()) || playlist.getCollaborators().contains(this) || this instanceof Admin);
     }
 
+    public boolean getRight(Account account) {
+        return (this.equals(account) || this instanceof Admin);
+    }
+
+//    public abstract String toSelect();
+
+    public abstract String toStringFull();
 }
