@@ -15,11 +15,14 @@ public class Playlist implements Listenable {
     private int size;
     private int time;
 
+    private static List<Playlist> playlists = new ArrayList<>();
+
     public enum Autorisation {
         PUBLIC, PRIVATE;
     }
 
     public Playlist() {
+        playlists.add(this);
     }
 
     public Playlist(String title, Account owner, List<Account> collaborators, List<Music> musicList) {
@@ -30,6 +33,8 @@ public class Playlist implements Listenable {
         this.collaborators = collaborators != null ? collaborators : new ArrayList<>();
         this.size = musicList != null ? musicList.size() : 0;
         this.time = updateTime();
+
+        playlists.add(this);
     }
 
     public String getTitle() {
@@ -86,6 +91,14 @@ public class Playlist implements Listenable {
 
     public void setTime(int time) {
         this.time = time;
+    }
+
+    public static List<Playlist> getPlaylists() {
+        return playlists;
+    }
+
+    public static void setPlaylists(List<Playlist> playlists) {
+        Playlist.playlists = playlists;
     }
 
     @Override
@@ -174,17 +187,17 @@ public class Playlist implements Listenable {
             do {
 
                 System.out.print(this.toSelect());
-                System.out.print("what playlist would you like to hear? (enter index) : ");
+                System.out.print("Select a song : ");
                 Scanner input = new Scanner(System.in);
                 try {
                     index = input.nextInt() - 1;
-
+                } catch (InputMismatchException _) {
+                    System.out.println("please enter a valid index, between 1 and " + playlist.size());
+                } finally {
                     if (index < 0 || index >= playlist.size()) {
                         System.out.println("please enter a valid index, between 1 and " + playlist.size());
                         index = -1;
                     }
-                } catch (InputMismatchException e) {
-                    System.out.println("please enter a valid index, between 1 and " + playlist.size());
                 }
                 System.out.println();
             } while (index == -1);
@@ -309,4 +322,6 @@ public class Playlist implements Listenable {
             System.out.println("Error: " + collaborator.getName() + " wasn't already a collaborator of " + title + "\n");
         }
     }
+
+
 }
