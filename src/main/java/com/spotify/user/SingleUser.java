@@ -1,9 +1,5 @@
 package com.spotify.user;
 
-import com.spotify.music.Album;
-import com.spotify.music.Music;
-import com.spotify.music.Podcast;
-
 import java.util.ArrayList;
 
 public class SingleUser extends User {

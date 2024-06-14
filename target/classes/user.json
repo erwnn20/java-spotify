@@ -1,55 +1,35 @@
-[
-    {
-      "userName": "Corentin",
-      "email": "corentin.reyleroux@ynov.com",
-      "password": "New York",
-      "musicLikeId": [
-        "1", "2", "3"
-      ],
-      "albumLikeId": [
-        "1", "2", "3"
-      ],
-      "podcastLikeId": [
-        "1", "2", "3"
-      ],
-      "albumLike": [
-
-
-      ],
-      "musicLike": [
-
-      ],
-      "podcastLike": [
-
-      ]
-    },
-    {
-      "userName": "Erwann",
-      "email": "erwann.varlet@ynov.com",
-      "password": "Wonderland",
-      "musicLikeId": [
-        "1", "2", "3"
-      ],
-      "albumLikeId": [
-        "1", "2", "3"
-      ],
-      "podcastLikeId": [
-        "1", "2", "3"
-      ]
-    },
-    {
-      "userName": "Aymeric",
-      "email": "aymeric.moncla@ynov.com",
-      "password": "Builder",
-      "musicLikeId": [
-        "1", "2", "3"
-      ],
-      "albumLikeId": [
-        "1", "2", "3"
-      ],
-      "podcastLikeId": [
-        "aa", "az", "cc"
-      ]
-    }
-  ]
-
+[ {
+  "userName" : "Corentin",
+  "email" : "corentin.reyleroux@ynov.com",
+  "password" : "New York",
+  "musicLikeId" : [ "1", "2", "3" ],
+  "albumLikeId" : [ "1", "2", "3" ],
+  "podcastLikeId" : [ "1", "2", "3" ],
+  "albumLike" : [ ],
+  "musicLike" : [ ],
+  "podcastLike" : [ ]
+}, {
+  "userName" : "Erwann",
+  "email" : "erwann.varlet@ynov.com",
+  "password" : "Wonderland",
+  "musicLikeId" : [ "1", "2", "3" ],
+  "albumLikeId" : [ "1", "2", "3" ],
+  "podcastLikeId" : [ "1", "2", "3" ]
+}, {
+  "userName" : "Aymeric",
+  "email" : "aymeric.moncla@ynov.com",
+  "password" : "Builder",
+  "musicLikeId" : [ "1", "2", "3" ],
+  "albumLikeId" : [ "1", "2", "3" ],
+  "podcastLikeId" : [ "aa", "az", "cc" ]
+}, {
+  "userName" : "Corentin",
+  "email" : "corentin.reyleroux@ynov.com",
+  "password" : "test",
+  "musicLikeId" : [ "1", "2", "3" ],
+  "albumLikeId" : [ "1", "2", "3" ],
+  "podcastLikeId" : [ "1", "2", "3" ],
+  "musicLike" : null,
+  "albumLike" : null,
+  "podcastLike" : null
+} ]

@@ -1,13 +1,17 @@
 package com.spotify.user;
 
-
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.spotify.music.Album;
 import com.spotify.music.Music;
 import com.spotify.music.Podcast;
 
 import java.util.List;
 
-public class User {
+/**
+ * Class abstract User
+ */
+public abstract class User {
     protected String userName;
     protected String email;
     protected String password;
@@ -20,9 +24,18 @@ public class User {
     protected List<Album> albumLike;
     protected List<Podcast> podcastLike;
 
+    // Default constructor
     public User(){}
 
-    public User(String userName, String email, String password, List<String> musicLikeId, List<String> albumLikeId, List<String> podcastLikeId) {
+    /**
+     * String userName the userName of the User
+     * String email the email of the User
+     * String password the password of the User
+     * List<String> musicLikeId the musicLikeId of the User
+     * List<String> albumLikeId the albumLikeId of the User
+     * List<String> podcastLikeId the podcastLikeId of the User
+     */
+    public User(String userName, String email, String password, List<String> musicLikeId, List<String> albumLikeId, List<String> podcastLikeId){
         this.userName = userName;
         this.email = email;
         this.password = password;
@@ -31,7 +44,7 @@ public class User {
         this.podcastLikeId = podcastLikeId;
     }
 
-    //
+
 
     public void addMusicLike(Music musicLike) {
         this.musicLike.add(musicLike);
@@ -124,4 +137,6 @@ public class User {
     public void setPodcastLike(List<Podcast> podcastLike) {
         this.podcastLike = podcastLike;
     }
+
+
 }
