@@ -4,31 +4,32 @@ import com.spotify.music.Album;
 import com.spotify.music.Listenable;
 import com.spotify.music.Music;
 import com.spotify.music.Playlist;
+import com.spotify.util.Action;
 
-import javax.sound.midi.Track;
 import java.time.LocalDate;
 import java.util.*;
-import java.util.concurrent.ThreadLocalRandom;
 
 public class Artist extends Account implements Listenable {
     private List<Album> albums;
     private Playlist singles;
     private String description;
 
-    private static List<Artist> artists = new ArrayList<>();
+    private static final List<Artist> list = new ArrayList<>();
 
     public Artist() {
         super();
-        artists.add(this);
+        list.add(this);
     }
 
     public Artist(String name, String email, String password, List<Album> albums, String description) {
         super(name, email, password);
         this.albums = albums != null ? albums : new ArrayList<>();
         this.description = description != null ? description : "";
-        singles = new Playlist("Singles", this, null, null);
 
-        artists.add(this);
+        singles = new Playlist("Singles", this, null, null);
+        singles.setAutorisation(Playlist.Autorisation.PRIVATE);
+
+        list.add(this);
     }
 
     public List<Album> getAlbums() {
@@ -47,12 +48,8 @@ public class Artist extends Account implements Listenable {
         this.description = description;
     }
 
-    public static List<Artist> getArtists() {
-        return artists;
-    }
-
-    public static void setArtists(List<Artist> artists) {
-        Artist.artists = artists;
+    public static List<Artist> getArtistList() {
+        return Artist.list;
     }
 
     public Playlist getSingles() {
@@ -124,51 +121,30 @@ public class Artist extends Account implements Listenable {
     @Override
     public void listen(Account executor, boolean random) {
         boolean stop = false;
-        int albumIndex = -1;
+        int albumIndex;
         int musicIndex;
         do {
 
-            if (random) {
-                albumIndex = (int) (Math.random() * this.albums.size());
-            } else {
-                while (albumIndex == -1) {
-                    System.out.print(this.toSelect());
-                    System.out.print("Select an album : ");
-                    Scanner input = new Scanner(System.in);
-                    try {
-                        albumIndex = input.nextInt() - 1;
-
-                        if (albumIndex < 0 || albumIndex >= this.albums.size()) {
-                            System.out.println("please enter a valid index, between 1 and " + this.albums.size());
-                            albumIndex = -1;
-                        }
-                    } catch (InputMismatchException _) {
-                        System.out.println("please enter a valid index, between 1 and " + this.albums.size());
-                    } finally {
-                        if (0 <= albumIndex && albumIndex < this.albums.size()) {
-                            System.out.print("\n" + executor + " listening " + this.albums.get(albumIndex));
-                        }
-                    }
-                    System.out.println();
+            if (random) albumIndex = (int) (Math.random() * this.albums.size());
+            else {
+                Action action = new Action("Select an album :");
+                for (Album album : this.albums) {
+                    action.add(formatAlbum(album));
                 }
+                albumIndex = action.select();
             }
 
             musicIndex = (int) (Math.random() * this.albums.get(albumIndex).getSize());
-
             this.albums.get(albumIndex).getPlaylist().get(musicIndex).listen(executor, false);
 
-            System.out.print("Stop ? [y/N] : ");
-            Scanner input = new Scanner(System.in);
-            String inputStr = input.nextLine().toLowerCase();
+            Scanner scanner = new Scanner(System.in);
+            System.out.print("Stop listening to " + this.getName() + " ? [y/N] : ");
+            String input = scanner.nextLine().toLowerCase();
 
-            if (List.of("yes", "y").contains(inputStr)) {
-                stop = true;
-            } else {
-                if (!List.of("no", "n", "").contains(inputStr)) {
-                    System.out.print("Invalid input, ");
-                }
-                System.out.println("continue to listening " + this.getName() + "...");
-            }
+            if (List.of("yes", "y").contains(input)) stop = true;
+            else if (!List.of("no", "n", "").contains(input))
+                System.out.println("Invalid input, continue to listening " + this.getName() + "...");
+
             System.out.println();
 
         } while (!stop);
@@ -193,7 +169,7 @@ public class Artist extends Account implements Listenable {
     }
 
     public static Artist select() {
-        if (artists.isEmpty()) {
+        if (list.isEmpty()) {
             System.out.println("Nothing to select, there is no artist");
             return create();
         }
@@ -202,8 +178,8 @@ public class Artist extends Account implements Listenable {
         do {
             Scanner scanner = new Scanner(System.in);
             System.out.println("Select an artist :");
-            for (int i = 0; i < artists.size(); i++) {
-                System.out.println("\t" + (i + 1) + " : " + artists.get(i));
+            for (int i = 0; i < list.size(); i++) {
+                System.out.println("\t" + (i + 1) + " : " + list.get(i));
             }
             System.out.print("-> ");
 
@@ -211,19 +187,57 @@ public class Artist extends Account implements Listenable {
             try {
                 index = scanner.nextInt() - 1;
 
-                if (index < 0 || index >= artists.size())
-                    System.out.println("Please enter a valid index, between 1 and " + artists.size());
+                if (index < 0 || index >= list.size())
+                    System.out.println("Please enter a valid index, between 1 and " + list.size());
 
             } catch (InputMismatchException _) {
-                System.out.println("please enter a valid index, between 1 and " + artists.size());
+                System.out.println("please enter a valid index, between 1 and " + list.size());
             } finally {
                 System.out.println();
-                if (0 <= index && index < artists.size()) output = artists.get(index);
+                if (0 <= index && index < list.size()) output = list.get(index);
 
             }
         } while (output == null);
 
         return output;
+    }
+
+    @Override
+    public void modify() {
+        Action action = new Action("What do you want to change ?",
+                List.of("Name", "Email", "Password", "Description", "Exit"));
+
+        while (true) {
+            int index = action.select();
+
+            switch (index) {
+                case 0:
+                    this.changeName();
+                    break;
+                case 1:
+                    this.changeEmail();
+                    break;
+                case 2:
+                    this.changePassword();
+                    break;
+                case 3:
+                    System.out.println("Current description :");
+                    System.out.println(this.description);
+                    System.out.println();
+
+                    Scanner scanner = new Scanner(System.in);
+                    StringBuilder description = new StringBuilder();
+                    String line;
+                    System.out.println("Entre new description (press Enter on an empty line to finish):");
+                    while (!(line = scanner.nextLine()).isEmpty()) {
+                        description.append(line).append("\n");
+                    }
+                    this.setDescription(description.toString());
+                    break;
+                case 4:
+                    return;
+            }
+        }
     }
 
     public void newAlbum(Album album, Account executor) {
@@ -279,7 +293,7 @@ public class Artist extends Account implements Listenable {
 
     public void createMusic() {
         System.out.println("Creating Single " + this.getName());
-        this.newSingle(Music.create(List.of(this), null), this);
+//        this.newSingle(Music.create(List.of(this), null), this);
     }
 
     public static List<Artist> createList(List<Artist> excludes) {
@@ -336,5 +350,15 @@ public class Artist extends Account implements Listenable {
         }
 
         return artists;
+    }
+
+    public void modifyAlbum() {
+        Action action = new Action("Select album to modify");
+        for (Album album : this.albums) {
+            action.add(album.getTitle());
+        }
+
+        int index = action.select();
+        this.albums.get(index).modify(this);
     }
 }

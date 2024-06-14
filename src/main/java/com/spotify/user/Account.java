@@ -1,24 +1,28 @@
 package com.spotify.user;
 
 
+import com.spotify.music.Album;
+import com.spotify.music.Music;
 import com.spotify.music.Playlist;
 
 import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public abstract class Account {
     private String name;
     private String email;
     private String password;
 
-    private static List<Account> accounts = new ArrayList<>();
+    private static final List<Account> list = new ArrayList<>(); // switch to set
     private static final String defaultPassword = "123";
 
     public Account() {
-        accounts.add(this);
+        list.add(this);
     }
 
     public Account(boolean isActive) {
-        if (isActive) accounts.add(this);
+        if (isActive) list.add(this);
     }
 
     protected Account(String name, String email, String password) {
@@ -26,7 +30,7 @@ public abstract class Account {
         this.email = email != null && !email.isEmpty() ? email : formatEmail(name);
         this.password = !password.isEmpty() ? password : defaultPassword;
 
-        accounts.add(this);
+        list.add(this);
     }
 
     public String getName() {
@@ -53,12 +57,8 @@ public abstract class Account {
         this.password = password;
     }
 
-    public static List<Account> getAccounts() {
-        return accounts;
-    }
-
-    public static void setAccounts(List<Account> accounts) {
-        Account.accounts = accounts;
+    public static List<Account> getList() {
+        return Account.list;
     }
 
     @Override
@@ -79,19 +79,27 @@ public abstract class Account {
         return getName();
     }
 
+    public String toStringFull() {
+        return this.getClass().getSimpleName() + " : " + getName() + '\n' +
+                "E-mail : " + getEmail() + '\n';
+    }
+
     //
 
     public boolean getRight(Playlist playlist) {
         return (this.equals(playlist.getOwner()) || playlist.getCollaborators().contains(this) || this instanceof Admin);
     }
 
-    public boolean getRight(Account account) {
-        return (this.equals(account) || this instanceof Admin);
+    public boolean getRight(Album album) {
+        return (this.equals(album.getOwner()) || this instanceof Admin);
     }
 
-    public String toStringFull() {
-        return "Admin : " + getName() + '\n' +
-                "E-mail : " + getEmail() + '\n';
+    public boolean getRight(Class<Music> musicClass) {
+        return (this instanceof Admin || this instanceof Artist);
+    }
+
+    public boolean getRight(Account account) {
+        return (this.equals(account) || this instanceof Admin);
     }
 
     public static Account create() {
@@ -142,14 +150,14 @@ public abstract class Account {
             System.out.print("Username : ");
             Scanner scanner = new Scanner(System.in);
             username = scanner.nextLine();
-        } while (!checkUsernameFormat(username));
+        } while (checkUsernameFormat(username));
 
         String password;
         do {
             System.out.print("Password : ");
             Scanner scanner = new Scanner(System.in);
             password = scanner.nextLine();
-        } while (!checkPasswordFormat(password));
+        } while (checkPasswordFormat(password));
 
         String email = formatEmail(username);
 
@@ -157,24 +165,35 @@ public abstract class Account {
     }
 
     protected static boolean checkUsernameFormat(String username) {
-        if (username == null || username.isEmpty()) return false;
-        for (Account account : accounts) {
+        if (username == null || username.isEmpty()) return true;
+        for (Account account : list) {
             if (account.getName().equals(username)) {
                 System.out.println("Username already exists\n");
-                return false;
+                return true;
             }
         }
-        return true;
+        return false;
     }
 
     protected static String formatEmail(String username) {
         return (!username.isEmpty() ? username : "default") + "@spotify.com";
     }
 
+    protected static boolean checkEmailFormat(String email) {
+        if (email == null || email.isEmpty()) return true;
+
+        final String EMAIL_REGEX = "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$";
+        final Pattern EMAIL_PATTERN = Pattern.compile(EMAIL_REGEX);
+
+        Matcher matcher = EMAIL_PATTERN.matcher(email);
+        if (!matcher.matches()) System.out.println("Invalid email format");
+        return !matcher.matches();
+    }
+
     protected static boolean checkPasswordFormat(String password) {
-        if (password == null || password.isEmpty()) return false;
+        if (password == null || password.isEmpty()) return true;
         /**/
-        return true;
+        return false;
     }
 
     public static Account connectSelect() {
@@ -183,8 +202,8 @@ public abstract class Account {
         do {
             Scanner scanner = new Scanner(System.in);
             System.out.println("Select an Account ?");
-            for (int i = 0; i < accounts.size(); i++) {
-                System.out.println("\t" + (i + 1) + " : " + accounts.get(i) +" (" + accounts.get(i).getClass().getSimpleName() + ")");
+            for (int i = 0; i < list.size(); i++) {
+                System.out.println("\t" + (i + 1) + " : " + list.get(i) + " (" + list.get(i).getClass().getSimpleName() + ")");
             }
             System.out.print("-> ");
 
@@ -192,14 +211,14 @@ public abstract class Account {
             try {
                 index = scanner.nextInt() - 1;
 
-                if (index < 0 || index >= accounts.size())
-                    System.out.println("Please enter a valid index, between 1 and " + accounts.size());
+                if (index < 0 || index >= list.size())
+                    System.out.println("Please enter a valid index, between 1 and " + list.size());
 
             } catch (InputMismatchException _) {
-                System.out.println("please enter a valid index, between 1 and " + accounts.size());
+                System.out.println("please enter a valid index, between 1 and " + list.size());
             } finally {
                 System.out.println();
-                if (0 <= index && index < accounts.size()) account = accounts.get(index);
+                if (0 <= index && index < list.size()) account = list.get(index);
 
             }
         } while (account == null);
@@ -214,14 +233,66 @@ public abstract class Account {
             String password = scanner.nextLine();
 
             if (password.equals(this.getPassword())) {
-                System.out.println("Connected to " + this.getName() + "\n");
+                System.out.println("Connected to " + this.getName());
                 return this;
             } else {
                 System.out.println("Incorrect password, " + attemptsLimit + " attempts left");
             }
         }
-        System.out.println("Account creation aborted\n");
+        System.out.println("Account connection aborted");
         return null;
+    }
+
+    public abstract void modify();
+
+    protected void changeName() {
+        String newUser;
+        do {
+            System.out.println("Current user name : " + this.getName());
+            System.out.print("Enter new user name : ");
+
+            Scanner input = new Scanner(System.in);
+            newUser = input.nextLine();
+
+            System.out.println();
+        } while (checkUsernameFormat(newUser));
+        this.setName(newUser);
+    }
+
+    protected void changeEmail() {
+        String newEmail;
+        do {
+            System.out.println("Current email : " + this.getEmail());
+            System.out.print("Enter new email address : ");
+
+            Scanner input = new Scanner(System.in);
+            newEmail = input.nextLine();
+
+            System.out.println();
+        } while (checkEmailFormat(newEmail));
+        this.setEmail(newEmail);
+    }
+
+    protected void changePassword() {
+        boolean switchPassword = false;
+        for (int attemptsRemaining = 3; attemptsRemaining > 0; attemptsRemaining--) {
+            Scanner scanner = new Scanner(System.in);
+            System.out.print("Enter current password (enter '//forget' if you forget it) : ");
+            String password = scanner.nextLine();
+
+            if (password.equals("//forget") || password.equals(this.getPassword())) {
+                switchPassword = true;
+                break;
+            } else System.out.println("Invalid password, " + (attemptsRemaining) + " remaining attempts\n");
+        }
+
+        if (switchPassword) {
+            do {
+                Scanner scanner = new Scanner(System.in);
+                System.out.print("Enter new password : ");
+                this.setPassword(scanner.nextLine());
+            } while (checkPasswordFormat(this.getPassword()));
+        } else System.out.println("Change password failed");
     }
 
 }

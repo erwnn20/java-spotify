@@ -36,14 +36,19 @@ public class Admin extends Account {
             String adminPassword = scanner.nextLine();
 
             if (adminPassword.equals(Admin.password())) {
-                System.out.println("New admin created : " + accountInfo.get("username") + "\n");
+                System.out.println("New admin created : " + accountInfo.get("username"));
                 return new Admin(accountInfo.get("username"), accountInfo.get("email"), accountInfo.get("password"));
             } else {
                 System.out.println("Incorrect password, " + attemptsLimit + " attempts left");
             }
         }
-        System.out.println("Account creation aborted\n");
+        System.out.println("Account creation aborted");
 
         return null;
+    }
+
+    @Override
+    public void modify() {
+
     }
 }

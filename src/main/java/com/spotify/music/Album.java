@@ -2,6 +2,7 @@ package com.spotify.music;
 
 import com.spotify.user.Account;
 import com.spotify.user.Artist;
+import com.spotify.util.Action;
 
 import java.time.Instant;
 import java.time.LocalDate;
@@ -13,7 +14,11 @@ import java.util.*;
 public class Album extends Playlist {
     private LocalDate releaseDate;
 
+    private static final List<Album> list = new ArrayList<>();
+
     public Album() {
+        super();
+        list.add(this);
     }
 
     public Album(String name, Artist artist, List<Artist> collaborators, List<Music> musicList, LocalDate releaseDate) {
@@ -26,6 +31,7 @@ public class Album extends Playlist {
                 music.setAlbum(this);
             }
         }
+        list.add(this);
     }
 
     public LocalDate getReleaseDate() {
@@ -34,6 +40,10 @@ public class Album extends Playlist {
 
     public void setReleaseDate(LocalDate releaseDate) {
         this.releaseDate = releaseDate;
+    }
+
+    public static List<Album> getAlbumList() {
+        return list;
     }
 
     @Override
@@ -171,7 +181,7 @@ public class Album extends Playlist {
         System.out.print("Do you already want to add music ? [y/N] : ");
         input = new Scanner(System.in);
         choice = input.nextLine().toLowerCase();
-        List<Music> musicList = List.of("y", "yes").contains(choice) ? Music.createList(null) : null;
+//        List<Music> musicList = List.of("y", "yes").contains(choice) ? Music.createList(null) : null;
 
 
         int year = 0;
@@ -219,6 +229,62 @@ public class Album extends Playlist {
             }
         } while (day == 0);
 
-        return new Album(title, artist, collaborators, musicList, LocalDate.of(year, month, day));
+        return new Album(title, artist, collaborators, /*musicList*/ null, LocalDate.of(year, month, day));
+    }
+
+    public static Album select() {
+        Action action = new Action("Choose an album :");
+        for (Album album : list) {
+            action.add(album.getTitle() + " by " + album.getOwner());
+        }
+        int index = action.select();
+
+        return list.get(index);
+    }
+
+    private void add() {
+        Music newMusic = Music.select(null);
+        if (newMusic == null) return;
+
+        if (this.getPlaylist().contains(newMusic)) {
+            System.out.println(newMusic.getTitle() + " is already in this album");
+            return;
+        }
+        if (!newMusic.getArtists().contains(((Artist) this.getOwner()))) {
+            System.out.println(newMusic.getTitle() + " is not by " + this.getOwner().getName());
+            return;
+        }
+        this.add(newMusic, this.getOwner());
+    }
+
+    public void modify(Account executor) {
+        if (!executor.getRight(this)) {
+            System.out.println("Error: " + executor.getName() + " is not allowed to modify this album\n");
+            return;
+        }
+
+        Action action = new Action("What do you want to change ?",
+                List.of("Add music", "Remove music", "Add a collaborator", "Remove a collaborator", "Exit"));
+
+        while (true) {
+            int index = action.select();
+
+            switch (index) {
+                case 0:
+                    this.add();
+                    break;
+                case 1:
+                    this.remove();
+                    break;
+                case 2:
+                    this.addCollaborator();
+                    break;
+                case 3:
+                    this.removeCollaborator();
+                    break;
+                case 4:
+                    return;
+            }
+        }
     }
 }
