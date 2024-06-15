@@ -2,6 +2,7 @@ package com.spotify.user;
 
 import com.spotify.music.Album;
 import com.spotify.music.Listenable;
+import com.spotify.music.Music;
 import com.spotify.music.Playlist;
 import com.spotify.util.Action;
 import org.jetbrains.annotations.NotNull;
@@ -171,7 +172,7 @@ public class Artist extends Account implements Listenable {
         }
     }
 
-    public void newAlbum(Album album, @NotNull Account executor) {
+    public void newAlbum(Album album, boolean message, @NotNull Account executor) {
         if (!executor.hasAccountRight(this)) {
             System.out.println("Error : " + executor.getName() + " not allowed to add an album to " + this.getName() + "\n");
             return;
@@ -185,7 +186,7 @@ public class Artist extends Account implements Listenable {
             return;
         }
         this.albums.add(album);
-        System.out.println("Album " + album.getTitle() + " added to " + this.getName() + "\n");
+        if (message) System.out.println("Album " + album.getTitle() + " added to " + this.getName() + "\n");
     }
 
     public void modifyAlbum() {
@@ -204,6 +205,16 @@ public class Artist extends Account implements Listenable {
         int index = action.select();
 
         return this.getAlbums().get(index);
+    }
+
+    public void createAlbum() {
+        System.out.println(this.getName() + " creating a new album");
+        Album.create(this, this);
+    }
+
+    public void createSingle() {
+        Music newSingle = Music.create(List.of(this), null, this);
+        this.singles.add(newSingle, this);
     }
 
     // static methods

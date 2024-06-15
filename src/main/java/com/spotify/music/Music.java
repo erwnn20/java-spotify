@@ -12,6 +12,7 @@ import java.time.Month;
 import java.time.Year;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
+import java.util.spi.LocaleServiceProvider;
 
 public class Music implements Listenable {
     private String title;
@@ -37,11 +38,11 @@ public class Music implements Listenable {
     public Music(@NotNull String title, List<Artist> artists, Album album, @NotNull Genre genre, int time, @NotNull LocalDate releaseDate) {
         this.setTitle(title);
         this.setArtists(artists);
-        this.setAlbum(album);
         this.setGenre(genre);
         this.setTime(time);
         this.setReleaseDate(releaseDate);
         this.setListeners(0);
+        this.setAlbum(album);
 
         list.add(this);
     }
@@ -67,9 +68,9 @@ public class Music implements Listenable {
     }
 
     public void setAlbum(Album album) {
-        this.getAlbum().remove(this, new Admin(false));
+        if (this.getAlbum() != null) this.album.remove(this, new Admin(false));
         this.album = album;
-        if (album != null) album.add(this, new Admin(false));
+        if (this.getAlbum() != null) this.album.add(this, new Admin(false));
     }
 
     public Genre getGenre() {
@@ -238,46 +239,10 @@ public class Music implements Listenable {
             }
         } while (time <= 0);
 
-        int year;
-        do {
-            System.out.print("Year : ");
-            scanner = new Scanner(System.in);
-            try {
-                year = scanner.nextInt();
-            } catch (InputMismatchException _) {
-                System.out.println("Invalid year input");
-                year = 0;
-            }
-        } while (year == 0);
-        int month;
-        do {
-            System.out.print("Month (number of months): ");
-            scanner = new Scanner(System.in);
-            try {
-                month = scanner.nextInt();
-
-                if (month < 1 || month > 12) throw new InputMismatchException();
-            } catch (InputMismatchException _) {
-                System.out.println("Invalid month input");
-                month = 0;
-            }
-        } while (month == 0);
-        int day;
-        do {
-            System.out.print("Day : ");
-            scanner = new Scanner(System.in);
-            try {
-                day = scanner.nextInt();
-
-                if (day < 1 || day > Month.of(month).length(Year.isLeap(year))) throw new InputMismatchException();
-            } catch (InputMismatchException _) {
-                System.out.println("Invalid day input");
-                day = 0;
-            }
-        } while (day == 0);
+        LocalDate date = Music.createDate();
 
         System.out.println("New music created : " + title);
-        return new Music(title, newArtists, album, genre, time, LocalDate.of(year, month, day));
+        return new Music(title, newArtists, album, genre, time, date);
     }
 
     public static @Nullable Music select(Account executor) {
@@ -316,6 +281,49 @@ public class Music implements Listenable {
                 System.out.println(newMusic + " can't be added at this music list");
             else musicList.add(newMusic);
         }
+    }
+
+    public static LocalDate createDate() {
+        Scanner scanner;
+
+        int year;
+        do {
+            System.out.print("Year : ");
+            scanner = new Scanner(System.in);
+            try {
+                year = scanner.nextInt();
+            } catch (InputMismatchException _) {
+                System.out.println("Invalid year input");
+                year = 0;
+            }
+        } while (year == 0);
+        int month;
+        do {
+            System.out.print("Month (number of months): ");
+            scanner = new Scanner(System.in);
+            try {
+                month = scanner.nextInt();
+
+                if (month < 1 || month > 12) throw new InputMismatchException();
+            } catch (InputMismatchException _) {
+                System.out.println("Invalid month input");
+                month = 0;
+            }
+        } while (month == 0);
+        int day;
+        do {
+            System.out.print("Day : ");
+            scanner = new Scanner(System.in);
+            try {
+                day = scanner.nextInt();
+
+                if (day < 1 || day > Month.of(month).length(Year.isLeap(year))) throw new InputMismatchException();
+            } catch (InputMismatchException _) {
+                System.out.println("Invalid day input");
+                day = 0;
+            }
+        } while (day == 0);
+        return LocalDate.of(year, month, day);
     }
 
 }

@@ -27,7 +27,6 @@ public class User extends Account {
 
         Playlist musicLike = new Playlist("Likes", this, null, null);
         musicLike.setAutorisation(Playlist.Autorisation.PRIVATE);
-        this.addPlaylist(musicLike, false, this);
 
         User.list.add(this);
     }

@@ -56,7 +56,7 @@ public abstract class Account {
     }
 
     public void setPassword(String password) {
-        this.password = password !=  null && !password.isEmpty() ? password : defaultPassword;
+        this.password = password != null && !password.isEmpty() ? password : defaultPassword;
     }
 
     public static List<Account> getList() {

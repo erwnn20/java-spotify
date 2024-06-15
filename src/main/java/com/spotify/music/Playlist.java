@@ -62,7 +62,7 @@ public class Playlist implements Listenable {
         return autorisation;
     }
 
-    public void setAutorisation(Autorisation autorisation) {
+    public void setAutorisation(@NotNull Autorisation autorisation) {
         this.autorisation = autorisation;
         if (this.getAutorisation().equals(Autorisation.PUBLIC)) publicList.add(this);
         else publicList.remove(this);
@@ -73,7 +73,8 @@ public class Playlist implements Listenable {
     }
 
     public void setOwner(@NotNull Account owner) {
-        if (this.getOwner().getClass() == User.class) ((User) this.getOwner()).removePlaylist(this, false, owner);
+        if (this.getOwner() != null && this.getOwner().getClass() == User.class)
+            ((User) this.getOwner()).removePlaylist(this, false, owner);
         this.owner = owner;
         if (this.getOwner().getClass() == User.class) ((User) this.getOwner()).addPlaylist(this, false, owner);
     }
@@ -83,12 +84,12 @@ public class Playlist implements Listenable {
     }
 
     public void setCollaborators(List<Account> collaborators) {
-        for (Account collaborator : this.getCollaborators())
-            if (collaborator.getClass() == User.class)
-                ((User) collaborator).removePlaylist(this, false, collaborator);
+        if (this.getCollaborators() != null)
+            for (Account collaborator : this.getCollaborators())
+                if (collaborator.getClass() == User.class)
+                    ((User) collaborator).removePlaylist(this, false, collaborator);
 
         this.collaborators = collaborators != null ? collaborators : new ArrayList<>();
-        ;
 
         for (Account collaborator : this.getCollaborators())
             if (collaborator.getClass() == User.class)
@@ -277,8 +278,6 @@ public class Playlist implements Listenable {
         this.playlist.add(music);
         this.updateSize();
         this.updateTime();
-
-        if (this.getClass().equals(Album.class)) music.setAlbum((Album) this);
     }
 
     private void add() {
@@ -306,10 +305,9 @@ public class Playlist implements Listenable {
         }
 
         if (this.playlist.remove(music)) {
+            System.out.println("remove" + music + " from " + this.getTitle());
             this.updateSize();
             this.updateTime();
-
-            if (this.getClass().equals(Album.class)) music.setAlbum(null);
         } else System.out.println(music.getTitle() + " can't be removed from " + this);
     }
 
@@ -399,18 +397,4 @@ public class Playlist implements Listenable {
         return getPublicList().get(index);
     }
 
-    //
-
-    /*public void addCollaborator(Account executor, Account collaborator) {
-        if (!executor.equals(owner) && !(executor instanceof Admin)) {
-            System.out.println("Error: " + executor.getName() + " is not allowed to add collaborator to this playlist\n");
-            return;
-        }
-        if (!collaborators.contains(collaborator) && !collaborator.equals(owner)) {
-            collaborators.add(collaborator);
-            System.out.println(collaborator.getName() + " is now a collaborator of " + title + "\n");
-        } else {
-            System.out.println("Error: " + collaborator.getName() + " can't be added as collaborator to this playlist\n");
-        }
-    }*/
 }

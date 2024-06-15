@@ -24,8 +24,7 @@ public class Album extends Playlist {
         super(title, artist, collaborators != null ? new ArrayList<>(collaborators) : null, musicList != null ? new ArrayList<>(musicList) : null);
         this.setReleaseDate(releaseDate);
 
-        artist.newAlbum(this, artist);
-        if (musicList != null) for (Music music : musicList) music.setAlbum(this);
+        artist.newAlbum(this, false, artist);
 
         list.add(this);
     }
@@ -160,9 +159,12 @@ public class Album extends Playlist {
         return getAlbumList().get(index);
     }
 
-    //
+    public static @Nullable Album create(Artist artist, @NotNull Account executor) {
+        if (!executor.hasMusicRight()) {
+            System.out.println("Error: " + executor + " is not allowed to create an album");
+            return null;
+        }
 
-    /*public static Album create(Artist artist) {
         Scanner input;
 
         String title;
@@ -172,99 +174,30 @@ public class Album extends Playlist {
             title = input.nextLine();
         } while (title == null || title.isEmpty());
 
+        Action action = new Action("Select an option :",
+                List.of("Select an existing artist", "Create a new artist"));
         while (artist == null) {
-            List<Integer> options = new ArrayList<>(List.of(1, 2));
-            int index = -1;
-            do {
-                input = new Scanner(System.in);
-                System.out.print("""
-                        Select an option :
-                        \t1 : select an existing artist
-                        \t2 : create a new artist
-                        ->\s""");
-
-                try {
-                    index = input.nextInt();
-
-                    if (!options.contains(index)) {
-                        System.out.println("Invalid option, please select index between 1 and 2");
-                        index = -1;
-                    }
-                } catch (InputMismatchException _) {
-                    System.out.println("Invalid option, please select index between 1 and 2");
-                }
-                System.out.println();
-            } while (index == -1);
-
+            int index = action.select();
             switch (index) {
-                case 1:
-                    artist = Artist.select();
-                    break;
-                case 2:
-                    artist = Artist.create();
-                    break;
-                default:
-                    System.out.println("Index out of bounds, please try again");
+                case 0 -> artist = Artist.select(executor);
+                case 1 -> artist = Artist.create(executor);
             }
         }
 
         System.out.print("Are there any collaborators ? [y/N] : ");
         input = new Scanner(System.in);
         String choice = input.nextLine().toLowerCase();
-        List<Artist> collaborators = List.of("y", "yes").contains(choice) ? Artist.createList(List.of(artist)) : null;
+        List<Artist> collaborators = List.of("y", "yes").contains(choice) ? Artist.createList(List.of(artist), executor) : null;
 
         System.out.print("Do you already want to add music ? [y/N] : ");
         input = new Scanner(System.in);
         choice = input.nextLine().toLowerCase();
-//        List<Music> musicList = List.of("y", "yes").contains(choice) ? Music.createList(null) : null;
+        List<Music> musicList = List.of("y", "yes").contains(choice) ? Music.createList(null, executor) : null;
+        Set<Music> musicSet = musicList != null ? new HashSet<>(musicList) : null;
 
+        LocalDate date = Music.createDate();
 
-        int year = 0;
-        do {
-            System.out.print("Year : ");
-            input = new Scanner(System.in);
-            try {
-                year = input.nextInt();
-            } catch (InputMismatchException _) {
-                System.out.println("Invalid year input");
-            }
-        } while (year == 0);
-
-        int month = 0;
-        do {
-            System.out.print("Month (number of months): ");
-            input = new Scanner(System.in);
-            try {
-                month = input.nextInt();
-
-                if (month < 1 || month > 12) {
-                    System.out.println("Invalid month");
-                    month = 0;
-                }
-            } catch (InputMismatchException _) {
-                System.out.println("Invalid month input");
-                month = 0;
-            }
-        } while (month == 0);
-
-        int day = 0;
-        do {
-            System.out.print("Day : ");
-            input = new Scanner(System.in);
-            try {
-                day = input.nextInt();
-
-                if (day < 1 || day > Month.of(month).length(Year.isLeap(year))) {
-                    System.out.println("Invalid day");
-                    day = 0;
-                }
-            } catch (InputMismatchException _) {
-                System.out.println("Invalid day input");
-                day = 0;
-            }
-        } while (day == 0);
-
-        return new Album(title, artist, collaborators, musicList, LocalDate.of(year, month, day));
-    }*/
+        return new Album(title, artist, collaborators, musicSet, date);
+    }
 
 }
