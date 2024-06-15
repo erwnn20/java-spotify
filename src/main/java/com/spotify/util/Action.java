@@ -10,21 +10,17 @@ public class Action {
     private List<String> list;
 
     public Action() {
-        list = new ArrayList<>();
+        this.setList(new ArrayList<>());
     }
 
     public Action(String message) {
-        this.message = message;
-        list = new ArrayList<>();
-    }
-
-    public Action(List<String> list) {
-        this.list = list;
+        this.setMessage(message);
+        this.setList(new ArrayList<>());
     }
 
     public Action(String message, List<String> list) {
-        this.message = message;
-        this.list = list;
+        this.setMessage(message);
+        this.setList(list);
     }
 
     public List<String> getList() {
@@ -44,24 +40,23 @@ public class Action {
     }
 
     public int size() {
-        return list.size();
+        return this.getList().size();
     }
 
     public String get(int index) {
-        return list.get(index);
+        return this.getList().get(index);
     }
 
     public void add(String item) {
-        list.add(item);
+        this.list.add(item);
     }
 
     public int select() {
         int index;
         do {
             System.out.println(this.getMessage());
-            for (int i = 0; i < list.size(); i++) {
-                System.out.println("\t" + (i + 1) + " : " + list.get(i));
-            }
+            for (int i = 0; i < this.size(); i++)
+                System.out.println("\t" + (i + 1) + " : " + this.get(i));
             System.out.print("-> ");
             Scanner input = new Scanner(System.in);
 
@@ -69,13 +64,14 @@ public class Action {
                 index = input.nextInt() - 1;
                 System.out.println();
 
-                if (index < 0 || index >= list.size()) throw new InputMismatchException();
+                if (index < 0 || index >= this.size()) throw new InputMismatchException();
 
             } catch (InputMismatchException _) {
-                System.out.println("please enter a valid index, between 1 and " + list.size());
+                System.out.println("please enter a valid index, between 1 and " + this.size());
                 index = -1;
             }
         } while (index == -1);
         return index;
     }
+
 }

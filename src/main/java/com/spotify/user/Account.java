@@ -1,9 +1,11 @@
 package com.spotify.user;
 
-
 import com.spotify.music.Album;
-import com.spotify.music.Music;
 import com.spotify.music.Playlist;
+import com.spotify.util.Action;
+import org.jetbrains.annotations.Contract;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 import java.util.regex.Matcher;
@@ -15,7 +17,7 @@ public abstract class Account {
     private String password;
 
     private static final List<Account> list = new ArrayList<>(); // switch to set
-    private static final String defaultPassword = "123";
+    private static final String defaultPassword = "12345";
 
     public Account() {
         list.add(this);
@@ -25,10 +27,10 @@ public abstract class Account {
         if (isActive) list.add(this);
     }
 
-    protected Account(String name, String email, String password) {
-        this.name = name;
-        this.email = email != null && !email.isEmpty() ? email : formatEmail(name);
-        this.password = !password.isEmpty() ? password : defaultPassword;
+    protected Account(@NotNull String name, String email, String password) {
+        this.setName(name);
+        this.setEmail(email);
+        this.setPassword(password);
 
         list.add(this);
     }
@@ -37,7 +39,7 @@ public abstract class Account {
         return name;
     }
 
-    public void setName(String name) {
+    public void setName(@NotNull String name) {
         this.name = name;
     }
 
@@ -46,7 +48,7 @@ public abstract class Account {
     }
 
     public void setEmail(String email) {
-        this.email = email;
+        this.email = email != null && !email.isEmpty() ? email : formatDefaultEmail(this.getName());
     }
 
     public String getPassword() {
@@ -54,7 +56,7 @@ public abstract class Account {
     }
 
     public void setPassword(String password) {
-        this.password = password;
+        this.password = password !=  null && !password.isEmpty() ? password : defaultPassword;
     }
 
     public static List<Account> getList() {
@@ -74,159 +76,36 @@ public abstract class Account {
         return Objects.hash(getName(), getEmail(), getPassword());
     }
 
+    // format methods
+
     @Override
     public String toString() {
-        return getName();
+        return this.getName();
     }
 
     public String toStringFull() {
-        return this.getClass().getSimpleName() + " : " + getName() + '\n' +
-                "E-mail : " + getEmail() + '\n';
+        return this.getClass().getSimpleName() + " : " + this.getName() + '\n' +
+                "E-mail : " + this.getEmail() + '\n';
     }
 
-    //
+    // utils methods
 
-    public boolean getRight(Playlist playlist) {
-        return (this.equals(playlist.getOwner()) || playlist.getCollaborators().contains(this) || this instanceof Admin);
-    }
-
-    public boolean getRight(Album album) {
-        return (this.equals(album.getOwner()) || this instanceof Admin);
-    }
-
-    public boolean getRight(Class<Music> musicClass) {
-        return (this instanceof Admin || this instanceof Artist);
-    }
-
-    public boolean getRight(Account account) {
-        return (this.equals(account) || this instanceof Admin);
-    }
-
-    public static Account create() {
+    public static @Nullable Account create() {
         System.out.println("Creating new account");
 
-        Map<String, Class<?>> classes = Map.of("admin", Admin.class, "artist", Artist.class, "user", User.class);
-        List<String> classList = List.of("admin", "artist", "user");
-        Class<?> userClass = null;
+        Action action = new Action("What type of user do you want to create ?",
+                List.of("Admin", "Artist", "User"));
+        int index = action.select();
 
-        do {
-            Scanner scanner = new Scanner(System.in);
-            System.out.println("What type of user do you want to create ?");
-            for (int i = 0; i < classList.size(); i++) {
-                System.out.println("\t" + (i + 1) + " : " + classList.get(i));
-            }
-            System.out.print("-> ");
-
-            int index = -1;
-            try {
-                index = scanner.nextInt() - 1;
-
-                if (index < 0 || index >= classList.size())
-                    System.out.println("Please enter a valid index, between 1 and " + classList.size());
-
-            } catch (InputMismatchException _) {
-                System.out.println("please enter a valid index, between 1 and " + classList.size());
-            } finally {
-                System.out.println();
-                if (0 <= index && index < classList.size()) userClass = classes.get(classList.get(index));
-
-            }
-        } while (userClass == null);
-
-        if (userClass == Admin.class) {
-            return Admin.create();
-        } else if (userClass == Artist.class) {
-            return Artist.create();
-        } else if (userClass == User.class) {
-            return User.create();
-        }
-
-        return null;
+        return switch (index) {
+            case 0 -> Admin.create();
+            case 1 -> Artist.create(new Admin(false));
+            case 2 -> User.create(new Admin(false));
+            default -> null;
+        };
     }
 
-    protected static Map<String, String> accountInfo() {
-        String username;
-        do {
-            System.out.print("Username : ");
-            Scanner scanner = new Scanner(System.in);
-            username = scanner.nextLine();
-        } while (checkUsernameFormat(username));
-
-        String password;
-        do {
-            System.out.print("Password : ");
-            Scanner scanner = new Scanner(System.in);
-            password = scanner.nextLine();
-        } while (checkPasswordFormat(password));
-
-        String email = formatEmail(username);
-
-        return new HashMap<>(Map.of("username", username, "password", password, "email", email));
-    }
-
-    protected static boolean checkUsernameFormat(String username) {
-        if (username == null || username.isEmpty()) return true;
-        for (Account account : list) {
-            if (account.getName().equals(username)) {
-                System.out.println("Username already exists\n");
-                return true;
-            }
-        }
-        return false;
-    }
-
-    protected static String formatEmail(String username) {
-        return (!username.isEmpty() ? username : "default") + "@spotify.com";
-    }
-
-    protected static boolean checkEmailFormat(String email) {
-        if (email == null || email.isEmpty()) return true;
-
-        final String EMAIL_REGEX = "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$";
-        final Pattern EMAIL_PATTERN = Pattern.compile(EMAIL_REGEX);
-
-        Matcher matcher = EMAIL_PATTERN.matcher(email);
-        if (!matcher.matches()) System.out.println("Invalid email format");
-        return !matcher.matches();
-    }
-
-    protected static boolean checkPasswordFormat(String password) {
-        if (password == null || password.isEmpty()) return true;
-        /**/
-        return false;
-    }
-
-    public static Account connectSelect() {
-        Account account = null;
-
-        do {
-            Scanner scanner = new Scanner(System.in);
-            System.out.println("Select an Account ?");
-            for (int i = 0; i < list.size(); i++) {
-                System.out.println("\t" + (i + 1) + " : " + list.get(i) + " (" + list.get(i).getClass().getSimpleName() + ")");
-            }
-            System.out.print("-> ");
-
-            int index = -1;
-            try {
-                index = scanner.nextInt() - 1;
-
-                if (index < 0 || index >= list.size())
-                    System.out.println("Please enter a valid index, between 1 and " + list.size());
-
-            } catch (InputMismatchException _) {
-                System.out.println("please enter a valid index, between 1 and " + list.size());
-            } finally {
-                System.out.println();
-                if (0 <= index && index < list.size()) account = list.get(index);
-
-            }
-        } while (account == null);
-
-        return account.connect();
-    }
-
-    private Account connect() {
+    private @Nullable Account connect() {
         for (int attemptsLimit = 2; attemptsLimit >= 0; attemptsLimit--) {
             System.out.print("Password : ");
             Scanner scanner = new Scanner(System.in);
@@ -293,6 +172,96 @@ public abstract class Account {
                 this.setPassword(scanner.nextLine());
             } while (checkPasswordFormat(this.getPassword()));
         } else System.out.println("Change password failed");
+    }
+
+    // static methods
+
+    @Contract(" -> new")
+    protected static @NotNull Map<String, String> accountInfo() {
+        String username;
+        do {
+            System.out.print("Username : ");
+            Scanner scanner = new Scanner(System.in);
+            username = scanner.nextLine();
+        } while (checkUsernameFormat(username));
+
+        String password;
+        do {
+            System.out.print("Password : ");
+            Scanner scanner = new Scanner(System.in);
+            password = scanner.nextLine();
+        } while (checkPasswordFormat(password));
+
+        String email;
+        do {
+            System.out.print("Email : ");
+            Scanner scanner = new Scanner(System.in);
+            email = scanner.nextLine();
+        } while (checkEmailFormat(email));
+
+        return new HashMap<>(Map.of("username", username, "password", password, "email", email));
+    }
+
+    protected static boolean checkUsernameFormat(String username) {
+        if (username == null || username.isEmpty()) return true;
+        for (Account account : getList())
+            if (account.getName().equals(username)) {
+                System.out.println("Username already exists");
+                return true;
+            }
+        return false;
+    }
+
+    protected static boolean checkPasswordFormat(String password) {
+        if (password == null || password.isEmpty()) return true;
+        /**/
+        return false;
+    }
+
+    protected static boolean checkEmailFormat(String email) {
+        if (email == null || email.isEmpty()) return true;
+
+        final String EMAIL_REGEX = "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$";
+        final Pattern EMAIL_PATTERN = Pattern.compile(EMAIL_REGEX);
+
+        Matcher matcher = EMAIL_PATTERN.matcher(email);
+        if (!matcher.matches()) System.out.println("Invalid email format");
+        return !matcher.matches();
+    }
+
+    @Contract(pure = true)
+    protected static @NotNull String formatDefaultEmail(@NotNull String username) {
+        return (!username.isEmpty() ? username : "default") + "@spotify.com";
+    }
+
+    public static Account connectSelect() {
+        Action action = new Action("Select an Account :");
+        for (Account account : getList()) action.add(account + " (" + account.getClass().getSimpleName() + ")");
+        int index = action.select();
+
+        return getList().get(index).connect();
+    }
+
+    // right methods
+
+    public boolean hasPlaylistRight(@NotNull Playlist playlist) {
+        return (this.equals(playlist.getOwner()) || playlist.getCollaborators().contains(this) || this instanceof Admin);
+    }
+
+    public boolean hasAlbumRight(@NotNull Album album) {
+        return (this.equals(album.getOwner()) || this instanceof Admin);
+    }
+
+    public boolean hasAccountRight(Account account) {
+        return (this.equals(account) || this instanceof Admin);
+    }
+
+    public boolean hasMusicRight() {
+        return (this instanceof Admin || this instanceof Artist);
+    }
+
+    public boolean hasCreateRight() {
+        return this instanceof Admin;
     }
 
 }

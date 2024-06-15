@@ -15,13 +15,13 @@ import java.util.*;
 public class Main {
     public static void main(String[] args) {
 
-        User user1 = new User("user", "", "");
-        User user2 = new User("user2", "", "");
-        Admin admin = new Admin("admin", "", "");
+        User user1 = new User("user", null, null);
+        User user2 = new User("user2", null, null);
+        Admin admin = new Admin("admin", null, null);
 
-        Artist billie_eilish = new Artist("Billie Eilish", "", "", null, "young artist");
-        Artist artist1 = new Artist("Jsp 1", "", "", null, "artiste de teste n°1");
-        Artist artist2 = new Artist("Jsp 2", "", "", null, null);
+        Artist billie_eilish = new Artist("Billie Eilish", null, null, null, "young artist");
+        Artist artist1 = new Artist("Jsp 1", null, null, null, "artiste de teste n°1");
+        Artist artist2 = new Artist("Jsp 2", null, null, null, null);
 
         Album album1 = new Album("HIT ME HARD AND SOFT", billie_eilish, null, null, LocalDate.of(2020, 4, 14));
         Album album2 = new Album("JSP", artist1, List.of(artist2), null, LocalDate.of(2020, 4, 14));
@@ -35,18 +35,11 @@ public class Main {
         Music music5 = new Music("Jsp3", List.of(artist1), album3, Music.Genre.ROCK, 235, LocalDate.of(2020, 4, 14));
         Music music6 = new Music("Jsp4", List.of(artist1), album3, Music.Genre.ROCK, 235, LocalDate.of(2020, 4, 14));
 
-        Playlist playlist = new Playlist("playTest", user1, null, null);
-
-        playlist.addCollaborator(admin, user2);
-        playlist.add(music1, admin);
-        playlist.add(music2, admin);
-        playlist.add(music3, admin);
+        Playlist playlist = new Playlist("playTest", user1, List.of(user2), List.of(music1, music2, music3));
 
         System.out.println("---------");
 
-        billie_eilish.modifyAlbum();
-        for (Album album : billie_eilish.getAlbums())
-            System.out.println(album.toStringFull());
+
 
         System.out.print("end");
     }

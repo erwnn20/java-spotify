@@ -4,13 +4,14 @@ import com.spotify.user.Account;
 import com.spotify.user.Admin;
 import com.spotify.user.Artist;
 import com.spotify.util.Action;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.time.LocalDate;
 import java.time.Month;
 import java.time.Year;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
-import java.util.concurrent.ThreadLocalRandom;
 
 public class Music implements Listenable {
     private String title;
@@ -21,7 +22,7 @@ public class Music implements Listenable {
     private int listeners;
     private LocalDate releaseDate;
 
-    private static List<Music> list = new ArrayList<>();
+    private static final List<Music> list = new ArrayList<>();
 
     public enum Genre {
         CLASSIC, POP, ROCK, HIP_HOP, RAP,
@@ -33,16 +34,14 @@ public class Music implements Listenable {
         list.add(this);
     }
 
-    public Music(String title, List<Artist> artists, Album album, Genre genre, int time, LocalDate releaseDate) {
-        this.title = title;
-        this.artists = artists;
-        this.album = album;
-        this.genre = genre;
-        this.time = time;
-        this.releaseDate = releaseDate;
-        this.listeners = 0;
-
-        if (album != null) album.add(this, new Admin(false));
+    public Music(@NotNull String title, List<Artist> artists, Album album, @NotNull Genre genre, int time, @NotNull LocalDate releaseDate) {
+        this.setTitle(title);
+        this.setArtists(artists);
+        this.setAlbum(album);
+        this.setGenre(genre);
+        this.setTime(time);
+        this.setReleaseDate(releaseDate);
+        this.setListeners(0);
 
         list.add(this);
     }
@@ -51,7 +50,7 @@ public class Music implements Listenable {
         return title;
     }
 
-    public void setTitle(String title) {
+    public void setTitle(@NotNull String title) {
         this.title = title;
     }
 
@@ -60,7 +59,7 @@ public class Music implements Listenable {
     }
 
     public void setArtists(List<Artist> artists) {
-        this.artists = artists;
+        this.artists = artists != null ? artists : new ArrayList<>();
     }
 
     public Album getAlbum() {
@@ -68,14 +67,16 @@ public class Music implements Listenable {
     }
 
     public void setAlbum(Album album) {
+        this.getAlbum().remove(this, new Admin(false));
         this.album = album;
+        if (album != null) album.add(this, new Admin(false));
     }
 
     public Genre getGenre() {
         return genre;
     }
 
-    public void setGenre(Genre genre) {
+    public void setGenre(@NotNull Genre genre) {
         this.genre = genre;
     }
 
@@ -99,16 +100,12 @@ public class Music implements Listenable {
         return releaseDate;
     }
 
-    public void setReleaseDate(LocalDate releaseDate) {
+    public void setReleaseDate(@NotNull LocalDate releaseDate) {
         this.releaseDate = releaseDate;
     }
 
     public static List<Music> getList() {
         return list;
-    }
-
-    public static void setList(List<Music> list) {
-        Music.list = list;
     }
 
     @Override
@@ -124,63 +121,59 @@ public class Music implements Listenable {
         return Objects.hash(getTitle(), getArtists(), getAlbum(), getGenre(), getTime(), getListeners(), getReleaseDate());
     }
 
+    // format methods
+
     @Override
     public String toString() {
-        return title + " by " + getArtistsString();
+        return this.getTitle() + " by " + this.formatArtists();
     }
-
-    //
 
     @Override
     public String toSelect() {
-        return title + " (" + (album != null ? album.getTitle() : "No album") + ") by " + getArtistsString();
+        return this.getTitle() + " (" + (this.getAlbum() != null ? this.getAlbum() : "No album") + ") by " + this.formatArtists();
     }
 
     public String toStringFull() {
         StringBuilder output = new StringBuilder();
-        output.append("Title: ").append(title).append("\n");
-        if (!artists.isEmpty()) {
-            output.append("Artist").append(artists.size() > 1 ? "s" : "").append(": ");
-            for (Artist artist : artists) {
-                output.append(artist.getName()).append(", ");
-            }
-            output.setLength(output.length() - 2);
-        } else {
-            output.append("No artist listed");
-        }
+        output.append("Title: ").append(this.getTitle()).append("\n");
+
+        if (!this.getArtists().isEmpty())
+            output.append("Artist").append(this.getArtists().size() > 1 ? "s" : "").append(": ").append(this.formatArtists());
+        else output.append("No artist listed");
         output.append("\n");
-        output.append(album != null ? "Album: " + album.getTitle() : "No album").append("\n");
-        output.append("Genre: ").append(genre != null ? genre : "No genre").append("\n");
-        output.append("Time: ").append(String.format("%d:%02d", time / 60, time % 60)).append("\n");
-        output.append("Listeners: ").append(listeners).append("\n");
+
+        output.append(this.getAlbum() != null ? "Album: " + this.getAlbum().getTitle() : "No album").append("\n");
+        output.append("Genre: ").append(this.getGenre() != null ? this.getGenre() : "No genre").append("\n");
+        output.append("Time: ").append(String.format("%d:%02d", this.getTime() / 60, this.getTime() % 60)).append("\n");
+        output.append("Listeners: ").append(this.getListeners()).append("\n");
         output.append("Release Date: ").append(this.formatReleaseDate()).append("\n");
 
         return output.toString();
     }
 
-    @Override
-    public void listen(Account executor, boolean random) {
-        StringJoiner joiner = new StringJoiner(", ");
-        for (Account artist : artists) {
-            joiner.add(artist.getName());
-        }
-        System.out.println(executor.getName() + " listening : " + title + " by " + joiner);
-        listeners++;
+    private @NotNull String formatReleaseDate() {
+        return this.getReleaseDate() != null ? this.getReleaseDate().format(DateTimeFormatter.ofPattern("dd MMM. yyyy", Locale.ENGLISH)).toLowerCase() : "No release date";
     }
 
-    public String formatReleaseDate() {
-        return releaseDate != null ? releaseDate.format(DateTimeFormatter.ofPattern("dd MMM. yyyy", new Locale("en"))).toLowerCase() : "No release date";
-    }
-
-    private String getArtistsString() {
-        StringBuilder output = new StringBuilder();
-        for (int i = 0; i < artists.size(); i++) {
-            output.append(artists.get(i));
-            if (i < artists.size() - 1) output.append(", ");
-        }
-
+    private String formatArtists() {
+        StringJoiner output = new StringJoiner(", ");
+        for (Artist artist : this.getArtists()) output.add(artist.toString());
         return output.toString();
     }
+
+    // utils methods
+
+    private void addListener() {
+        this.listeners++;
+    }
+
+    @Override
+    public void listen(Account executor, boolean random) {
+        System.out.println(executor + " listening : " + this);
+        this.addListener();
+    }
+
+    // static methods
 
     private static Genre selectGenre() {
         Map<String, Genre> genres = new HashMap<>();
@@ -191,7 +184,6 @@ public class Music implements Listenable {
         }
 
         Genre output;
-
         do {
             Scanner scanner = new Scanner(System.in);
             System.out.println("Genres: " + genreJoiner);
@@ -199,14 +191,14 @@ public class Music implements Listenable {
             String genre = scanner.nextLine().toUpperCase();
 
             output = genres.get(genre);
-            if (output == null) System.out.println("Genre not found, select another one\n");
+            if (output == null) System.out.println("Genre not found, select another one");
         } while (output == null);
 
         return output;
     }
 
-    public static Music create(List<Artist> artists, Album album, Account executor) {
-        if (!executor.getRight(Music.class)) {
+    public static @Nullable Music create(List<Artist> artists, Album album, @NotNull Account executor) {
+        if (!executor.hasMusicRight()) {
             System.out.println(executor + " can't create music");
             return null;
         }
@@ -224,13 +216,11 @@ public class Music implements Listenable {
 
         System.out.print("Artists : ");
         StringJoiner artistsJoiner = new StringJoiner(", ");
-        if (!artists.isEmpty()) {
-            for (Artist artist : artists) {
-                artistsJoiner.add(artist.getName());
-            }
-        } else artistsJoiner.add("No artists");
+        if (!artists.isEmpty()) for (Artist artist : artists) artistsJoiner.add(artist.getName());
+        else artistsJoiner.add("No artists");
         System.out.println(artistsJoiner);
-        List<Artist> newArtists = Artist.createList(artists);
+
+        List<Artist> newArtists = Artist.createList(artists, executor);
         newArtists.addAll(artists);
 
         Genre genre = selectGenre();
@@ -248,7 +238,7 @@ public class Music implements Listenable {
             }
         } while (time <= 0);
 
-        int year = 0;
+        int year;
         do {
             System.out.print("Year : ");
             scanner = new Scanner(System.in);
@@ -256,98 +246,76 @@ public class Music implements Listenable {
                 year = scanner.nextInt();
             } catch (InputMismatchException _) {
                 System.out.println("Invalid year input");
+                year = 0;
             }
         } while (year == 0);
-
-        int month = 0;
+        int month;
         do {
             System.out.print("Month (number of months): ");
             scanner = new Scanner(System.in);
             try {
                 month = scanner.nextInt();
 
-                if (month < 1 || month > 12) {
-                    System.out.println("Invalid month");
-                    month = 0;
-                }
+                if (month < 1 || month > 12) throw new InputMismatchException();
             } catch (InputMismatchException _) {
                 System.out.println("Invalid month input");
                 month = 0;
             }
         } while (month == 0);
-
-        int day = 0;
+        int day;
         do {
             System.out.print("Day : ");
             scanner = new Scanner(System.in);
             try {
                 day = scanner.nextInt();
 
-                if (day < 1 || day > Month.of(month).length(Year.isLeap(year))) {
-                    System.out.println("Invalid day");
-                    day = 0;
-                }
+                if (day < 1 || day > Month.of(month).length(Year.isLeap(year))) throw new InputMismatchException();
             } catch (InputMismatchException _) {
                 System.out.println("Invalid day input");
                 day = 0;
             }
         } while (day == 0);
 
-        System.out.println("New music created : " + title + "\n");
+        System.out.println("New music created : " + title);
         return new Music(title, newArtists, album, genre, time, LocalDate.of(year, month, day));
     }
 
-    public static Music select(Account executor) {
-        if (list.isEmpty()) {
-            System.out.println("Nothing to select, there is no music created");
+    public static @Nullable Music select(Account executor) {
+        if (getList().isEmpty()) {
+            System.out.println("No music created");
             if (executor != null) return create(null, null, executor);
             else return null;
         }
 
         Action action = new Action("Select a music :");
-        for (Music music : list) {
-            action.add(music.toSelect());
-        }
-
+        for (Music music : getList()) action.add(music.toSelect());
         int index = action.select();
-        return list.get(index);
+
+        return getList().get(index);
     }
 
     public static List<Music> createList(List<Music> excludes, Account executor) {
         if (excludes == null) excludes = new ArrayList<>();
 
+        Action action = new Action("Select an option for new music :",
+                List.of("Select an existing music", "Create a new music", "Finish"));
+
         List<Music> musicList = new ArrayList<>();
-        boolean end = false;
-        while (!end) {
+        while (true) {
             Music newMusic = null;
 
-            Action action = new Action("Select an option for new music :",
-                    List.of("Select an existing music", "Create a new music", "Finish"));
             int index = action.select();
-
             switch (index) {
-                case 0:
-                    newMusic = Music.select(executor);
-                    break;
-                case 1:
-                    newMusic = Music.create(null, null, executor);
-                    break;
-                case 2:
-                    end = true;
-                    break;
-                default:
-                    System.out.println("Index out of bounds, please try again");
-            }
-
-            if (!end) {
-                if (excludes.contains(newMusic) || musicList.contains(newMusic) || newMusic == null) {
-                    System.out.println(newMusic + " can't be added at this music list");
-                } else {
-                    musicList.add(newMusic);
+                case 0 -> newMusic = Music.select(executor);
+                case 1 -> newMusic = Music.create(null, null, executor);
+                case 2 -> {
+                    return musicList;
                 }
             }
+            if (excludes.contains(newMusic) || musicList.contains(newMusic) || newMusic == null)
+                System.out.println(newMusic + " can't be added at this music list");
+            else musicList.add(newMusic);
         }
-
-        return musicList;
     }
+
 }

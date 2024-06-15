@@ -4,33 +4,31 @@ import com.spotify.music.Album;
 import com.spotify.music.Music;
 import com.spotify.music.Playlist;
 import com.spotify.util.Action;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class User extends Account {
-    private Map<String, Playlist> playlists;
+    private Map<String, Playlist> playlists = new HashMap<>();
     private boolean premium;
 
     private static final List<User> list = new ArrayList<>(); // switch to set
 
     public User() {
         super();
-
-        playlists = new HashMap<>();
         User.list.add(this);
     }
 
     public User(String name, String email, String password) {
         super(name, email, password);
-
-        premium = false;
-        playlists = new HashMap<>();
+        this.setPremium(false);
 
         Playlist musicLike = new Playlist("Likes", this, null, null);
         musicLike.setAutorisation(Playlist.Autorisation.PRIVATE);
-
         this.addPlaylist(musicLike, false, this);
+
         User.list.add(this);
     }
 
@@ -68,105 +66,38 @@ public class User extends Account {
         return Objects.hash(super.hashCode(), getPlaylists(), isPremium());
     }
 
-    //
-
-    public static User create() {
-        System.out.println("Creating new user");
-
-        Map<String, String> accountInfo = Account.accountInfo();
-
-        System.out.println("New user created : " + accountInfo.get("username"));
-        return new User(accountInfo.get("username"), accountInfo.get("email"), accountInfo.get("password"));
-    }
-
-    public static User select() {
-        if (list.isEmpty()) {
-            System.out.println("Nothing to select, there is no user");
-            return create();
-        }
-
-        Action action = new Action("Select a user");
-        for (User user : list) {
-            action.add(user.toString());
-        }
-        int index = action.select();
-
-        return list.get(index);
-    }
-
-    public static List<User> createList(List<User> excludes) {
-        if (excludes == null) excludes = new ArrayList<>();
-
-        List<User> users = new ArrayList<>();
-        boolean end = false;
-        while (!end) {
-            Action action = new Action("Select an option for new collaborator :",
-                    List.of("Select an existing user", "Create a new user", "Finish"));
-
-            int index = action.select();
-
-            User newUser = null;
-            switch (index) {
-                case 1:
-                    newUser = User.select();
-                    break;
-                case 2:
-                    newUser = User.create();
-                    break;
-                case 3:
-                    end = true;
-                    break;
-                default:
-                    System.out.println("Index out of bounds, please try again");
-            }
-
-            if (!end) {
-                if (excludes.contains(newUser) || users.contains(newUser)) {
-                    System.out.println(newUser + " can't be added to this list");
-                } else {
-                    users.add(newUser);
-                }
-            }
-        }
-
-        return users;
-    }
+    // utils methods
 
     @Override
     public void modify() {
         Action action = new Action("What do you want to change ?",
-                List.of("Name", "Email", "Password", premium ? "Cancel premium subscription" : "Pass to premium", "Exit"));
+                List.of("Name", "Email", "Password", this.isPremium() ? "Cancel premium subscription" : "Pass to premium", "Exit"));
 
         while (true) {
             int index = action.select();
 
             switch (index) {
-                case 0:
-                    this.changeName();
-                    break;
-                case 1:
-                    this.changeEmail();
-                    break;
-                case 2:
-                    this.changePassword();
-                    break;
-                case 3:
-                    premium = !premium;
-                    if (premium) System.out.println(this.getName() + " is now a premium user");
+                case 0 -> this.changeName();
+                case 1 -> this.changeEmail();
+                case 2 -> this.changePassword();
+                case 3 -> {
+                    this.setPremium(!this.isPremium());
+                    if (this.isPremium()) System.out.println(this.getName() + " is now a premium user");
                     else System.out.println(this.getName() + " is no longer a premium user");
-                    break;
-                case 4:
+                }
+                case 4 -> {
                     return;
+                }
             }
         }
     }
 
-    public void addPlaylist(Playlist playlist, boolean message, Account executor) {
-        if (!executor.getRight(this)) {
+    public void addPlaylist(Playlist playlist, boolean message, @NotNull Account executor) {
+        if (!executor.hasAccountRight(this)) {
             System.out.println("Error : " + executor.getName() + " not allowed to add a playlist to " + this.getName() + "\n");
             return;
         }
-        if (playlists.get(playlist.getTitle().toLowerCase()) != null) {
+        if (this.getPlaylists().get(playlist.getTitle().toLowerCase()) != null) {
             System.out.println("Error : Playlist (" + playlist.getTitle() + ") is already added\n");
             return;
         }
@@ -178,35 +109,50 @@ public class User extends Account {
         if (message) System.out.println("Playlist " + playlist.getTitle() + " added to " + this.getName());
     }
 
-    public Playlist createPlaylist() {
+    public void removePlaylist(Playlist playlist, boolean message, @NotNull Account executor) {
+        if (!executor.hasAccountRight(this)) {
+            System.out.println("Error : " + executor.getName() + " not allowed to remove a playlist to " + this.getName() + "\n");
+            return;
+        }
+        if (this.getPlaylists().get(playlist.getTitle().toLowerCase()) == null) {
+            System.out.println("Error : Playlist (" + playlist.getTitle() + ") is not in playlist list of " + this.getName() + "\n");
+            return;
+        }
+        this.playlists.remove(playlist.getTitle().toLowerCase());
+        if (message) System.out.println("Playlist " + playlist.getTitle() + " removed to " + this.getName());
+    }
+
+    public void createPlaylist() {
         System.out.println(this.getName() + " creating a new playlist");
-        return Playlist.create(this);
+        Playlist.create(this);
+    }
+
+    public void modifyPlaylist() {
+        final Playlist playlist = this.selectPlaylist(true);
+        if (playlist != null) playlist.modify(this);
     }
 
     public Playlist selectPlaylist(boolean selectLike) {
-        if (!selectLike && playlists.size() <= 1) {
+        if (!selectLike && this.getPlaylists().size() <= 1) {
             System.out.println("No playlist to select");
             return null;
         }
 
         while (true) {
             Scanner scanner = new Scanner(System.in);
-            List<String> keys = new ArrayList<>(playlists.keySet());
+            List<String> keys = new ArrayList<>(this.getPlaylists().keySet());
 
             System.out.println("Select an playlist :");
-            for (int i = 0; i < keys.size(); i++) {
-                if (selectLike) System.out.println((i + 1) + ": " + playlists.get(keys.get(i)).getTitle());
+            for (int i = 0; i < keys.size(); i++)
+                if (selectLike) System.out.println((i + 1) + ": " + this.getPlaylists().get(keys.get(i)).getTitle());
                 else if (!keys.get(i).equals("likes"))
-                    System.out.println((i + 1) + ": " + playlists.get(keys.get(i)).getTitle());
-            }
+                    System.out.println((i + 1) + ": " + this.getPlaylists().get(keys.get(i)).getTitle());
 
-            System.out.print("\nEnter the name or index of the playlist : ");
+            System.out.print("\nEnter the name or index of the playlist -> ");
             String input = scanner.nextLine().toLowerCase();
 
             if (!selectLike && input.equals("likes")) input = "";
-            if (playlists.containsKey(input)) {
-                return playlists.get(input);
-            }
+            if (this.getPlaylists().containsKey(input)) return this.getPlaylists().get(input);
 
             try {
                 int index = Integer.parseInt(input) - 1;
@@ -215,10 +161,8 @@ public class User extends Account {
                     if (!selectLike && keys.get(index).equals("likes")) throw new NumberFormatException();
 
                     String key = keys.get(index);
-                    return playlists.get(key);
-
+                    return this.getPlaylists().get(key);
                 } else throw new NumberFormatException();
-
             } catch (NumberFormatException e) {
                 System.out.println("Invalid input. Please enter a valid name or index.\n");
             }
@@ -240,164 +184,191 @@ public class User extends Account {
         } while (true);
     }
 
-    public void listen() { // fragmenter en fonction de ce que t'écoute;
+    // static methods
+
+    public static @Nullable User create(@NotNull Account executor) {
+        if (!executor.hasCreateRight()) {
+            System.out.println(executor + " can't create user");
+            return null;
+        }
+
+        System.out.println("Creating new user");
+        Map<String, String> accountInfo = Account.accountInfo();
+
+        System.out.println("New user created : " + accountInfo.get("username"));
+        return new User(accountInfo.get("username"), accountInfo.get("email"), accountInfo.get("password"));
+    }
+
+    public static @Nullable User select(Account executor) {
+        if (getUserList().isEmpty()) {
+            System.out.println("Nothing to select, there is no user");
+            if (executor.hasCreateRight()) return User.create(executor);
+            return null;
+        }
+
+        Action action = new Action("Select a user");
+        for (User user : getUserList()) action.add(user.toString());
+        int index = action.select();
+
+        return getUserList().get(index);
+    }
+
+    public static List<User> createList(List<User> excludes, Account executor) {
+        if (excludes == null) excludes = new ArrayList<>();
+
+        Action action = new Action("Select an option for new collaborator :",
+                List.of("Select an existing user", "Create a new user", "Finish"));
+
+        List<User> userList = new ArrayList<>();
+        while (true) {
+            User newUser = null;
+
+            int index = action.select();
+            switch (index) {
+                case 1 -> newUser = User.select(executor);
+                case 2 -> newUser = User.create(executor);
+                case 3 -> {
+                    return userList;
+                }
+            }
+            if (excludes.contains(newUser) || userList.contains(newUser))
+                System.out.println(newUser + " can't be added to this list");
+            else userList.add(newUser);
+        }
+    }
+
+    // listen methods
+
+    private void listen(Music music) {
+        Action action = new Action("What's next ?",
+                List.of("Continue listening", "Add to a playlist", "Remove from a playlist", "Exit listening"));
+        while (true) {
+            if (music == null) return;
+            music.listen(this, false);
+            System.out.println();
+
+            while (true) {
+                int index = action.select();
+                switch (index) {
+                    case 0 -> {
+                        if (this.isPremium()) music = Music.select(this);
+                        else music = Music.getList().get(ThreadLocalRandom.current().nextInt(Music.getList().size()));
+                    }
+                    case 1 -> {
+                        Playlist playlist = this.selectPlaylist(true);
+                        playlist.add(music, this);
+                    }
+                    case 2 -> {
+                        Playlist playlist2 = this.selectPlaylist(true);
+                        playlist2.remove(music, this);
+                    }
+                    case 3 -> {
+                        return;
+                    }
+                }
+                if (index == 0) break;
+            }
+        }
+    }
+
+    private void listen(Playlist playlist, boolean publicPlaylist) {
+        Action action = new Action("What's next ?",
+                List.of("Change playlist", "Exit listening"));
+
+        while (true) {
+            if (playlist == null) return;
+
+            boolean random = true;
+            if (this.isPremium()) {
+                Scanner scanner = new Scanner(System.in);
+                System.out.print("Listen to this playlist in random mode? [y/N] : ");
+                String input = scanner.nextLine().toLowerCase();
+                random = List.of("y", "yes").contains(input);
+            }
+            playlist.listen(this, random);
+            System.out.println();
+            if (publicPlaylist) {
+                this.askFollowPlaylist(playlist);
+                System.out.println();
+            }
+
+            int index = action.select();
+            switch (index) {
+                case 0 -> playlist = (publicPlaylist) ? Playlist.select() : this.selectPlaylist(true);
+                case 1 -> {
+                    return;
+                }
+            }
+        }
+    }
+
+    private void listen(Album album) {
+        Action action = new Action("What's next ?",
+                List.of("Change album", "Exit listening"));
+
+        while (true) {
+            if (album == null) return;
+
+            boolean random = true;
+            if (this.isPremium()) {
+                Scanner scanner = new Scanner(System.in);
+                System.out.print("Listen to this album in random mode? [y/N] : ");
+                String input = scanner.nextLine().toLowerCase();
+                random = List.of("y", "yes").contains(input);
+            }
+            album.listen(this, random);
+            System.out.println();
+            this.askFollowPlaylist(album);
+            System.out.println();
+
+            int index = action.select();
+            switch (index) {
+                case 0 -> album = Album.select();
+                case 1 -> {
+                    return;
+                }
+            }
+        }
+    }
+
+    private void listen(Artist artist) {
+        Action action = new Action("What's next ?",
+                List.of("Change artist", "Exit listening"));
+
+        while (true) {
+            if (artist == null) return;
+
+            boolean random = true;
+            if (this.isPremium()) {
+                Scanner scanner = new Scanner(System.in);
+                System.out.print("Listen to this artist in random mode? [y/N] : ");
+                String input = scanner.nextLine().toLowerCase();
+                random = List.of("y", "yes").contains(input);
+            }
+            artist.listen(this, random);
+            System.out.println();
+
+            int index = action.select();
+            switch (index) {
+                case 0 -> artist = Artist.select(this);
+                case 1 -> {
+                    return;
+                }
+            }
+        }
+    }
+
+    public void listen() {
         Action action = new Action("What do you want to listen to?",
                 List.of("Music", "Your Playlist", "Public Playlist", "Album", "Artist"));
-
         int index = action.select();
 
         switch (index) {
-            case 0:
-                boolean continueListening0 = true;
-                Music music = Music.select(this);
-                do {
-                    music.listen(this, false);
-                    System.out.println();
-
-                    boolean continueLoop = true;
-                    do {
-                        action.setMessage("What's next ?");
-                        action.setList(List.of("Continue listening", "Add to a playlist", "Remove from a playlist", "Exit listening"));
-                        index = action.select();
-
-                        switch (index) {
-                            case 0:
-                                continueLoop = false;
-                                if (this.isPremium()) music = Music.select(this);
-                                else
-                                    music = Music.getList().get(ThreadLocalRandom.current().nextInt(Music.getList().size()));
-                                break;
-                            case 1:
-                                Playlist playlist = this.selectPlaylist(true);
-                                playlist.add(music, this);
-                                break;
-                            case 2:
-                                Playlist playlist2 = this.selectPlaylist(true);
-                                playlist2.remove(music, this);
-                                break;
-                            case 3:
-                                continueLoop = false;
-                                continueListening0 = false;
-                                break;
-                        }
-                    } while (continueLoop);
-                } while (continueListening0);
-                break;
-            case 1:
-                boolean continueListening1 = true;
-                Playlist playlist = this.selectPlaylist(true);
-                do {
-                    boolean random = true;
-                    if (this.isPremium()) {
-                        Scanner scanner = new Scanner(System.in);
-                        System.out.print("Listen to this playlist in random mode? [y/N] : ");
-                        String input = scanner.nextLine().toLowerCase();
-                        random = List.of("y", "yes").contains(input);
-                    }
-                    playlist.listen(this, random);
-                    System.out.println();
-
-                    action.setMessage("What's next ?");
-                    action.setList(List.of("Change playlist", "Exit listening"));
-                    index = action.select();
-
-                    switch (index) {
-                        case 0:
-                            playlist = this.selectPlaylist(true);
-                            break;
-                        case 1:
-                            continueListening1 = false;
-                            break;
-                    }
-                } while (continueListening1);
-                break;
-            case 2:
-                boolean continueListening2 = true;
-                Playlist playlist2 = Playlist.select();
-                do {
-                    boolean random = true;
-                    if (this.isPremium()) {
-                        Scanner scanner = new Scanner(System.in);
-                        System.out.print("Listen to this playlist in random mode? [y/N] : ");
-                        String input = scanner.nextLine().toLowerCase();
-                        random = List.of("y", "yes").contains(input);
-                    }
-                    playlist2.listen(this, random);
-                    System.out.println();
-                    this.askFollowPlaylist(playlist2);
-                    System.out.println();
-
-                    action.setMessage("What's next ?");
-                    action.setList(List.of("Change playlist", "Exit listening"));
-                    index = action.select();
-
-                    switch (index) {
-                        case 0:
-                            playlist2 = Playlist.select();
-                            break;
-                        case 1:
-                            continueListening2 = false;
-                            break;
-                    }
-                } while (continueListening2);
-                break;
-            case 3:
-                boolean continueListening3 = true;
-                Album album = Album.select();
-                do {
-                    boolean random = true;
-                    if (this.isPremium()) {
-                        Scanner scanner = new Scanner(System.in);
-                        System.out.print("Listen to this album in random mode? [y/N] : ");
-                        String input = scanner.nextLine().toLowerCase();
-                        random = List.of("y", "yes").contains(input);
-                    }
-                    album.listen(this, random);
-                    System.out.println();
-                    this.askFollowPlaylist(album);
-                    System.out.println();
-
-                    action.setMessage("What's next ?");
-                    action.setList(List.of("Change album", "Exit listening"));
-                    index = action.select();
-
-                    switch (index) {
-                        case 0:
-                            album = Album.select();
-                            break;
-                        case 1:
-                            continueListening3 = false;
-                            break;
-                    }
-                } while (continueListening3);
-                break;
-            case 4:
-                boolean continueListening4 = true;
-                Artist artist = Artist.select();
-                do {
-                    boolean random = true;
-                    if (this.isPremium()) {
-                        Scanner scanner = new Scanner(System.in);
-                        System.out.print("Listen to this artist in random mode? [y/N] : ");
-                        String input = scanner.nextLine().toLowerCase();
-                        random = List.of("y", "yes").contains(input);
-                    }
-                    artist.listen(this, random);
-
-                    action.setMessage("What's next ?");
-                    action.setList(List.of("Change artist", "Exit listening"));
-                    index = action.select();
-
-                    switch (index) {
-                        case 0:
-                            artist = Artist.select();
-                            break;
-                        case 1:
-                            continueListening4 = false;
-                            break;
-                    }
-                } while (continueListening4);
-                break;
+            case 0 -> this.listen(Music.select(this));
+            case 1 -> this.listen(this.selectPlaylist(true), false);
+            case 2 -> this.listen(Playlist.select(), true);
+            case 3 -> this.listen(Album.select());
+            case 4 -> this.listen(Artist.select(this));
         }
     }
 

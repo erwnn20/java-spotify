@@ -1,12 +1,10 @@
 package com.spotify.util;
 
-import com.spotify.music.Playlist;
 import com.spotify.user.Account;
 import com.spotify.user.Admin;
 import com.spotify.user.Artist;
 import com.spotify.user.User;
 
-import javax.swing.*;
 import java.util.*;
 
 public abstract class Script {
@@ -21,10 +19,8 @@ public abstract class Script {
             while (currentAccount == null) {
                 action.setList(List.of("Connect", "Create a new account", "End program"));
                 System.out.println("Welcome to Spotify !");
-                for (int i = 0; i < action.size(); i++) {
-                    System.out.println(((action.get(i).equals("Connect") && Account.getList().isEmpty()) ? "-" : i + 1) +
-                            " : " + action.get(i));
-                }
+                for (int i = 0; i < action.size(); i++)
+                    System.out.println(((action.get(i).equals("Connect") && Account.getList().isEmpty()) ? "-" : i + 1) + " : " + action.get(i));
                 System.out.print("-> ");
                 input = new Scanner(System.in);
 
@@ -39,15 +35,12 @@ public abstract class Script {
                     index = -1;
                 } finally {
                     switch (index) {
-                        case 0:
+                        case 0 -> {
                             if (Account.getList().isEmpty()) System.out.println("No account to log in to");
                             else currentAccount = Account.connectSelect();
-                            break;
-                        case 1:
-                            currentAccount = Account.create();
-                            break;
-                        case 2:
-                            System.exit(0);
+                        }
+                        case 1 -> currentAccount = Account.create();
+                        case 2 -> System.exit(0);
                     }
                     System.out.println();
                 }
@@ -57,8 +50,6 @@ public abstract class Script {
             action.setMessage("Select an action :");
             if (currentAccount.getClass() == Admin.class) {
                 action.setList(List.of("Modify profile", "Log out"));
-
-
             }
 
             //
@@ -68,23 +59,11 @@ public abstract class Script {
 
                 int index = action.select();
                 switch (index) {
-                    case 0:
-                        break;
-
-                    case 1:
-                        break;
-
-                    case 2:
-                        ((Artist) currentAccount).modifyAlbum();
-                        break;
-
-                    case 3:
-                        currentAccount.modify();
-                        break;
-
-                    case 4:
-                        currentAccount = null;
-                        break;
+                    case 0 -> {}
+                    case 1 -> {}
+                    case 2 -> ((Artist) currentAccount).modifyAlbum();
+                    case 3 -> currentAccount.modify();
+                    case 4 -> currentAccount = null;
                 }
             }
 
@@ -95,32 +74,15 @@ public abstract class Script {
 
                 int index = action.select();
                 switch (index) {
-                    case 0:
-                        ((User) currentAccount).listen();
-                        break;
-
-                    case 1:
-                        ((User) currentAccount).createPlaylist();
-                        break;
-
-                    case 2:
-                        final Playlist playlist = ((User) currentAccount).selectPlaylist(true);
-                        if (playlist != null) {
-                            playlist.modify(currentAccount);
-                        }
-                        break;
-
-                    case 3:
-                        currentAccount.modify();
-                        break;
-
-                    case 4:
-                        currentAccount = null;
-                        break;
+                    case 0 -> ((User) currentAccount).listen();
+                    case 1 -> ((User) currentAccount).createPlaylist();
+                    case 2 -> ((User) currentAccount).modifyPlaylist();
+                    case 3 -> currentAccount.modify();
+                    case 4 -> currentAccount = null;
                 }
             }
 
-
         }
     }
+
 }
