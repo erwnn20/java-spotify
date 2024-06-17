@@ -65,14 +65,23 @@ public class User extends Account {
         return Objects.hash(super.hashCode(), getPlaylists(), isPremium());
     }
 
+    // format methods
+
+    @Override
+    public String toStringFull() {
+        return this.getClass().getSimpleName() + " : " + this.getName() + " (" + (this.isPremium() ? "Premium" : "Free") + ")" + '\n' +
+                "E-mail : " + this.getEmail() + '\n';
+    }
+
     // utils methods
 
     @Override
     public void modify() {
-        Action action = new Action("What do you want to change ?",
-                List.of("Name", "Email", "Password", this.isPremium() ? "Cancel premium subscription" : "Pass to premium", "Exit"));
+        Action action = new Action();
 
         while (true) {
+            action.setMessage(this.toStringFull() + "\nWhat do you want to change ?");
+            action.setList(List.of("Name", "Email", "Password", this.isPremium() ? "Cancel premium subscription" : "Pass to premium", "Exit"));
             int index = action.select();
 
             switch (index) {
@@ -127,8 +136,16 @@ public class User extends Account {
     }
 
     public void modifyPlaylist() {
-        final Playlist playlist = this.selectPlaylist(true);
-        if (playlist != null) playlist.modify(this);
+        final Playlist playlist = this.selectPlaylist(false);
+        if (playlist != null) {
+            final String exTitle = playlist.getTitle().toLowerCase();
+            System.out.println();
+            playlist.modify(this);
+            if (!playlist.getTitle().toLowerCase().equals(exTitle)) {
+                this.playlists.remove(exTitle);
+                this.addPlaylist(playlist, false, this);
+            }
+        }
     }
 
     public Playlist selectPlaylist(boolean selectLike) {
@@ -143,11 +160,11 @@ public class User extends Account {
 
             System.out.println("Select an playlist :");
             for (int i = 0; i < keys.size(); i++)
-                if (selectLike) System.out.println((i + 1) + ": " + this.getPlaylists().get(keys.get(i)).getTitle());
+                if (selectLike) System.out.println((i + 1) + ": " + this.getPlaylists().get(keys.get(i)).toSelect());
                 else if (!keys.get(i).equals("likes"))
                     System.out.println((i + 1) + ": " + this.getPlaylists().get(keys.get(i)).getTitle());
 
-            System.out.print("\nEnter the name or index of the playlist -> ");
+            System.out.print("Enter the name or index of the playlist -> ");
             String input = scanner.nextLine().toLowerCase();
 
             if (!selectLike && input.equals("likes")) input = "";
@@ -177,7 +194,7 @@ public class User extends Account {
             if (List.of("yes", "y").contains(input)) {
                 this.addPlaylist(playlist, true, this);
                 return;
-            } else if (List.of("no", "n").contains(input)) return;
+            } else if (List.of("no", "n", "").contains(input)) return;
             else System.out.println("Invalid input.\n");
 
         } while (true);
@@ -224,15 +241,16 @@ public class User extends Account {
 
             int index = action.select();
             switch (index) {
-                case 1 -> newUser = User.select(executor);
-                case 2 -> newUser = User.create(executor);
-                case 3 -> {
+                case 0 -> newUser = User.select(executor);
+                case 1 -> newUser = User.create(executor);
+                case 2 -> {
                     return userList;
                 }
             }
-            if (excludes.contains(newUser) || userList.contains(newUser))
-                System.out.println(newUser + " can't be added to this list");
-            else userList.add(newUser);
+            if (newUser != null)
+                if (excludes.contains(newUser) || userList.contains(newUser))
+                    System.out.println(newUser + " can't be added to this list");
+                else userList.add(newUser);
         }
     }
 
@@ -255,7 +273,7 @@ public class User extends Account {
                     }
                     case 1 -> {
                         Playlist playlist = this.selectPlaylist(true);
-                        playlist.add(music, this);
+                        playlist.add(music, true, this);
                     }
                     case 2 -> {
                         Playlist playlist2 = this.selectPlaylist(true);

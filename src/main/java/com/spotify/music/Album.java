@@ -25,6 +25,7 @@ public class Album extends Playlist {
         this.setReleaseDate(releaseDate);
 
         artist.newAlbum(this, false, artist);
+        for (Music music : this.getPlaylist()) music.setAlbum(this);
 
         list.add(this);
     }
@@ -117,7 +118,7 @@ public class Album extends Playlist {
             System.out.println(newMusic.getTitle() + " is already in this album");
             return;
         }
-        this.add(newMusic, this.getOwner());
+        this.add(newMusic, false, this.getOwner());
     }
 
     public void modify(@NotNull Account executor) {
@@ -126,10 +127,9 @@ public class Album extends Playlist {
             return;
         }
 
-        Action action = new Action("What do you want to change ?",
-                List.of("Add music", "Remove music", "Add a collaborator", "Remove a collaborator", "Exit"));
-
+        Action action = new Action(List.of("Add music", "Remove music", "Add a collaborator", "Remove a collaborator", "Exit"));
         while (true) {
+            action.setMessage(this.toStringFull() + "\nWhat do you want to change ?");
             int index = action.select();
 
             switch (index) {
@@ -192,7 +192,7 @@ public class Album extends Playlist {
         System.out.print("Do you already want to add music ? [y/N] : ");
         input = new Scanner(System.in);
         choice = input.nextLine().toLowerCase();
-        List<Music> musicList = List.of("y", "yes").contains(choice) ? Music.createList(null, executor) : null;
+        List<Music> musicList = List.of("y", "yes").contains(choice) ? Music.createList(null, false, executor) : null;
         Set<Music> musicSet = musicList != null ? new HashSet<>(musicList) : null;
 
         LocalDate date = Music.createDate();

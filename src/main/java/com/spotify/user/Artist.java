@@ -8,6 +8,7 @@ import com.spotify.util.Action;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.io.Flushable;
 import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -29,7 +30,6 @@ public class Artist extends Account implements Listenable {
         this.setDescription(description);
 
         Playlist singlesInitiate = new Playlist("Singles", this, null, null);
-        singlesInitiate.setAutorisation(Playlist.Autorisation.PRIVATE);
         this.setSingles(singlesInitiate);
 
         Artist.list.add(this);
@@ -117,14 +117,26 @@ public class Artist extends Account implements Listenable {
 
     @Override
     public void listen(Account executor, boolean random) {
-        Album album;
+        if (this.getAlbums().isEmpty() && this.getSingles().getPlaylist().isEmpty()) {
+            System.out.println("No albums and singles for " + this.getName());
+            return;
+        }
+
+        Playlist album;
         while (true) {
+            if (random) {
+                do {
+                    final int albumIndex = ThreadLocalRandom.current().nextInt(this.getAlbums().size() + 1);
+                    if (albumIndex < this.getAlbums().size()) album = this.getAlbums().get(albumIndex);
+                    else album = this.getSingles();
+                } while (album.getSize() <= 0);
 
-            if (random) album = this.getAlbums().get(ThreadLocalRandom.current().nextInt(this.getAlbums().size()));
-            else album = this.selectAlbum();
-
-            int musicIndex = ThreadLocalRandom.current().nextInt(album.getSize());
-            album.getPlaylist().get(musicIndex).listen(executor, false);
+                final int musicIndex = ThreadLocalRandom.current().nextInt(album.getSize());
+                album.getPlaylist().get(musicIndex).listen(executor, false);
+            } else {
+                album = this.selectPlaylist();
+                album.listen(executor, true);
+            }
 
             Scanner scanner = new Scanner(System.in);
             System.out.print("Stop listening to " + this.getName() + " ? [y/N] : ");
@@ -133,18 +145,15 @@ public class Artist extends Account implements Listenable {
             if (List.of("yes", "y").contains(input)) return;
             else if (!List.of("no", "n", "").contains(input))
                 System.out.println("Invalid input, continue to listening " + this.getName() + "...");
-
             System.out.println();
-
         }
     }
 
     @Override
     public void modify() {
-        Action action = new Action("What do you want to change ?",
-                List.of("Name", "Email", "Password", "Description", "Exit"));
-
+        Action action = new Action(List.of("Name", "Email", "Password", "Description", "Exit"));
         while (true) {
+            action.setMessage(this.toStringFull() + "\nWhat do you want to change ?");
             int index = action.select();
 
             switch (index) {
@@ -201,10 +210,26 @@ public class Artist extends Account implements Listenable {
         }
 
         Action action = new Action("Select album :");
-        for (Album album : this.getAlbums()) action.add(album.getTitle());
+        for (Album album : this.getAlbums()) action.add(album.toSelect());
         int index = action.select();
 
         return this.getAlbums().get(index);
+    }
+
+    public Playlist selectPlaylist() {
+        if (this.getAlbums().isEmpty() && this.getSingles().getPlaylist().isEmpty()) {
+            System.out.println("No album to select");
+            return null;
+        }
+
+        List<Playlist> playlists = new ArrayList<>(this.getAlbums());
+        playlists.add(this.getSingles());
+
+        Action action = new Action("Select album :");
+        for (Playlist playlist : playlists) action.add(playlist.toSelect());
+        int index = action.select();
+
+        return playlists.get(index);
     }
 
     public void createAlbum() {
@@ -214,7 +239,7 @@ public class Artist extends Account implements Listenable {
 
     public void createSingle() {
         Music newSingle = Music.create(List.of(this), null, this);
-        this.singles.add(newSingle, this);
+        this.singles.add(newSingle, false, this);
     }
 
     // static methods
@@ -273,9 +298,10 @@ public class Artist extends Account implements Listenable {
                     return artistList;
                 }
             }
-            if (excludes.contains(newArtist) || artistList.contains(newArtist))
-                System.out.println(newArtist + " can't be added as collaborator");
-            else artistList.add(newArtist);
+            if (newArtist != null)
+                if (excludes.contains(newArtist) || artistList.contains(newArtist))
+                    System.out.println(newArtist + " can't be added as collaborator");
+                else artistList.add(newArtist);
         }
     }
 

@@ -12,7 +12,6 @@ import java.time.Month;
 import java.time.Year;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
-import java.util.spi.LocaleServiceProvider;
 
 public class Music implements Listenable {
     private String title;
@@ -70,7 +69,7 @@ public class Music implements Listenable {
     public void setAlbum(Album album) {
         if (this.getAlbum() != null) this.album.remove(this, new Admin(false));
         this.album = album;
-        if (this.getAlbum() != null) this.album.add(this, new Admin(false));
+        if (this.getAlbum() != null) this.album.add(this, false, new Admin(false));
     }
 
     public Genre getGenre() {
@@ -131,7 +130,7 @@ public class Music implements Listenable {
 
     @Override
     public String toSelect() {
-        return this.getTitle() + " (" + (this.getAlbum() != null ? this.getAlbum() : "No album") + ") by " + this.formatArtists();
+        return this.getTitle() + " by " + this.formatArtists() + " - " + this.formatReleaseDate() + " (" + this.getAlbum().getTitle() + ")";
     }
 
     public String toStringFull() {
@@ -259,7 +258,7 @@ public class Music implements Listenable {
         return getList().get(index);
     }
 
-    public static List<Music> createList(List<Music> excludes, Account executor) {
+    public static List<Music> createList(List<Music> excludes, boolean duplicates, Account executor) {
         if (excludes == null) excludes = new ArrayList<>();
 
         Action action = new Action("Select an option for new music :",
@@ -277,9 +276,22 @@ public class Music implements Listenable {
                     return musicList;
                 }
             }
-            if (excludes.contains(newMusic) || musicList.contains(newMusic) || newMusic == null)
-                System.out.println(newMusic + " can't be added at this music list");
-            else musicList.add(newMusic);
+            if (newMusic != null)
+                if (excludes.contains(newMusic) || musicList.contains(newMusic))
+                    if (duplicates)
+                        do {
+                            Scanner scanner = new Scanner(System.in);
+                            System.out.println(newMusic.getTitle() + " is already in this playlist");
+                            System.out.print("Would you add it anyway ? [y/N] : ");
+                            String input = scanner.nextLine().toLowerCase();
+                            if (List.of("yes", "y").contains(input)) {
+                                musicList.add(newMusic);
+                                break;
+                            } else if (!List.of("no", "n", "").contains(input)) break;
+                            else System.out.println("Invalid input");
+                        } while (true);
+                    else System.out.println(newMusic + " can't be added at this music list");
+                else musicList.add(newMusic);
         }
     }
 

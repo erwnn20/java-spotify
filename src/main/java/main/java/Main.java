@@ -8,11 +8,9 @@ import com.spotify.user.Admin;
 import com.spotify.user.Artist;
 import com.spotify.user.User;
 import com.spotify.util.Action;
-import com.spotify.util.Script;
 
 import java.time.LocalDate;
 import java.util.*;
-
 
 public class Main {
     public static void main(String[] args) {
@@ -110,7 +108,7 @@ public class Main {
         Artist artist2 = new Artist("Jsp 2", null, null, null, null);
 
         Album album2 = new Album("JSP", artist1, List.of(artist2), null, LocalDate.of(2020, 4, 14));
-        Album album3 = new Album("First", artist1,null, null, LocalDate.of(2012, 7, 14));
+        Album album3 = new Album("First", artist1, null, null, LocalDate.of(2012, 7, 14));
 
         Music music1 = new Music("Chihiro", List.of(billie_eilish), null, Music.Genre.POP, 303, LocalDate.of(2024, 5, 17));
 
@@ -123,24 +121,6 @@ public class Main {
         Album album1 = new Album("HIT ME HARD AND SOFT", billie_eilish, null, Set.of(music1), LocalDate.of(2020, 4, 14));
 
         Playlist playlist = new Playlist("playTest", user1, List.of(user2), List.of(music1, music2, music3));
-
-        /*System.out.println(user1.toStringFull());
-        System.out.println(user2.toStringFull());
-        System.out.println(admin.toStringFull());
-        System.out.println(billie_eilish.toStringFull());
-        System.out.println(artist1.toStringFull());
-        System.out.println(artist2.toStringFull());
-        System.out.println(album1.toStringFull());
-        System.out.println(album2.toStringFull());
-        System.out.println(album3.toStringFull());
-        System.out.println(music1.toStringFull());
-        System.out.println(music2.toStringFull());
-        System.out.println(music3.toStringFull());
-        System.out.println(music4.toStringFull());
-        System.out.println(music5.toStringFull());
-        System.out.println(music6.toStringFull());
-        System.out.println(playlist.toStringFull());
-        System.out.println("\n------------\n");*/
     }
 
 }

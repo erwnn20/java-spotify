@@ -18,6 +18,10 @@ public class Action {
         this.setList(new ArrayList<>());
     }
 
+    public Action(List<String> list) {
+        this.setList(list);
+    }
+
     public Action(String message, List<String> list) {
         this.setMessage(message);
         this.setList(list);

@@ -1,6 +1,7 @@
 package com.spotify.music;
 
 import com.spotify.user.Account;
+import com.spotify.user.Artist;
 import com.spotify.user.User;
 import com.spotify.util.Action;
 import org.jetbrains.annotations.Contract;
@@ -53,7 +54,7 @@ public class Playlist implements Listenable {
     }
 
     public void setPlaylist(List<Music> playlist) {
-        this.playlist = playlist != null ? playlist : new ArrayList<>();
+        this.playlist = playlist != null ? new ArrayList<>(playlist) : new ArrayList<>();
         this.updateSize();
         this.updateTime();
     }
@@ -221,10 +222,11 @@ public class Playlist implements Listenable {
             return;
         }
 
-        Action action = new Action("What do you want to change ?",
-                List.of("Title", "Add music", "Remove music", "Add a collaborator", "Remove a collaborator", (this.getAutorisation() == Autorisation.PUBLIC) ? "Make the playlist private" : "Make the playlist public", "Exit"));
-
+        Action action = new Action();
         while (true) {
+            action.setMessage(this.toStringFull() + "\nWhat do you want to change ?");
+            action.setList(List.of("Title", "Add music", "Remove music", "Add a collaborator", "Remove a collaborator",
+                    (this.getAutorisation() == Autorisation.PUBLIC) ? "Make the playlist private" : "Make the playlist public", "Exit"));
             int index = action.select();
 
             switch (index) {
@@ -266,15 +268,27 @@ public class Playlist implements Listenable {
         this.setSize(this.getPlaylist().size());
     }
 
-    public void add(Music music, @NotNull Account executor) {
+    public void add(Music music, boolean duplicates, @NotNull Account executor) {
         if (!executor.hasPlaylistRight(this)) {
             System.out.println("Error: " + executor.getName() + " is not allowed to add to this playlist");
             return;
         }
-        if (this.getPlaylist().contains(music)) {
-            System.out.println("Error: " + executor.getName() + " is already added to this playlist");
-            return;
-        }
+        if (this.getPlaylist().contains(music))
+            if (duplicates)
+                do {
+                    Scanner scanner = new Scanner(System.in);
+                    System.out.println(music.getTitle() + " is already in this playlist");
+                    System.out.print("Would you add it anyway ? [y/N] : ");
+                    String input = scanner.nextLine().toLowerCase();
+                    if (List.of("yes", "y").contains(input)) break;
+                    else if (!List.of("no", "n", "").contains(input)) return;
+                    else System.out.println("Invalid input");
+                } while (true);
+            else {
+                System.out.println("Error: " + executor.getName() + " is already added to this playlist");
+                return;
+            }
+        System.out.println(music.getTitle() + " added to the " + this.getTitle() + '\n');
         this.playlist.add(music);
         this.updateSize();
         this.updateTime();
@@ -284,18 +298,7 @@ public class Playlist implements Listenable {
         Music newMusic = Music.select(null);
         if (newMusic == null) return;
 
-        if (this.getPlaylist().contains(newMusic))
-            do {
-                Scanner scanner = new Scanner(System.in);
-                System.out.println(newMusic.getTitle() + " is already in this playlist");
-                System.out.print("Would you add it anyway ? [y/N] : ");
-                String input = scanner.nextLine().toLowerCase();
-                if (List.of("yes", "y").contains(input)) break;
-                else if (!List.of("no", "n", "").contains(input)) return;
-                else System.out.println("Invalid input");
-            } while (true);
-
-        this.add(newMusic, this.getOwner());
+        this.add(newMusic, true, this.getOwner());
     }
 
     public void remove(Music music, @NotNull Account executor) {
@@ -305,10 +308,11 @@ public class Playlist implements Listenable {
         }
 
         if (this.playlist.remove(music)) {
-            System.out.println("remove" + music + " from " + this.getTitle());
+            System.out.println(music + " removed from " + this.getTitle());
             this.updateSize();
             this.updateTime();
         } else System.out.println(music.getTitle() + " can't be removed from " + this);
+        System.out.println();
     }
 
     protected void remove() {
@@ -329,10 +333,13 @@ public class Playlist implements Listenable {
     }
 
     protected void addCollaborator(Account executor) {
-        User newUser = User.select(executor);
+        Account newUser;
+        if (this.getClass() == Album.class) newUser = Artist.select(executor);
+        else newUser = User.select(executor);
+
         if (newUser == null) return;
-        if (this.getCollaborators().contains(newUser) && newUser.equals(this.getOwner())) {
-            System.out.println("Error: " + newUser.getName() + " is already added to this playlist\n");
+        if (this.getOwner().equals(newUser) || this.getCollaborators().contains(newUser)) {
+            System.out.println("Error: " + newUser.getName() + " is already a collaborator to " + this.getTitle() + "\n");
             return;
         }
         this.collaborators.add(newUser);
@@ -378,7 +385,7 @@ public class Playlist implements Listenable {
         System.out.print("Do you already want to add music ? [y/N] : ");
         input = new Scanner(System.in);
         choice = input.nextLine().toLowerCase();
-        List<Music> musicList = List.of("y", "yes").contains(choice) ? Music.createList(null, creator) : null;
+        List<Music> musicList = List.of("y", "yes").contains(choice) ? Music.createList(null, true, creator) : null;
 
         System.out.println();
         return new Playlist(title, creator, collaborators, musicList);
@@ -391,7 +398,7 @@ public class Playlist implements Listenable {
         }
 
         Action action = new Action("Choose a playlist :");
-        for (Playlist playlist : getPublicList()) action.add(playlist.toString());
+        for (Playlist playlist : getPublicList()) action.add(playlist.toSelect());
         int index = action.select();
 
         return getPublicList().get(index);
