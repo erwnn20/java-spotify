@@ -8,7 +8,6 @@ import com.spotify.util.Action;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.io.Flushable;
 import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
 

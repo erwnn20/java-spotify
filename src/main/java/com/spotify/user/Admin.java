@@ -1,7 +1,9 @@
 package com.spotify.user;
 
+import com.spotify.util.Action;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
 
@@ -27,7 +29,28 @@ public class Admin extends Account {
 
     @Override
     public void modify() {
+        Action action = new Action();
 
+        while (true) {
+            action.setMessage(this.toStringFull() + "\nWhat do you want to change ?");
+            action.setList(List.of("Name", "Email", "Password", "Exit"));
+            int index = action.select();
+
+            switch (index) {
+                case 0 -> this.changeName();
+                case 1 -> this.changeEmail();
+                case 2 -> this.changePassword();
+                case 3 -> {
+                    return;
+                }
+            }
+        }
+    }
+
+    public void createElement() {
+    }
+
+    public void modifyElement() {
     }
 
     // static methods

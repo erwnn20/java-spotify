@@ -221,7 +221,7 @@ public abstract class Account {
     protected static boolean checkEmailFormat(String email) {
         if (email == null || email.isEmpty()) return true;
 
-        final String EMAIL_REGEX = "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$";
+        final String EMAIL_REGEX = "^[a-zA-Z0-9._-]+@[a-zA-Z]+\\.(com|fr)$";
         final Pattern EMAIL_PATTERN = Pattern.compile(EMAIL_REGEX);
 
         Matcher matcher = EMAIL_PATTERN.matcher(email);
@@ -231,7 +231,7 @@ public abstract class Account {
 
     @Contract(pure = true)
     protected static @NotNull String formatDefaultEmail(@NotNull String username) {
-        return (!username.isEmpty() ? username : "default") + "@spotify.com";
+        return (!username.isEmpty() ? username.toLowerCase().replace(' ', '_') : "default") + "@spotify.com";
     }
 
     public static Account connectSelect() {

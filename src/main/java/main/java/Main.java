@@ -56,12 +56,14 @@ public class Main {
 
             action.setMessage("Select an action :");
             if (currentAccount.getClass() == Admin.class) {
-                action.setList(List.of("Modify profile", "Log out"));
+                action.setList(List.of("Create Element", "Modify Element", "Modify profile", "Log out"));
 
                 int index = action.select();
                 switch (index) {
-                    case 0 -> currentAccount.modify();
-                    case 1 -> currentAccount = null;
+                    case 0 -> ((Admin) currentAccount).createElement();
+                    case 1 -> ((Admin) currentAccount).modifyElement();
+                    case 2 -> currentAccount.modify();
+                    case 3 -> currentAccount = null;
                 }
             }
 
@@ -84,7 +86,7 @@ public class Main {
 
             if (currentAccount != null && currentAccount.getClass() == User.class) {
                 action.setList(List.of("Listen song", "Create a Playlist", "Modify a Playlist", "Modify profile", "Log out"));
-
+// add search music
                 int index = action.select();
                 switch (index) {
                     case 0 -> ((User) currentAccount).listen();
@@ -111,6 +113,7 @@ public class Main {
         Album album3 = new Album("First", artist1, null, null, LocalDate.of(2012, 7, 14));
 
         Music music1 = new Music("Chihiro", List.of(billie_eilish), null, Music.Genre.POP, 303, LocalDate.of(2024, 5, 17));
+        Music music7 = new Music("music2", List.of(billie_eilish), null, Music.Genre.POP, 303, LocalDate.of(2024, 5, 17));
 
         Music music2 = new Music("music1", List.of(artist1), album2, Music.Genre.ROCK, 235, LocalDate.of(2020, 4, 14));
         Music music3 = new Music("Jsp1", List.of(artist1), album2, Music.Genre.ROCK, 235, LocalDate.of(2020, 4, 14));
@@ -118,7 +121,7 @@ public class Main {
         Music music5 = new Music("Jsp3", List.of(artist1), album3, Music.Genre.ROCK, 235, LocalDate.of(2020, 4, 14));
         Music music6 = new Music("Jsp4", List.of(artist1), album3, Music.Genre.ROCK, 235, LocalDate.of(2020, 4, 14));
 
-        Album album1 = new Album("HIT ME HARD AND SOFT", billie_eilish, null, Set.of(music1), LocalDate.of(2020, 4, 14));
+        Album album1 = new Album("HIT ME HARD AND SOFT", billie_eilish, null, List.of(music1), LocalDate.of(2020, 4, 14));
 
         Playlist playlist = new Playlist("playTest", user1, List.of(user2), List.of(music1, music2, music3));
     }

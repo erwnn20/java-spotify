@@ -130,7 +130,7 @@ public class Music implements Listenable {
 
     @Override
     public String toSelect() {
-        return this.getTitle() + " by " + this.formatArtists() + " - " + this.formatReleaseDate() + " (" + this.getAlbum().getTitle() + ")";
+        return this.getTitle() + " by " + this.formatArtists() + " - " + this.formatReleaseDate() + " (" + (this.getAlbum() != null ? "Album: " + this.getAlbum().getTitle() : "No album") + ")";
     }
 
     public String toStringFull() {
@@ -295,7 +295,7 @@ public class Music implements Listenable {
         }
     }
 
-    public static LocalDate createDate() {
+    public static @NotNull LocalDate createDate() {
         Scanner scanner;
 
         int year;

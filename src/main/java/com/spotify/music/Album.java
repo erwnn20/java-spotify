@@ -20,7 +20,7 @@ public class Album extends Playlist {
         list.add(this);
     }
 
-    public Album(@NotNull String title, @NotNull Artist artist, List<Artist> collaborators, Set<Music> musicList, @NotNull LocalDate releaseDate) {
+    public Album(@NotNull String title, @NotNull Artist artist, List<Artist> collaborators, List<Music> musicList, @NotNull LocalDate releaseDate) {
         super(title, artist, collaborators != null ? new ArrayList<>(collaborators) : null, musicList != null ? new ArrayList<>(musicList) : null);
         this.setReleaseDate(releaseDate);
 
@@ -193,11 +193,10 @@ public class Album extends Playlist {
         input = new Scanner(System.in);
         choice = input.nextLine().toLowerCase();
         List<Music> musicList = List.of("y", "yes").contains(choice) ? Music.createList(null, false, executor) : null;
-        Set<Music> musicSet = musicList != null ? new HashSet<>(musicList) : null;
 
         LocalDate date = Music.createDate();
 
-        return new Album(title, artist, collaborators, musicSet, date);
+        return new Album(title, artist, collaborators, musicList, date);
     }
 
 }
