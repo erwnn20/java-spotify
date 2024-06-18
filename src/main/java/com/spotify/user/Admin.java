@@ -1,5 +1,8 @@
 package com.spotify.user;
 
+import com.spotify.music.Album;
+import com.spotify.music.Music;
+import com.spotify.music.Playlist;
 import com.spotify.util.Action;
 import org.jetbrains.annotations.Nullable;
 
@@ -47,10 +50,44 @@ public class Admin extends Account {
         }
     }
 
+    private String selectElementType() {
+        Action action = new Action("What type of element do you want to select ?",
+                List.of("Music", "Playlist", "Album", "Artist"));
+        return action.get(action.select());
+    }
+
     public void createElement() {
+        switch (selectElementType()) {
+            case "Music" -> Music.create(null, null, this);
+            case "Playlist" -> Playlist.create(this);
+            case "Album" -> {
+                Artist artist = Artist.select(this);
+                Album.create(artist, this);
+            }
+            case "Artist" -> Artist.create(this);
+        }
     }
 
     public void modifyElement() {
+        switch (selectElementType()) {
+            case "Music" -> {
+                Music music = Music.select(this);
+                if (music != null) music.modify(this);
+                else System.out.println("No Music selected");
+            }
+            case "Playlist" -> {
+                Playlist playlist = Playlist.select();
+                if (playlist != null) playlist.modify(this);
+            }
+            case "Album" -> {
+                Album album = Album.select();
+                if (album != null) album.modify(this);
+            }
+            case "Artist" -> {
+                Artist artist = Artist.select(this);
+                if (artist != null) artist.modify();
+            }
+        }
     }
 
     // static methods

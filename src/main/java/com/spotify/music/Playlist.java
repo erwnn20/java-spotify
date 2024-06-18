@@ -1,6 +1,7 @@
 package com.spotify.music;
 
 import com.spotify.user.Account;
+import com.spotify.user.Admin;
 import com.spotify.user.Artist;
 import com.spotify.user.User;
 import com.spotify.util.Action;
@@ -389,6 +390,39 @@ public class Playlist implements Listenable {
 
         System.out.println();
         return new Playlist(title, creator, collaborators, musicList);
+    }
+
+    @Contract("_ -> new")
+    public static @NotNull Playlist create(Admin admin) {
+        Scanner input;
+
+        String title;
+        do {
+            System.out.print("Playlist title : ");
+            input = new Scanner(System.in);
+            title = input.nextLine();
+        } while (title == null || title.isEmpty());
+
+        System.out.println("Select owner of this playlist");
+        User owner;
+        do {
+            owner = User.select(admin);
+        } while (owner == null);
+
+        System.out.print("Are there any collaborators ? [y/N] : ");
+        input = new Scanner(System.in);
+        String choice = input.nextLine().toLowerCase();
+        List<User> userCollaborators = List.of("y", "yes").contains(choice) ? User.createList(null, admin) : new ArrayList<>();
+        List<Account> collaborators = new ArrayList<>(userCollaborators);
+
+
+        System.out.print("Do you already want to add music ? [y/N] : ");
+        input = new Scanner(System.in);
+        choice = input.nextLine().toLowerCase();
+        List<Music> musicList = List.of("y", "yes").contains(choice) ? Music.createList(null, true, admin) : null;
+
+        System.out.println();
+        return new Playlist(title, owner, collaborators, musicList);
     }
 
     public static @Nullable Playlist select() {

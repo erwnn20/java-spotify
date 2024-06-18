@@ -144,7 +144,7 @@ public class Music implements Listenable {
 
         output.append(this.getAlbum() != null ? "Album: " + this.getAlbum().getTitle() : "No album").append("\n");
         output.append("Genre: ").append(this.getGenre() != null ? this.getGenre() : "No genre").append("\n");
-        output.append("Time: ").append(String.format("%d:%02d", this.getTime() / 60, this.getTime() % 60)).append("\n");
+        output.append("Time: ").append(this.formatTime()).append("\n");
         output.append("Listeners: ").append(this.getListeners()).append("\n");
         output.append("Release Date: ").append(this.formatReleaseDate()).append("\n");
 
@@ -161,6 +161,10 @@ public class Music implements Listenable {
         return output.toString();
     }
 
+    private String formatTime() {
+        return String.format("%d:%02d", this.getTime() / 60, this.getTime() % 60);
+    }
+
     // utils methods
 
     private void addListener() {
@@ -171,6 +175,98 @@ public class Music implements Listenable {
     public void listen(Account executor, boolean random) {
         System.out.println(executor + " listening : " + this);
         this.addListener();
+    }
+
+    public void modify(Account executor) {
+        if (!executor.hasAdminRight()) {
+            System.out.println(executor + " has no admin right");
+            return;
+        }
+
+        Action action = new Action(List.of("Title", "Artists", "Album", "Genre", "Time", "Release Date", "Finish"));
+        while (true) {
+            action.setMessage(this.toStringFull() + "\nWhat do you want to change ?");
+
+            int index = action.select();
+            switch (index) {
+                case 0 -> {
+                    String newTitle;
+                    do {
+                        System.out.println("Current title : " + this.getTitle());
+                        System.out.print("Enter new title : ");
+
+                        Scanner input = new Scanner(System.in);
+                        newTitle = input.nextLine();
+
+                        System.out.println();
+                    } while (newTitle == null || newTitle.isEmpty());
+                    this.setTitle(newTitle);
+                }
+                case 1 -> this.modifyArtistList(executor);
+                case 2 -> this.modifyAlbum();
+                case 3 -> {
+                    System.out.println("Current genre : " + this.getGenre());
+                    this.setGenre(Music.selectGenre());
+                }
+                case 4 -> {
+                    int newTime = -1;
+                    do {
+                        Scanner input = new Scanner(System.in);
+                        System.out.println("Current time : " + this.formatTime() + " (" + this.getTime() + "s)");
+                        System.out.print("Enter new time (in seconds) : ");
+
+                        try {
+                            newTime = input.nextInt();
+                            if (newTime < 1) throw new InputMismatchException();
+                        } catch (InputMismatchException _) {
+                            System.out.println("Invalid time");
+                            newTime = -1;
+                        }
+                    } while (newTime == -1);
+                    this.setTime(newTime);
+                }
+                case 5 -> {
+                    System.out.println("Current release date : " + this.formatReleaseDate());
+                    this.setReleaseDate(Music.createDate());
+                }
+                case 6 -> {
+                    return;
+                }
+            }
+        }
+    }
+
+    private void modifyAlbum() {
+        Action action = new Action("Current album : " + this.getAlbum(), List.of("Select a new Album", "No Album"));
+        switch (action.select()) {
+            case 0 -> this.setAlbum(Album.select());
+            case 1 -> this.setAlbum(null);
+        }
+    }
+
+    private void modifyArtistList(Account executor) {
+        Action action = new Action(List.of("Add", "Remove", "Exit"));
+        while (true) {
+            action.setMessage("Current list of artists : " + this.formatArtists() + "\nWhat do you want to do?");
+            int index = action.select();
+            switch (index) {
+                case 0 -> {
+                    Artist newArtist = Artist.select(executor);
+                    if (newArtist != null) this.artists.add(newArtist);
+                    else System.out.println("No artist selected");
+                }
+                case 1 -> this.artists.remove(this.selectArtist());
+                case 2 -> {
+                    return;
+                }
+            }
+        }
+    }
+
+    private Artist selectArtist() {
+        Action action = new Action("Select artist");
+        for (Artist artist : this.getArtists()) action.add(artist.toSelect());
+        return this.getArtists().get(action.select());
     }
 
     // static methods
@@ -222,6 +318,11 @@ public class Music implements Listenable {
 
         List<Artist> newArtists = Artist.createList(artists, executor);
         newArtists.addAll(artists);
+
+        if (album == null) {
+            Action action = new Action("Select an option for album : ", List.of("Select an Album", "No Album"));
+            if (action.select() == 0) album = Album.select();
+        }
 
         Genre genre = selectGenre();
 

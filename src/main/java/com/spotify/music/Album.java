@@ -195,7 +195,6 @@ public class Album extends Playlist {
         List<Music> musicList = List.of("y", "yes").contains(choice) ? Music.createList(null, false, executor) : null;
 
         LocalDate date = Music.createDate();
-
         return new Album(title, artist, collaborators, musicList, date);
     }
 

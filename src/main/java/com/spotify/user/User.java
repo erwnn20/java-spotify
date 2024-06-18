@@ -203,7 +203,7 @@ public class User extends Account {
     // static methods
 
     public static @Nullable User create(@NotNull Account executor) {
-        if (!executor.hasCreateRight()) {
+        if (!executor.hasAdminRight()) {
             System.out.println(executor + " can't create user");
             return null;
         }
@@ -218,7 +218,7 @@ public class User extends Account {
     public static @Nullable User select(Account executor) {
         if (getUserList().isEmpty()) {
             System.out.println("Nothing to select, there is no user");
-            if (executor.hasCreateRight()) return User.create(executor);
+            if (executor.hasAdminRight()) return User.create(executor);
             return null;
         }
 

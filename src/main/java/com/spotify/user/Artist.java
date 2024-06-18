@@ -244,7 +244,7 @@ public class Artist extends Account implements Listenable {
     // static methods
 
     public static @Nullable Artist create(@NotNull Account executor) {
-        if (!executor.hasCreateRight()) {
+        if (!executor.hasAdminRight()) {
             System.out.println(executor + " can't create artist");
             return null;
         }
@@ -268,7 +268,7 @@ public class Artist extends Account implements Listenable {
     public static @Nullable Artist select(Account executor) {
         if (getArtistList().isEmpty()) {
             System.out.println("Nothing to select, there is no artist");
-            if (executor.hasCreateRight()) return Artist.create(executor);
+            if (executor.hasAdminRight()) return Artist.create(executor);
             return null;
         }
 

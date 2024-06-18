@@ -260,7 +260,7 @@ public abstract class Account {
         return (this instanceof Admin || this instanceof Artist);
     }
 
-    public boolean hasCreateRight() {
+    public boolean hasAdminRight() {
         return this instanceof Admin;
     }
 

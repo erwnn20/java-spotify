@@ -27,7 +27,7 @@ public class Main {
                 action.setList(List.of("Connect", "Create a new account", "End program"));
                 System.out.println("Welcome to Spotify !");
                 for (int i = 0; i < action.size(); i++)
-                    System.out.println(((action.get(i).equals("Connect") && Account.getList().isEmpty()) ? "-" : i + 1) + " : " + action.get(i));
+                    System.out.println("\t" + ((action.get(i).equals("Connect") && Account.getList().isEmpty()) ? "-" : i + 1) + " : " + action.get(i));
                 System.out.print("-> ");
                 input = new Scanner(System.in);
 
