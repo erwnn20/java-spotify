@@ -139,7 +139,7 @@ public class Album extends Playlist {
      * Title: My Album
      * Playlist (10) 45:30 :
      *     - Song 1 (3:45) - with Artist A, Artist B
-     *     - Song 2 (4:15)
+     *     - Song 2 (4:15) - with Artist C, Artist D
      *     ...
      * Owner: John Doe
      * Collaborators: Jane Smith, Michael Brown

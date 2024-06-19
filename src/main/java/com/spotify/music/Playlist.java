@@ -12,6 +12,12 @@ import org.jetbrains.annotations.Nullable;
 import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
 
+/**
+ * Represents a playlist that contains a collection of {@link Music}.
+ * <p>
+ * Playlists can be either public or private, and can have an owner and collaborators.
+ * </p>
+ */
 public class Playlist implements Listenable {
     private String title;
     private List<Music> playlist;
@@ -24,14 +30,28 @@ public class Playlist implements Listenable {
     private static final List<Playlist> list = new ArrayList<>(); // switch to set
     private static final List<Playlist> publicList = new ArrayList<>(); // switch to set
 
+    /**
+     * Enum representing the authorization level of the playlist.
+     */
     public enum Autorisation {
         PUBLIC, PRIVATE
     }
 
+    /**
+     * Default constructor that initializes an empty playlist and adds it to the list of playlists.
+     */
     public Playlist() {
         list.add(this);
     }
 
+    /**
+     * Constructor that initializes a playlist with specified parameters and adds it to the list of playlists.
+     *
+     * @param title         the title of the playlist
+     * @param owner         the owner of the playlist
+     * @param collaborators the collaborators of the playlist
+     * @param musicList     the initial list of music tracks in the playlist
+     */
     public Playlist(@NotNull String title, @NotNull Account owner, List<Account> collaborators, List<Music> musicList) {
         this.setTitle(title);
         this.setPlaylist(musicList);
@@ -42,38 +62,73 @@ public class Playlist implements Listenable {
         list.add(this);
     }
 
+    /**
+     * @return the title of the playlist
+     */
     public String getTitle() {
         return title;
     }
 
+    /**
+     * Sets the title of the playlist.
+     *
+     * @param title new title of the playlist
+     */
     public void setTitle(@NotNull String title) {
         this.title = title;
     }
 
+    /**
+     * @return the list of music tracks in the playlist
+     */
     public List<Music> getPlaylist() {
         return playlist;
     }
 
+    /**
+     * Sets the list of music tracks in the playlist.
+     * Updates the size and total time of the playlist accordingly.
+     *
+     * @param playlist the new list of music tracks in the playlist
+     */
     public void setPlaylist(List<Music> playlist) {
         this.playlist = playlist != null ? new ArrayList<>(playlist) : new ArrayList<>();
         this.updateSize();
         this.updateTime();
     }
 
+    /**
+     * @return the authorization level of the playlist
+     */
     public Autorisation getAutorisation() {
         return autorisation;
     }
 
+    /**
+     * Sets the authorization level (public or private) of the playlist.
+     * Updates the public playlist list accordingly.
+     *
+     * @param autorisation the new {@link Autorisation} level of the playlist
+     */
     public void setAutorisation(@NotNull Autorisation autorisation) {
         this.autorisation = autorisation;
         if (this.getAutorisation().equals(Autorisation.PUBLIC)) publicList.add(this);
         else publicList.remove(this);
     }
 
+    /**
+     * @return the owner of the playlist
+     */
     public Account getOwner() {
         return owner;
     }
 
+    /**
+     * Sets the owner of the playlist.
+     * Updates the owner's playlist association accordingly.
+     *
+     * @param owner the new owner of the playlist
+     */
     public void setOwner(@NotNull Account owner) {
         if (this.getOwner() != null && this.getOwner().getClass() == User.class)
             ((User) this.getOwner()).removePlaylist(this, false, owner);
@@ -81,10 +136,19 @@ public class Playlist implements Listenable {
         if (this.getOwner().getClass() == User.class) ((User) this.getOwner()).addPlaylist(this, false, owner);
     }
 
+    /**
+     * @return the list of collaborators of the playlist
+     */
     public List<Account> getCollaborators() {
         return collaborators;
     }
 
+    /**
+     * Sets the list of collaborators of the playlist.
+     * Updates each collaborator's playlist association accordingly.
+     *
+     * @param collaborators the new list of collaborators of the playlist
+     */
     public void setCollaborators(List<Account> collaborators) {
         if (this.getCollaborators() != null)
             for (Account collaborator : this.getCollaborators())
@@ -98,30 +162,60 @@ public class Playlist implements Listenable {
                 ((User) collaborator).addPlaylist(this, false, collaborator);
     }
 
+    /**
+     * @return the size (number of tracks) of the playlist
+     */
     public int getSize() {
         return size;
     }
 
+    /**
+     * Sets the size (number of tracks) of the playlist.
+     *
+     * @param size the new size of the playlist
+     */
     public void setSize(int size) {
         this.size = size;
     }
 
+    /**
+     * @return the total time (in seconds) of all tracks in the playlist
+     */
     public int getTime() {
         return time;
     }
 
+    /**
+     * Sets the total time (in seconds) of all tracks in the playlist.
+     *
+     * @param time the new total time of the playlist in seconds
+     */
     public void setTime(int time) {
         this.time = time;
     }
 
+    /**
+     * @return the list of all playlists
+     */
     public static List<Playlist> getList() {
         return list;
     }
 
+    /**
+     * @return the list of all public playlists
+     */
     public static List<Playlist> getPublicList() {
         return publicList;
     }
 
+    /**
+     * Indicates whether some other object is "equal to" this one.
+     * Two playlists are considered equal if they have the same size, total time, title,
+     * playlist content, authorization status, owner, and collaborators.
+     *
+     * @param o the reference object with which to compare
+     * @return {@code true} if this playlist is equal to the object argument; {@code false} otherwise
+     */
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -130,6 +224,13 @@ public class Playlist implements Listenable {
         return getSize() == playlist1.getSize() && getTime() == playlist1.getTime() && Objects.equals(getTitle(), playlist1.getTitle()) && Objects.equals(getPlaylist(), playlist1.getPlaylist()) && getAutorisation() == playlist1.getAutorisation() && Objects.equals(getOwner(), playlist1.getOwner()) && Objects.equals(getCollaborators(), playlist1.getCollaborators());
     }
 
+    /**
+     * Returns a hash code value for the playlist.
+     * The hash code is based on the title, playlist content, authorization status,
+     * owner, collaborators, size, and total time of the playlist.
+     *
+     * @return a hash code value for this playlist
+     */
     @Override
     public int hashCode() {
         return Objects.hash(getTitle(), getPlaylist(), getAutorisation(), getOwner(), getCollaborators(), getSize(), getTime());
@@ -137,11 +238,33 @@ public class Playlist implements Listenable {
 
     // format methods
 
+    /**
+     * Returns a string representation of the playlist.
+     * <p>
+     * Example of output:
+     * <pre>{@code
+     * My Playlist (John Doe)
+     * }</pre>
+     * </p>
+     *
+     * @return a string containing the title of the playlist and the owner's name
+     */
     @Override
     public String toString() {
         return this.getTitle() + " (" + this.getOwner() + ")";
     }
 
+    /**
+     * Returns a string representation of the playlist suitable for selection purposes.
+     * <p>
+     * Example of output:
+     * <pre>{@code
+     * My Playlist - John Doe (15 titles, 1:25:30)
+     * }</pre>
+     * </p>
+     *
+     * @return a string containing the title, owner, size, and total time of the playlist
+     */
     @Override
     public String toSelect() {
         return this.getTitle() +
@@ -150,6 +273,25 @@ public class Playlist implements Listenable {
                 ", " + this.formatTime() + ")";
     }
 
+    /**
+     * Returns a detailed string representation of the playlist.
+     * <p>
+     * Example of output:
+     * <pre>{@code
+     * Title: My Playlist
+     * Playlist (15) 1h25 :
+     *     - Song 1 by Artist A, Artist B - 19 jun. 2024 (Album: Album Title)
+     *     - Song 2 by Artist C, Artist D - 19 jun. 2024 (No album)
+     *     ...
+     * Autorisation: PUBLIC
+     * Owner: John Doe
+     * Collaborators: Jane Smith, Mike Johnson
+     * }</pre>
+     * </p>
+     *
+     * @return a detailed string representation of the playlist including title, playlist contents,
+     * authorization status, owner, and collaborators
+     */
     public String toStringFull() {
         StringBuilder output = new StringBuilder();
         output.append("Title: ").append(this.getTitle()).append("\n");
@@ -172,12 +314,37 @@ public class Playlist implements Listenable {
         return output.toString();
     }
 
+    /**
+     * Formats the time duration in seconds into a human-readable format.
+     * <p>
+     * Example of output:
+     * <pre>{@code
+     * 1h30   // for 5400 seconds (1 hour 30 minutes)
+     * 45:30  // for 2730 seconds (45 minutes 30 seconds)
+     * }</pre>
+     * </p>
+     *
+     * @return a string representation of the time duration formatted as hours and minutes,
+     * or minutes and seconds if less than an hour
+     */
     protected String formatTime() {
         return this.getTime() >= 3600 ? String.format("%dh%02d", this.getTime() / 3600, (this.getTime() % 3600) / 60) : String.format("%d:%02d", this.getTime() / 60, this.getTime() % 60);
     }
 
     // utils methods
 
+    /**
+     * Allows an account to listen to the playlist. If the playlist is private and the executor
+     * does not have sufficient rights, access will be denied.
+     *
+     * <p>
+     * The method prompts the user to select
+     * a song either randomly or by choice and plays it until the user decides to stop.
+     * </p>
+     *
+     * @param executor the account trying to listen to the playlist
+     * @param random   true to select a song randomly, false to select manually
+     */
     @Override
     public void listen(Account executor, boolean random) {
         if (this.getAutorisation().equals(Autorisation.PRIVATE) && !executor.hasPlaylistRight(this)) {
@@ -217,6 +384,13 @@ public class Playlist implements Listenable {
         System.out.println(executor.getName() + " stop listening to " + this.getTitle());
     }
 
+    /**
+     * Allows the owner or authorized collaborator to modify the playlist. The method presents a menu
+     * of options including changing the title, adding/removing music, adding/removing collaborators,
+     * and changing the playlist's authorization status (public/private).
+     *
+     * @param executor the account attempting to modify the playlist
+     */
     public void modify(@NotNull Account executor) {
         if (!executor.hasPlaylistRight(this)) {
             System.out.println("Error: " + executor.getName() + " is not allowed to modify this playlist\n");
@@ -247,16 +421,30 @@ public class Playlist implements Listenable {
         }
     }
 
+    /**
+     * Recalculates the total time of all music tracks in the playlist and updates the playlist's time attribute.
+     */
     private void updateTime() {
         int newTime = 0;
         for (Music music : this.getPlaylist()) newTime += music.getTime();
         this.setTime(newTime);
     }
 
+    /**
+     * Updates the size of the playlist based on the number of music tracks it contains.
+     */
     private void updateSize() {
         this.setSize(this.getPlaylist().size());
     }
 
+    /**
+     * Adds a music track to the playlist. If duplicates are allowed and the music track is already
+     * in the playlist, it prompts the user for confirmation before adding.
+     *
+     * @param music      the music track to add
+     * @param duplicates {@code true} to allow duplicates, {@code false} otherwise
+     * @param executor   the account attempting to add music to the playlist
+     */
     public void add(Music music, boolean duplicates, @NotNull Account executor) {
         if (!executor.hasPlaylistRight(this)) {
             System.out.println("Error: " + executor.getName() + " is not allowed to add to this playlist");
@@ -283,6 +471,9 @@ public class Playlist implements Listenable {
         this.updateTime();
     }
 
+    /**
+     * Prompts the user to select a music track to add to the playlist and adds it.
+     */
     private void add() {
         Music newMusic = Music.select(null);
         if (newMusic == null) return;
@@ -290,6 +481,12 @@ public class Playlist implements Listenable {
         this.add(newMusic, true, this.getOwner());
     }
 
+    /**
+     * Removes a specific music track from the playlist.
+     *
+     * @param music    the music track to remove
+     * @param executor the account attempting to remove music from the playlist
+     */
     public void remove(Music music, @NotNull Account executor) {
         if (!executor.hasPlaylistRight(this)) {
             System.out.println("Error: " + executor.getName() + " is not allowed to remove from " + this);
@@ -304,6 +501,9 @@ public class Playlist implements Listenable {
         System.out.println();
     }
 
+    /**
+     * Prompts the user to select a music track to remove from the playlist and removes it.
+     */
     protected void remove() {
         if (this.getPlaylist().isEmpty()) {
             System.out.println("Error: " + this.getTitle() + " is empty");
@@ -321,6 +521,12 @@ public class Playlist implements Listenable {
         if (this.getClass().equals(Album.class)) music.setAlbum(null);
     }
 
+    /**
+     * Adds a collaborator to the playlist. The type of collaborator ({@link User} or {@link Artist}) is determined
+     * based on the playlist's type.
+     *
+     * @param executor the account attempting to add a collaborator
+     */
     protected void addCollaborator(Account executor) {
         Account newUser;
         if (this.getClass() == Album.class) newUser = Artist.select(executor);
@@ -334,6 +540,9 @@ public class Playlist implements Listenable {
         this.collaborators.add(newUser);
     }
 
+    /**
+     * Prompts the user to select a collaborator to remove from the playlist and removes them.
+     */
     protected void removeCollaborator() {
         Action action = new Action("Choose a collaborator to remove");
         for (Account collaborator : this.getCollaborators()) action.add(collaborator.toString());
@@ -342,6 +551,9 @@ public class Playlist implements Listenable {
         this.collaborators.remove(index);
     }
 
+    /**
+     * Toggles the authorization status of the playlist between public and private.
+     */
     private void switchAutorisation() {
         if (this.getAutorisation() == Autorisation.PRIVATE) {
             this.setAutorisation(Autorisation.PUBLIC);
@@ -354,6 +566,13 @@ public class Playlist implements Listenable {
 
     // static methods
 
+    /**
+     * Creates a new playlist with the specified creator as the owner. Prompts the user to enter
+     * a title for the playlist and optionally add collaborators and music tracks.
+     *
+     * @param creator the user creating the playlist
+     * @return the newly created playlist
+     */
     @Contract("_ -> new")
     public static @NotNull Playlist create(User creator) {
         Scanner input;
@@ -377,6 +596,13 @@ public class Playlist implements Listenable {
         return new Playlist(title, creator, collaborators, musicList);
     }
 
+    /**
+     * Creates a new playlist with the specified admin selecting the owner. Prompts the admin to enter
+     * a title for the playlist, select an owner, and optionally add collaborators and music tracks.
+     *
+     * @param admin the admin creating the playlist
+     * @return the newly created playlist
+     */
     @Contract("_ -> new")
     public static @NotNull Playlist create(Admin admin) {
         Scanner input;
@@ -406,6 +632,12 @@ public class Playlist implements Listenable {
         return new Playlist(title, owner, collaborators, musicList);
     }
 
+    /**
+     * Allows a user to select a playlist from the public list. Displays a list of available playlists
+     * and prompts the user to choose one.
+     *
+     * @return the selected playlist, or null if no public playlists are available
+     */
     public static @Nullable Playlist select() {
         if (getPublicList().isEmpty()) {
             System.out.println("No playlist is currently in public");
@@ -419,6 +651,14 @@ public class Playlist implements Listenable {
         return getPublicList().get(index);
     }
 
+    /**
+     * Prompts the executor to decide whether to create a list of music tracks to add to the playlist.
+     * If chosen, it invokes the {@link Music} class to create a list of music tracks.
+     *
+     * @param executor the account attempting to create the music list
+     * @return a list of music tracks selected by the executor, or null if not chosen
+     * @see Music#createList(List, boolean, Account)
+     */
     private static @Nullable List<Music> createMusicList(Account executor) {
         System.out.print("Do you already want to add music ? [y/N] : ");
         Scanner input = new Scanner(System.in);
