@@ -25,9 +25,6 @@ public class Admin extends Account {
         super(name, email, password);
     }
 
-    // format methods
-
-
     // utils methods
 
     @Override

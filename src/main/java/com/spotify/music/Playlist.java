@@ -14,7 +14,7 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public class Playlist implements Listenable {
     private String title;
-    private List<Music> playlist; // can contain double music but need to demand before
+    private List<Music> playlist;
     private Autorisation autorisation;
     private Account owner;
     private List<Account> collaborators; // switch to set
@@ -231,19 +231,7 @@ public class Playlist implements Listenable {
             int index = action.select();
 
             switch (index) {
-                case 0 -> {
-                    String newTitle;
-                    do {
-                        System.out.println("Current title : " + this.getTitle());
-                        System.out.print("Enter new title : ");
-
-                        Scanner input = new Scanner(System.in);
-                        newTitle = input.nextLine();
-
-                        System.out.println();
-                    } while (newTitle == null || newTitle.isEmpty());
-                    this.setTitle(newTitle);
-                }
+                case 0 -> this.setTitle(Music.newTitle(this.getTitle()));
                 case 1 -> this.add();
                 case 2 -> this.remove();
                 case 3 -> this.addCollaborator(executor);
@@ -383,10 +371,7 @@ public class Playlist implements Listenable {
         List<User> userCollaborators = List.of("y", "yes").contains(choice) ? User.createList(List.of(creator), creator) : new ArrayList<>();
         List<Account> collaborators = new ArrayList<>(userCollaborators);
 
-        System.out.print("Do you already want to add music ? [y/N] : ");
-        input = new Scanner(System.in);
-        choice = input.nextLine().toLowerCase();
-        List<Music> musicList = List.of("y", "yes").contains(choice) ? Music.createList(null, true, creator) : null;
+        List<Music> musicList = createMusicList(creator);
 
         System.out.println();
         return new Playlist(title, creator, collaborators, musicList);
@@ -415,11 +400,7 @@ public class Playlist implements Listenable {
         List<User> userCollaborators = List.of("y", "yes").contains(choice) ? User.createList(null, admin) : new ArrayList<>();
         List<Account> collaborators = new ArrayList<>(userCollaborators);
 
-
-        System.out.print("Do you already want to add music ? [y/N] : ");
-        input = new Scanner(System.in);
-        choice = input.nextLine().toLowerCase();
-        List<Music> musicList = List.of("y", "yes").contains(choice) ? Music.createList(null, true, admin) : null;
+        List<Music> musicList = createMusicList(admin);
 
         System.out.println();
         return new Playlist(title, owner, collaborators, musicList);
@@ -436,6 +417,13 @@ public class Playlist implements Listenable {
         int index = action.select();
 
         return getPublicList().get(index);
+    }
+
+    private static @Nullable List<Music> createMusicList(Account executor) {
+        System.out.print("Do you already want to add music ? [y/N] : ");
+        Scanner input = new Scanner(System.in);
+        String choice = input.nextLine().toLowerCase();
+        return List.of("y", "yes").contains(choice) ? Music.createList(null, true, executor) : null;
     }
 
 }

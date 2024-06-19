@@ -177,7 +177,7 @@ public class Music implements Listenable {
         this.addListener();
     }
 
-    public void modify(Account executor) {
+    public void modify(@NotNull Account executor) {
         if (!executor.hasAdminRight()) {
             System.out.println(executor + " has no admin right");
             return;
@@ -189,19 +189,7 @@ public class Music implements Listenable {
 
             int index = action.select();
             switch (index) {
-                case 0 -> {
-                    String newTitle;
-                    do {
-                        System.out.println("Current title : " + this.getTitle());
-                        System.out.print("Enter new title : ");
-
-                        Scanner input = new Scanner(System.in);
-                        newTitle = input.nextLine();
-
-                        System.out.println();
-                    } while (newTitle == null || newTitle.isEmpty());
-                    this.setTitle(newTitle);
-                }
+                case 0 -> this.setTitle(Music.newTitle(this.getTitle()));
                 case 1 -> this.modifyArtistList(executor);
                 case 2 -> this.modifyAlbum();
                 case 3 -> {
@@ -209,7 +197,7 @@ public class Music implements Listenable {
                     this.setGenre(Music.selectGenre());
                 }
                 case 4 -> {
-                    int newTime = -1;
+                    int newTime;
                     do {
                         Scanner input = new Scanner(System.in);
                         System.out.println("Current time : " + this.formatTime() + " (" + this.getTime() + "s)");
@@ -437,6 +425,20 @@ public class Music implements Listenable {
             }
         } while (day == 0);
         return LocalDate.of(year, month, day);
+    }
+
+    public static String newTitle(String currentTitle) {
+        String newTitle;
+        do {
+            System.out.println("Current title : " + currentTitle);
+            System.out.print("Enter new title : ");
+
+            Scanner input = new Scanner(System.in);
+            newTitle = input.nextLine();
+
+            System.out.println();
+        } while (newTitle == null || newTitle.isEmpty());
+        return newTitle;
     }
 
 }
