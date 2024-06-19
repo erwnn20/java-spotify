@@ -10,8 +10,8 @@ public class Music extends Listenable {
 
     }
 
-    public Music(String title, String artist, String album, String genre, int length, int nbrListeners, Date date) {
-        super(title, artist, genre, length, nbrListeners, date);
+    public Music(String title, String artist, String album, String genre, int length, int nbrListeners, Date date, int id) {
+        super(title, artist, genre, length, nbrListeners, date, id);
 
         this.album = album;
     }
@@ -31,7 +31,7 @@ public class Music extends Listenable {
                 "\nWrote by: " + getArtist() +
                 "\nThis music is in this album: " + getAlbum() +
                 "\nGenre: " + getGenre() +
-                "\nThe music duration is: " + getLength() +
+                "\nThe music duration is: " + getTime() +
                 "\nNbr listeners: " + getNbrListeners() +
                 "\n");
 

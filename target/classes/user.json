@@ -32,4 +32,14 @@
   "musicLike" : null,
   "albumLike" : null,
   "podcastLike" : null
+}, {
+  "userName" : "Corentin",
+  "email" : "corentin.reyleroux@ynov.com",
+  "password" : "test",
+  "musicLikeId" : [ "1", "2", "3" ],
+  "albumLikeId" : [ "1", "2", "3" ],
+  "podcastLikeId" : [ "1", "2", "3" ],
+  "musicLike" : null,
+  "albumLike" : null,
+  "podcastLike" : null
 } ]

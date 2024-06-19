@@ -8,8 +8,8 @@ public class Podcast extends Listenable {
 
     }
 
-    public Podcast(String title, String artist, String genre, int length, int nbrListeners, Date releaseDate) {
-        super(title, artist, genre, length, nbrListeners, releaseDate);
+    public Podcast(String title, String artist, String genre, int length, int nbrListeners, Date releaseDate,int id) {
+        super(title, artist, genre, length, nbrListeners, releaseDate, id);
     }
 
     //

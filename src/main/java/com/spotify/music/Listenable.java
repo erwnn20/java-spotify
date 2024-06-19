@@ -6,21 +6,21 @@ abstract class Listenable {
     protected String title;
     protected String artist;
     protected String genre;
-    protected int length;
+    protected int time;
     protected int nbrListeners;
     protected Date releaseDate;
+    protected int id;
 
-    public Listenable(){
+    public Listenable(){}
 
-    }
-
-    public Listenable(String title, String artist, String genre, int length, int nbrListeners, Date releaseDate) {
+    public Listenable(String title, String artist, String genre, int time, int nbrListeners, Date releaseDate, int id) {
         this.title = title;
         this.artist = artist;
         this.genre = genre;
-        this.length = length;
+        this.time = time;
         this.nbrListeners = nbrListeners;
         this.releaseDate = releaseDate;
+        this.id = id;
     }
 
     public String getTitle() {
@@ -41,11 +41,11 @@ abstract class Listenable {
     public void setGenre(String newGenre) {
         this.genre = newGenre;
     }
-    public int getLength() {
-        return length;
+    public int getTime() {
+        return time;
     }
-    public void setLength(int newLength) {
-        this.length = newLength;
+    public void setTime(int newTime) {
+        this.time = newTime;
     }
     public int getNbrListeners() {
         return nbrListeners;
@@ -58,6 +58,12 @@ abstract class Listenable {
     }
     public void setReleaseDate(Date newReleaseDate) {
         this.releaseDate = newReleaseDate;
+    }
+    public int getId() {
+        return id;
+    }
+    public void setId(int newId) {
+        this.id = newId;
     }
 
     //

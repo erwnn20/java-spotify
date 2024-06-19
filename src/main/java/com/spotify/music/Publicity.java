@@ -4,8 +4,8 @@ import java.util.Date;
 
 public class Publicity extends Listenable {
 
-    public Publicity(String title, String artist, String genre, int length, int nbrListeners, Date date) {
-        super(title, artist, genre, length, nbrListeners, date);
+    public Publicity(String title, String artist, String genre, int length, int nbrListeners, Date date, int id) {
+        super(title, artist, genre, length, nbrListeners, date, id);
     }
 
     //
