@@ -14,7 +14,7 @@ import java.util.*;
 
 public class Main {
     public static void main(String[] args) {
-        createData();
+        Main.loadData();
 
         Scanner input;
         Action action = new Action();
@@ -47,7 +47,10 @@ public class Main {
                             else currentAccount = Account.connectSelect();
                         }
                         case 1 -> currentAccount = Account.create();
-                        case 2 -> System.exit(0);
+                        case 2 -> {
+                            Main.saveData();
+                            System.exit(0);
+                        }
                     }
                     System.out.println();
                 }
@@ -86,7 +89,7 @@ public class Main {
 
             if (currentAccount != null && currentAccount.getClass() == User.class) {
                 action.setList(List.of("Listen song", "Create a Playlist", "Modify a Playlist", "Modify profile", "Log out"));
-// add search music
+                // add search music
                 int index = action.select();
                 switch (index) {
                     case 0 -> ((User) currentAccount).listen();
@@ -98,6 +101,12 @@ public class Main {
             }
 
         }
+    }
+
+    private static void loadData() {
+    }
+
+    private static void saveData() {
     }
 
     private static void createData() {
