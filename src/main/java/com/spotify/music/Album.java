@@ -10,16 +10,35 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 
+/**
+ * Represents an {@code Album}, which extends {@link Playlist} and adds specific attributes related to albums,
+ * such as a release date.
+ *
+ * <p>An Album is a specialized type of {@link Playlist} that typically contains a collection of music tracks
+ * and may have additional properties like a release date associated with it.
+ */
 public class Album extends Playlist {
     private LocalDate releaseDate;
 
     private static final List<Album> list = new ArrayList<>();
 
+    /**
+     * Constructs a new {@link Album}.
+     */
     public Album() {
         super();
         list.add(this);
     }
 
+    /**
+     * Constructs a new {@link Album} with the specified details.
+     *
+     * @param title         the title of the album (must not be null).
+     * @param artist        the main artist of the album (must not be null).
+     * @param collaborators the list of collaborating artists (can be null if there are none).
+     * @param musicList     the list of music tracks on the album (can be null if there are none).
+     * @param releaseDate   the release date of the album (must not be null).
+     */
     public Album(@NotNull String title, @NotNull Artist artist, List<Artist> collaborators, List<Music> musicList, @NotNull LocalDate releaseDate) {
         super(title, artist, collaborators != null ? new ArrayList<>(collaborators) : null, musicList != null ? new ArrayList<>(musicList) : null);
         this.setReleaseDate(releaseDate);
@@ -30,18 +49,40 @@ public class Album extends Playlist {
         list.add(this);
     }
 
+    /**
+     * @return the release date of the album.
+     */
     public LocalDate getReleaseDate() {
         return releaseDate;
     }
 
+    /**
+     * Sets the release date of the album.
+     *
+     * @param releaseDate the release date to set for the album.
+     */
     public void setReleaseDate(@NotNull LocalDate releaseDate) {
         this.releaseDate = releaseDate;
     }
 
+    /**
+     * @return a list containing all albums.
+     */
     public static List<Album> getAlbumList() {
         return list;
     }
 
+    /**
+     * Indicates whether some other object is "equal to" this one.
+     * <p>
+     * This method checks if the given object is an instance of {@link Album} and compares their release dates
+     * for equality. It overrides the {@code equals} method defined in {@code Object}.
+     * </p>
+     *
+     * @param o the reference object with which to compare.
+     * @return {@code true} if this object is the same as the {@code o} argument; {@code false} otherwise.
+     * @see Object#hashCode()
+     */
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -51,6 +92,18 @@ public class Album extends Playlist {
         return Objects.equals(getReleaseDate(), album.getReleaseDate());
     }
 
+    /**
+     * Returns a hash code value for the object. This method is supported for the benefit of hash tables
+     * such as those provided by {@link HashMap}.
+     * <p>
+     * The hash code calculation includes the result of {@link Object#hashCode()} from the superclass and
+     * the hash code of the release date of the album. It ensures that equal objects have equal hash codes.
+     * </p>
+     *
+     * @return a hash code value for this object.
+     * @see Object#equals(Object)
+     * @see HashMap
+     */
     @Override
     public int hashCode() {
         return Objects.hash(super.hashCode(), getReleaseDate());
@@ -58,6 +111,18 @@ public class Album extends Playlist {
 
     // format methods
 
+    /**
+     * Returns a string representation of the album suitable for selection purposes.
+     * <p>
+     * Example of output:
+     * <pre>{@code
+     * My Album - 14 apr. 2005 (10 titles, 45:30)
+     * }</pre>
+     * </p>
+     *
+     * @return a string containing the title, formatted release date, number of titles in the album,
+     * and total time of the album in a concise format
+     */
     @Override
     public String toSelect() {
         return this.getTitle() +
@@ -66,6 +131,26 @@ public class Album extends Playlist {
                 ", " + this.formatTime() + ")";
     }
 
+    /**
+     * Returns a detailed string representation of the album.
+     * <p>
+     * Example of output:
+     * <pre>{@code
+     * Title: My Album
+     * Playlist (10) 45:30 :
+     *     - Song 1 (3:45) - with Artist A, Artist B
+     *     - Song 2 (4:15)
+     *     ...
+     * Owner: John Doe
+     * Collaborators: Jane Smith, Michael Brown
+     * Release Date: 14 apr. 2020
+     * }</pre>
+     * </p>
+     *
+     * @return a string containing the title, playlist details including size and total time,
+     * list of collaborators, owner's name, release date, and other relevant information
+     */
+    @Override
     public String toStringFull() {
         StringBuilder output = new StringBuilder();
         output.append("Title: ").append(this.getTitle()).append("\n");
@@ -100,12 +185,32 @@ public class Album extends Playlist {
         return output.toString();
     }
 
+    /**
+     * Formats the release date of the album into a specific string representation.
+     * <p>
+     * Example of output:
+     * <pre>{@code
+     * 14 apr. 2005
+     * }</pre>
+     * </p>
+     *
+     * @return a string representation of the album's release date formatted as "dd MMM. yyyy",
+     * in lowercase, or "No release date" if the release date is null
+     */
     private @NotNull String formatReleaseDate() {
         return this.getReleaseDate() != null ? this.getReleaseDate().format(DateTimeFormatter.ofPattern("dd MMM. yyyy", Locale.ENGLISH)).toLowerCase() : "No release date";
     }
 
     // utils methods
 
+    /**
+     * Adds a selected music track to the album if it meets the criteria.
+     * <p>
+     * Prompts the user to select a music track to add. Checks if the track is authored
+     * by the owner of this album and if the track is not already included in the album's playlist.
+     * If the track passes these checks, it is added to the album's playlist.
+     * </p>
+     */
     private void add() {
         Music newMusic = Music.select(null);
         if (newMusic == null) return;
@@ -121,6 +226,17 @@ public class Album extends Playlist {
         this.add(newMusic, false, this.getOwner());
     }
 
+    /**
+     * Modifies the current album based on the actions selected by the executor.
+     * <p>
+     * The executor must have the appropriate rights to modify this album. The method
+     * presents a menu to the executor with options to add or remove music, add or remove
+     * collaborators, or exit the modification process.
+     * </p>
+     *
+     * @param executor the account executing the modification; must have the rights to modify this album
+     */
+    @Override
     public void modify(@NotNull Account executor) {
         if (!executor.hasAlbumRight(this)) {
             System.out.println("Error: " + executor + " is not allowed to modify this album");
@@ -146,6 +262,12 @@ public class Album extends Playlist {
 
     // static methods
 
+    /**
+     * Prompts the user to select an album from the list of available albums.
+     *
+     * @return the selected {@link Album} if the list is not empty;
+     * {@code null} if there are no albums available
+     */
     public static @Nullable Album select() {
         if (getAlbumList().isEmpty()) {
             System.out.println("No albums created");
@@ -159,6 +281,20 @@ public class Album extends Playlist {
         return getAlbumList().get(index);
     }
 
+    /**
+     * Creates a new album with the specified artist and executor.
+     * <p>
+     * The executor must have music creation rights to create an album. The method
+     * prompts the user to enter the album title, select or create an artist, and
+     * optionally add collaborators and music tracks to the album.
+     * </p>
+     *
+     * @param artist   the artist associated with the album; can be null, in which case
+     *                 the user will be prompted to select or create an artist
+     * @param executor the account executing the album creation; must have music creation rights
+     * @return the created {@link Album} object if the executor has the rights and
+     * the album is successfully created; {@code null} otherwise
+     */
     public static @Nullable Album create(Artist artist, @NotNull Account executor) {
         if (!executor.hasMusicRight()) {
             System.out.println("Error: " + executor + " is not allowed to create an album");
