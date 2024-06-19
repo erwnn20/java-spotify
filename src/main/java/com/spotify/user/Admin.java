@@ -10,23 +10,56 @@ import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
 
+/**
+ * The Admin class represents an administrative user in the system.
+ * <p>
+ * Admin accounts have elevated privileges compared to regular users,
+ * allowing them to perform administrative tasks across the application.
+ * </p>
+ * <p>
+ * Admin accounts inherit basic account functionality from the {@link Account} class,
+ * including attributes such as name, email, and password.
+ * </p>
+ */
 public class Admin extends Account {
     private static final String password = "admin";
 
+    /**
+     * Default constructor for creating an Admin account.
+     * The account will be added to the global list of accounts.
+     */
     public Admin() {
         super();
     }
 
+    /**
+     * Constructor for creating an Admin account with specified activation status.
+     * The account will be added to the global list of accounts if active.
+     *
+     * @param isActive {@code true} if the Admin account should be active, {@code false} otherwise
+     */
     public Admin(boolean isActive) {
         super(isActive);
-    } // for temporary admin
+    }
 
+    /**
+     * Constructor for creating an Admin account with specified name, email, and password.
+     * The account will be added to the global list of accounts.
+     *
+     * @param name     the name of the Admin
+     * @param email    the email address of the Admin
+     * @param password the password for the Admin
+     */
     public Admin(String name, String email, String password) {
         super(name, email, password);
     }
 
     // utils methods
 
+    /**
+     * Allows the Admin to modify their own account details such as name, email, and password.
+     * The Admin is presented with a menu to choose which information to modify.
+     */
     @Override
     public void modify() {
         Action action = new Action();
@@ -47,12 +80,28 @@ public class Admin extends Account {
         }
     }
 
+    /**
+     * Prompts the Admin to select the type of element they want to create.
+     *
+     * @return the selected element type ({@link Music}, {@link Playlist}, {@link Album}, or {@link Artist}) in {@code String}
+     */
     private String selectElementType() {
         Action action = new Action("What type of element do you want to select ?",
                 List.of("Music", "Playlist", "Album", "Artist"));
         return action.get(action.select());
     }
 
+    /**
+     * Allows the Admin to create a new element based on their selected type ({@link Music}, {@link Playlist}, {@link Album}, or {@link Artist}).
+     * <p>
+     * The method uses {@link #selectElementType()} to determine which type of element the Admin wishes to create.
+     * Depending on the selected type, the appropriate creation method is called: <br>
+     * - {@link Music#create(List, Album, Account)} <br>
+     * - {@link Playlist#create(Admin)} <br>
+     * - {@link Album#create(Admin)} <br>
+     * - {@link Artist#create(Account)} <br>
+     * </p>
+     */
     public void createElement() {
         switch (selectElementType()) {
             case "Music" -> Music.create(null, null, this);
@@ -65,6 +114,17 @@ public class Admin extends Account {
         }
     }
 
+    /**
+     * Allows the Admin to modify an existing element based on their selected type ({@link Music}, {@link Playlist}, {@link Album}, or {@link Artist}).
+     * <p>
+     * The method uses {@link #selectElementType()} to determine which type of element the Admin wishes to modify.
+     * Depending on the selected type, the appropriate modification method is called: <br>
+     * - {@link Music#modify(Account)} <br>
+     * - {@link Playlist#modify(Account)} <br>
+     * - {@link Album#modify(Account)} <br>
+     * - {@link Artist#modify()} <br>
+     * </p>
+     */
     public void modifyElement() {
         switch (selectElementType()) {
             case "Music" -> {
@@ -89,10 +149,18 @@ public class Admin extends Account {
 
     // static methods
 
+    /**
+     * @return the global admin password
+     */
     public static String password() {
         return Admin.password;
     }
 
+    /**
+     * Creates a new Admin account after verifying the global admin password.
+     *
+     * @return the newly created Admin account, or null if the account creation is aborted
+     */
     public static @Nullable Admin create() {
         System.out.println("Creating new admin");
 
