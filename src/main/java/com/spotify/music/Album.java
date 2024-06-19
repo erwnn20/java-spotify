@@ -81,7 +81,7 @@ public class Album extends Playlist {
      *
      * @param o the reference object with which to compare.
      * @return {@code true} if this object is the same as the {@code o} argument; {@code false} otherwise.
-     * @see Object#hashCode()
+     * @see Object#equals(Object)
      */
     @Override
     public boolean equals(Object o) {
@@ -101,7 +101,7 @@ public class Album extends Playlist {
      * </p>
      *
      * @return a hash code value for this object.
-     * @see Object#equals(Object)
+     * @see Object#hashCode()
      * @see HashMap
      */
     @Override

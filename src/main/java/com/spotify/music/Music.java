@@ -13,6 +13,12 @@ import java.time.Year;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 
+/**
+ * Represents a music.
+ *
+ * <p>{@code Music} objects encapsulate information such as title, artists, album, genre, duration,
+ * release date, and listener statistics.
+ */
 public class Music implements Listenable {
     private String title;
     private List<Artist> artists;
@@ -24,16 +30,32 @@ public class Music implements Listenable {
 
     private static final List<Music> list = new ArrayList<>();
 
+    /**
+     * Enumeration of music genres.
+     */
     public enum Genre {
         CLASSIC, POP, ROCK, HIP_HOP, RAP,
         HOUSE, TECHNO, FOLK, BLUES, COUNTRY,
         JAZZ
     }
 
+    /**
+     * Default constructor. Registers this Music instance to the static list.
+     */
     public Music() {
         list.add(this);
     }
 
+    /**
+     * Constructs a Music object with specified attributes.
+     *
+     * @param title       the title of the music.
+     * @param artists     the list of artists associated with the music.
+     * @param album       the album that contains the music.
+     * @param genre       the genre of the music.
+     * @param time        the duration of the music in seconds.
+     * @param releaseDate the release date of the music.
+     */
     public Music(@NotNull String title, List<Artist> artists, Album album, @NotNull Genre genre, int time, @NotNull LocalDate releaseDate) {
         this.setTitle(title);
         this.setArtists(artists);
@@ -46,68 +68,136 @@ public class Music implements Listenable {
         list.add(this);
     }
 
+    /**
+     * @return the title of the music.
+     */
     public String getTitle() {
         return title;
     }
 
+    /**
+     * Sets the title of the music.
+     *
+     * @param title the title of the music to set.
+     */
     public void setTitle(@NotNull String title) {
         this.title = title;
     }
 
+    /**
+     * @return the list of artists associated with the music.
+     */
     public List<Artist> getArtists() {
         return artists;
     }
 
+    /**
+     * Sets the list of artists associated with the music.
+     *
+     * @param artists the list of artists to set.
+     */
     public void setArtists(List<Artist> artists) {
         this.artists = artists != null ? artists : new ArrayList<>();
     }
 
+    /**
+     * @return the album that contains the music.
+     */
     public Album getAlbum() {
         return album;
     }
 
+    /**
+     * Sets the album that contains the music.
+     *
+     * @param album the album to set.
+     */
     public void setAlbum(Album album) {
         if (this.getAlbum() != null) this.album.remove(this, new Admin(false));
         this.album = album;
         if (this.getAlbum() != null) this.album.add(this, false, new Admin(false));
     }
 
+    /**
+     * @return the genre of the music.
+     */
     public Genre getGenre() {
         return genre;
     }
 
+    /**
+     * Sets the genre of the music.
+     *
+     * @param genre the genre of the music to set.
+     */
     public void setGenre(@NotNull Genre genre) {
         this.genre = genre;
     }
 
+    /**
+     * @return the duration of the music in seconds.
+     */
     public int getTime() {
         return time;
     }
 
+    /**
+     * Sets the duration of the music in seconds.
+     *
+     * @param time the duration of the music to set.
+     */
     public void setTime(int time) {
         this.time = time;
     }
 
+    /**
+     * @return the number of listeners of the music.
+     */
     public int getListeners() {
         return listeners;
     }
 
+    /**
+     * Sets the number of listeners of the music.
+     *
+     * @param listeners the number of listeners to set.
+     */
     public void setListeners(int listeners) {
         this.listeners = listeners;
     }
 
+    /**
+     * @return the release date of the music.
+     */
     public LocalDate getReleaseDate() {
         return releaseDate;
     }
 
+    /**
+     * Sets the release date of the music.
+     *
+     * @param releaseDate the release date of the music to set.
+     */
     public void setReleaseDate(@NotNull LocalDate releaseDate) {
         this.releaseDate = releaseDate;
     }
 
+    /**
+     * @return the list of all Music objects.
+     */
     public static List<Music> getList() {
         return list;
     }
 
+    /**
+     * Compare this {@link Music} object with another object for equality.
+     * Two {@link Music} objects are considered equal if they have the same attributes:
+     * title, artists, album, genre, time, listeners, and release date.
+     *
+     * @param o the object to compare with this Music object.
+     * @return {@code true} if the objects are equal; {@code false} otherwise.
+     * @see Object#equals(Object)
+     */
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -116,6 +206,14 @@ public class Music implements Listenable {
         return getTime() == music.getTime() && getListeners() == music.getListeners() && Objects.equals(getTitle(), music.getTitle()) && Objects.equals(getArtists(), music.getArtists()) && Objects.equals(getAlbum(), music.getAlbum()) && getGenre() == music.getGenre() && Objects.equals(getReleaseDate(), music.getReleaseDate());
     }
 
+    /**
+     * The hash code is computed based on the attributes:
+     * title, artists, album, genre, time, listeners, and release date.
+     *
+     * @return a hash code value for this {@link Music} object.
+     * @see Object#hashCode()
+     * @see HashMap
+     */
     @Override
     public int hashCode() {
         return Objects.hash(getTitle(), getArtists(), getAlbum(), getGenre(), getTime(), getListeners(), getReleaseDate());
@@ -123,16 +221,61 @@ public class Music implements Listenable {
 
     // format methods
 
+    /**
+     * Returns a string representation of the music.
+     * <p>
+     * Example of output:
+     * <pre>{@code
+     * Song Title by Artist A, Artist B
+     * }</pre>
+     * </p>
+     *
+     * @return a string containing the title of the music followed by the formatted list of artists.
+     */
     @Override
     public String toString() {
         return this.getTitle() + " by " + this.formatArtists();
     }
 
+    /**
+     * Returns a string representation of the music suitable for selection purposes.
+     * <p>
+     * Example of output:
+     * <pre>{@code
+     * Song Title by Artist A, Artist B - 19 jun. 2024 (Album: Album Title)
+     * }</pre>
+     * If there's no album associated:
+     * <pre>{@code
+     * Song Title by Artist A, Artist B - 19 jun. 2024 (No album)
+     * }</pre>
+     * </p>
+     *
+     * @return a string containing the title of the music, formatted list of artists,
+     * formatted release date, and the title of the album if available.
+     */
     @Override
     public String toSelect() {
         return this.getTitle() + " by " + this.formatArtists() + " - " + this.formatReleaseDate() + " (" + (this.getAlbum() != null ? "Album: " + this.getAlbum().getTitle() : "No album") + ")";
     }
 
+    /**
+     * Returns a detailed string representation of the music.
+     * <p>
+     * Example of output:
+     * <pre>{@code
+     * Title: Song Title
+     * Artists: Artist A, Artist B
+     * Album: Album Title
+     * Genre: POP
+     * Time: 3:20
+     * Listeners: 100
+     * Release Date: 19 jun. 2024
+     * }</pre>
+     * </p>
+     *
+     * @return a detailed string containing the title, artists, album, genre, time,
+     * listeners, and release date of the music.
+     */
     public String toStringFull() {
         StringBuilder output = new StringBuilder();
         output.append("Title: ").append(this.getTitle()).append("\n");
@@ -151,32 +294,86 @@ public class Music implements Listenable {
         return output.toString();
     }
 
+    /**
+     * Formats the release date of the music into a string representation.
+     * <p>
+     * Example of output:
+     * <pre>{@code
+     * 19 jun. 2024
+     * }</pre>
+     * If release date is null:
+     * <pre>{@code
+     * No release date
+     * }</pre>
+     * </p>
+     *
+     * @return a formatted string representation of the release date.
+     */
     private @NotNull String formatReleaseDate() {
         return this.getReleaseDate() != null ? this.getReleaseDate().format(DateTimeFormatter.ofPattern("dd MMM. yyyy", Locale.ENGLISH)).toLowerCase() : "No release date";
     }
 
+    /**
+     * Formats the list of artists associated with the music into a string representation.
+     * <p>
+     * Example of output:
+     * <pre>{@code
+     * Artist A, Artist B
+     * }</pre>
+     * </p>
+     *
+     * @return a formatted string representation of the artists.
+     */
     private String formatArtists() {
         StringJoiner output = new StringJoiner(", ");
         for (Artist artist : this.getArtists()) output.add(artist.toString());
         return output.toString();
     }
 
+    /**
+     * Formats the time duration of the music into a string representation.
+     * <p>
+     * Example of output:
+     * <pre>{@code
+     * 3:20
+     * }</pre>
+     * </p>
+     *
+     * @return a formatted string representation of the time duration.
+     */
     private String formatTime() {
         return String.format("%d:%02d", this.getTime() / 60, this.getTime() % 60);
     }
 
     // utils methods
 
+    /**
+     * Increments the number of listeners for this music track.
+     */
     private void addListener() {
         this.listeners++;
     }
 
+    /**
+     * Simulates listening to the music by the specified {@link Account} and increments the listener count.
+     *
+     * @param executor the account listening to the music
+     * @param random   not used in this implementation
+     */
     @Override
     public void listen(Account executor, boolean random) {
         System.out.println(executor + " listening : " + this);
         this.addListener();
     }
 
+    /**
+     * Allows an {@link Admin} account to modify various attributes of the music track.
+     * <p>
+     * The admin can modify the title, artists, album, genre, time, and release date.
+     * </p>
+     *
+     * @param executor the account attempting to modify the music track
+     */
     public void modify(@NotNull Account executor) {
         if (!executor.hasAdminRight()) {
             System.out.println(executor + " has no admin right");
@@ -224,6 +421,12 @@ public class Music implements Listenable {
         }
     }
 
+    /**
+     * Allows the modification of the {@link Album} associated with this music track.
+     * <p>
+     * The user can select a new album or set no album for the music track.
+     * </p>
+     */
     private void modifyAlbum() {
         Action action = new Action("Current album : " + this.getAlbum(), List.of("Select a new Album", "No Album"));
         switch (action.select()) {
@@ -232,6 +435,14 @@ public class Music implements Listenable {
         }
     }
 
+    /**
+     * Allows the modification of the artist list associated with this music track.
+     * <p>
+     * The executor can add a new {@link Artist}, remove an existing artist, or exit the modification menu.
+     * </p>
+     *
+     * @param executor the {@link Account} modifying the artist list
+     */
     private void modifyArtistList(Account executor) {
         Action action = new Action(List.of("Add", "Remove", "Exit"));
         while (true) {
@@ -251,6 +462,14 @@ public class Music implements Listenable {
         }
     }
 
+    /**
+     * Prompts the user to select an {@link Artist} from the list of artists associated with this music track.
+     * <p>
+     * The user is presented with a list of artists to choose from.
+     * </p>
+     *
+     * @return the selected artist
+     */
     private Artist selectArtist() {
         Action action = new Action("Select artist");
         for (Artist artist : this.getArtists()) action.add(artist.toSelect());
@@ -259,6 +478,11 @@ public class Music implements Listenable {
 
     // static methods
 
+    /**
+     * Prompts the user to select a genre from the list of available genres.
+     *
+     * @return the selected {@link Genre}
+     */
     private static Genre selectGenre() {
         Map<String, Genre> genres = new HashMap<>();
         StringJoiner genreJoiner = new StringJoiner(", ");
@@ -281,6 +505,18 @@ public class Music implements Listenable {
         return output;
     }
 
+    /**
+     * Creates a new instance of {@link Music}.
+     * <p>
+     * This method checks if the executor has the right to create music. It prompts the user to enter
+     * the details of the new music such as title, artists, album, genre, time in seconds, and release date.
+     * </p>
+     *
+     * @param artists  the list of {@link Artist} objects associated with the music, can be null
+     * @param album    the {@link Album} to which the music belongs, can be null
+     * @param executor the {@link Account} that is creating the music, must not be null
+     * @return a new instance of {@link Music}, or null if the executor does not have the right to create music
+     */
     public static @Nullable Music create(List<Artist> artists, Album album, @NotNull Account executor) {
         if (!executor.hasMusicRight()) {
             System.out.println(executor + " can't create music");
@@ -333,6 +569,16 @@ public class Music implements Listenable {
         return new Music(title, newArtists, album, genre, time, date);
     }
 
+    /**
+     * Selects a {@link Music} instance from the list of created music.
+     * <p>
+     * If the list of music is empty, this method will either prompt the executor to create new music
+     * (if the executor is not null) or return null.
+     * </p>
+     *
+     * @param executor the {@link Account} used to create new music if no music exists, can be null
+     * @return the selected {@link Music} instance, or null if the list is empty and no new music is created
+     */
     public static @Nullable Music select(Account executor) {
         if (getList().isEmpty()) {
             System.out.println("No music created");
@@ -347,6 +593,18 @@ public class Music implements Listenable {
         return getList().get(index);
     }
 
+    /**
+     * Creates a list of {@link Music} instances by allowing the user to select existing music, or create new music.
+     * <p>
+     * The method displays options to the user for selecting existing music, creating new music, or finishing the selection. It handles duplicates
+     * based on the provided flag and ensures excluded music is not added to the list.
+     * </p>
+     *
+     * @param excludes   the list of {@link Music} instances to exclude from selection, can be null
+     * @param duplicates a boolean flag indicating whether duplicates are allowed in the created list
+     * @param executor   the {@link Account} used for creating new music
+     * @return a list of selected or created {@link Music} instances
+     */
     public static List<Music> createList(List<Music> excludes, boolean duplicates, Account executor) {
         if (excludes == null) excludes = new ArrayList<>();
 
@@ -384,6 +642,15 @@ public class Music implements Listenable {
         }
     }
 
+    /**
+     * Creates a {@link LocalDate} object based on user input for year, month, and day.
+     * <p>
+     * The method prompts the user to input the year, month (as a number), and day to create a valid {@link LocalDate}.
+     * It handles input validation to ensure the entered date is valid.
+     * </p>
+     *
+     * @return a {@link LocalDate} object representing the date input by the user
+     */
     public static @NotNull LocalDate createDate() {
         Scanner scanner;
 
@@ -427,6 +694,12 @@ public class Music implements Listenable {
         return LocalDate.of(year, month, day);
     }
 
+    /**
+     * Prompts the user to input a new title.
+     *
+     * @param currentTitle the current title to display as a reference
+     * @return a valid non-empty string representing the new title entered by the user
+     */
     public static String newTitle(String currentTitle) {
         String newTitle;
         do {
