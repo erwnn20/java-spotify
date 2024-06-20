@@ -1,6 +1,7 @@
 package com.spotify.user;
 
 import com.spotify.music.Album;
+import com.spotify.music.Listenable;
 import com.spotify.music.Music;
 import com.spotify.music.Playlist;
 import com.spotify.util.Action;
@@ -304,6 +305,55 @@ public class User extends Account {
         } while (true);
     }
 
+    /**
+     * Performs a search across available {@link Music}, {@link Playlist} (including private playlists from the user, public playlists, and {@link Album}),
+     * and {@link Artist} based on name or title.
+     * <p>
+     * The user is prompted to enter a search query, which is used to find matching
+     * Music, Playlists, or Artists. Results are displayed and the user can select
+     * an item to view detailed information and optionally listen to it.
+     * </p>
+     */
+    public void search() {
+        Scanner scanner;
+        Action action = new Action();
+        List<Listenable> results = new ArrayList<>();
+
+        scanner = new Scanner(System.in);
+        System.out.println("Elements will be searched by name or title");
+        System.out.print("Enter a research : ");
+        String input = scanner.nextLine().toLowerCase();
+
+        for (Music music : Music.getList())
+            if (music.getTitle().toLowerCase().contains(input) && !results.contains(music)) results.add(music);
+        for (Playlist playlist : this.getPlaylists().values())
+            if (playlist.getTitle().toLowerCase().contains(input) && !results.contains(playlist)) results.add(playlist);
+        for (Playlist playlist : Playlist.getPublicList())
+            if (playlist.getTitle().toLowerCase().contains(input) && !results.contains(playlist)) results.add(playlist);
+        for (Artist artist : Artist.getArtistList())
+            if (artist.getName().toLowerCase().contains(input) && !results.contains(artist)) results.add(artist);
+
+        if (results.isEmpty()) {
+            System.out.println("no results found");
+            return;
+        }
+
+        action.setMessage("Select an element :");
+        for (Listenable item : results) action.add(item.toSelect());
+        Listenable selected = results.get(action.select());
+
+        do {
+            scanner = new Scanner(System.in);
+            System.out.println(selected.toStringFull());
+            System.out.print("would you like to listen ? [Y/n] : ");
+            input = scanner.nextLine().toLowerCase();
+
+            if (List.of("yes", "y", "").contains(input)) this.listen(selected);
+            if (List.of("no", "n", "yes", "y", "").contains(input)) return;
+            else System.out.println("Invalid input.");
+        } while (true);
+    }
+
     // static methods
 
     /**
@@ -382,6 +432,28 @@ public class User extends Account {
     }
 
     // listen methods
+
+    /**
+     * Directs the user to listen to the specified Listenable item.
+     * <p>
+     * Depending on the type of the item ({@link Music}, {@link Album}, {@link Playlist}, {@link Artist}),
+     * the appropriate listen method is called.
+     * </p>
+     *
+     * @param item the Listenable item to listen to.
+     */
+    private void listen(Listenable item) {
+        System.out.println(item.getClass().getSimpleName());
+        switch (item) {
+            case Music music -> this.listen(music);
+            case Album album -> this.listen(album);
+            case Playlist playlist -> this.listen(playlist,
+                    !this.getPlaylists().containsKey(playlist.getTitle().toLowerCase()));
+            case Artist artist -> this.listen(artist);
+            default ->
+                    System.out.println("Error : " + item + " (" + item.getClass().getSimpleName() + ") can't be listened by " + this);
+        }
+    }
 
     /**
      * Listens to a specific music track. The user can choose to continue listening,

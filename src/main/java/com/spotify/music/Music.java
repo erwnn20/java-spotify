@@ -276,6 +276,7 @@ public class Music implements Listenable {
      * @return a detailed string containing the title, artists, album, genre, time,
      * listeners, and release date of the music.
      */
+    @Override
     public String toStringFull() {
         StringBuilder output = new StringBuilder();
         output.append("Title: ").append(this.getTitle()).append("\n");

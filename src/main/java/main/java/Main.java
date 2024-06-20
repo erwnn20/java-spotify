@@ -88,15 +88,16 @@ public class Main {
             //
 
             if (currentAccount != null && currentAccount.getClass() == User.class) {
-                action.setList(List.of("Listen song", "Create a Playlist", "Modify a Playlist", "Modify profile", "Log out"));
-                // add search music
+                action.setList(List.of("Search","Listen song", "Create a Playlist", "Modify a Playlist", "Modify profile", "Log out"));
+
                 int index = action.select();
                 switch (index) {
-                    case 0 -> ((User) currentAccount).listen();
-                    case 1 -> ((User) currentAccount).createPlaylist();
-                    case 2 -> ((User) currentAccount).modifyPlaylist();
-                    case 3 -> currentAccount.modify();
-                    case 4 -> currentAccount = null;
+                    case 0 -> ((User) currentAccount).search();
+                    case 1 -> ((User) currentAccount).listen();
+                    case 2 -> ((User) currentAccount).createPlaylist();
+                    case 3 -> ((User) currentAccount).modifyPlaylist();
+                    case 4 -> currentAccount.modify();
+                    case 5 -> currentAccount = null;
                 }
             }
 
@@ -104,6 +105,7 @@ public class Main {
     }
 
     private static void loadData() {
+        createData();
     }
 
     private static void saveData() {

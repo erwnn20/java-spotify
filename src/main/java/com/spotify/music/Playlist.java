@@ -292,6 +292,7 @@ public class Playlist implements Listenable {
      * @return a detailed string representation of the playlist including title, playlist contents,
      * authorization status, owner, and collaborators
      */
+    @Override
     public String toStringFull() {
         StringBuilder output = new StringBuilder();
         output.append("Title: ").append(this.getTitle()).append("\n");

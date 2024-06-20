@@ -13,6 +13,14 @@ public interface Listenable {
     String toSelect();
 
     /**
+     * This method provides a comprehensive description of the entity, including all relevant details.
+     * It is intended to give a full view of the entity's properties and state.
+     *
+     * @return a detailed string representation of this entity.
+     */
+    String toStringFull();
+
+    /**
      * Allows an executor to listen to this entity.
      *
      * @param executor the {@link Account} attempting to listen to this entity.
