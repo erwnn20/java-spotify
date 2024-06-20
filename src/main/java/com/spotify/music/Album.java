@@ -1,6 +1,7 @@
 package com.spotify.music;
 
 import com.spotify.user.Account;
+import com.spotify.user.AccountRightException;
 import com.spotify.user.Artist;
 import com.spotify.util.Action;
 import org.jetbrains.annotations.NotNull;
@@ -238,8 +239,10 @@ public class Album extends Playlist {
      */
     @Override
     public void modify(@NotNull Account executor) {
-        if (!executor.hasAlbumRight(this)) {
-            System.out.println("Error: " + executor + " is not allowed to modify this album");
+        try {
+            executor.hasAlbumRight(this);
+        } catch (AccountRightException e) {
+            System.out.println(e.getMessage());
             return;
         }
 
@@ -296,8 +299,10 @@ public class Album extends Playlist {
      * the album is successfully created; {@code null} otherwise
      */
     public static @Nullable Album create(Artist artist, @NotNull Account executor) {
-        if (!executor.hasMusicRight()) {
-            System.out.println("Error: " + executor + " is not allowed to create an album");
+        try {
+            executor.hasMusicRight();
+        } catch (AccountRightException e) {
+            System.out.println(e.getMessage());
             return null;
         }
 

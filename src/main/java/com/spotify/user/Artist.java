@@ -304,18 +304,20 @@ public class Artist extends Account implements Listenable {
      * @param executor the account that is executing the command
      */
     public void newAlbum(Album album, boolean message, @NotNull Account executor) {
-        if (!executor.hasAccountRight(this)) {
-            System.out.println("Error : " + executor.getName() + " not allowed to add an album to " + this.getName() + "\n");
+        try {
+            executor.hasAccountRight(this);
+
+            if (!album.getOwner().equals(this))
+                throw new AccountRightException("Album (" + album.getTitle() + " by " + album.getOwner() + ") is not by this artist (" + this.getName() + ")");
+        } catch (AccountRightException e) {
+            System.out.println(e.getMessage());
             return;
         }
         if (this.getAlbums().contains(album)) {
             System.out.println("Error : Album (" + album.getTitle() + ") already exists\n");
             return;
         }
-        if (!album.getOwner().equals(this)) {
-            System.out.println("Error : Album (" + album.getTitle() + " by " + album.getOwner() + ") is not by this artist (" + this.getName() + ")\n");
-            return;
-        }
+
         this.albums.add(album);
         if (message) System.out.println("Album " + album.getTitle() + " added to " + this.getName() + "\n");
     }
@@ -393,8 +395,10 @@ public class Artist extends Account implements Listenable {
      * @return the newly created Artist, or null if the executor lacks admin rights
      */
     public static @Nullable Artist create(@NotNull Account executor) {
-        if (!executor.hasAdminRight()) {
-            System.out.println(executor + " can't create artist");
+        try {
+            executor.hasAdminRight();
+        } catch (AccountRightException e) {
+            System.out.println(e.getMessage());
             return null;
         }
 
@@ -424,8 +428,13 @@ public class Artist extends Account implements Listenable {
     public static @Nullable Artist select(Account executor) {
         if (getArtistList().isEmpty()) {
             System.out.println("Nothing to select, there is no artist");
-            if (executor.hasAdminRight()) return Artist.create(executor);
-            return null;
+            try {
+                executor.hasAdminRight();
+                return Artist.create(executor);
+            } catch (AccountRightException e) {
+                System.out.println(e.getMessage());
+                return null;
+            }
         }
 
         Action action = new Action("Select an artist :");

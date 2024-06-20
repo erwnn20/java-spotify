@@ -178,18 +178,20 @@ public class User extends Account {
      * @param executor the {@link Account} executing the action
      */
     public void addPlaylist(Playlist playlist, boolean message, @NotNull Account executor) {
-        if (!executor.hasAccountRight(this)) {
-            System.out.println("Error : " + executor.getName() + " not allowed to add a playlist to " + this.getName() + "\n");
+        try {
+            executor.hasAccountRight(this);
+
+            if (!(playlist.getOwner().equals(this) || playlist.getCollaborators().contains(this) || playlist.getAutorisation().equals(Playlist.Autorisation.PUBLIC)))
+                throw new AccountRightException("Playlist (" + playlist.getTitle() + " by " + playlist.getOwner() + ") can't be added to playlist List of " + this.getName());
+        } catch (AccountRightException e) {
+            System.out.println(e.getMessage());
             return;
         }
         if (this.getPlaylists().get(playlist.getTitle().toLowerCase()) != null) {
             System.out.println("Error : Playlist (" + playlist.getTitle() + ") is already added\n");
             return;
         }
-        if (!(playlist.getOwner().equals(this) || playlist.getCollaborators().contains(this) || playlist.getAutorisation().equals(Playlist.Autorisation.PUBLIC))) {
-            System.out.println("Error : Playlist (" + playlist.getTitle() + " by " + playlist.getOwner() + ") can't be added to playlist List (" + this.getName() + ")\n");
-            return;
-        }
+
         this.playlists.put(playlist.getTitle().toLowerCase(), playlist);
         if (message) System.out.println("Playlist " + playlist.getTitle() + " added to " + this.getName());
     }
@@ -203,14 +205,16 @@ public class User extends Account {
      * @param executor the {@link Account} executing the action
      */
     public void removePlaylist(Playlist playlist, boolean message, @NotNull Account executor) {
-        if (!executor.hasAccountRight(this)) {
-            System.out.println("Error : " + executor.getName() + " not allowed to remove a playlist to " + this.getName() + "\n");
+        try {
+            executor.hasAccountRight(this);
+
+            if (this.getPlaylists().get(playlist.getTitle().toLowerCase()) == null)
+                throw new AccountRightException("Playlist (" + playlist.getTitle() + ") is not in playlist list of " + this.getName());
+        } catch (AccountRightException e) {
+            System.out.println(e.getMessage());
             return;
         }
-        if (this.getPlaylists().get(playlist.getTitle().toLowerCase()) == null) {
-            System.out.println("Error : Playlist (" + playlist.getTitle() + ") is not in playlist list of " + this.getName() + "\n");
-            return;
-        }
+
         this.playlists.remove(playlist.getTitle().toLowerCase());
         if (message) System.out.println("Playlist " + playlist.getTitle() + " removed to " + this.getName());
     }
@@ -364,8 +368,10 @@ public class User extends Account {
      * @return the newly created {@link User}, or {@code null} if the {@code executor} lacks admin rights
      */
     public static @Nullable User create(@NotNull Account executor) {
-        if (!executor.hasAdminRight()) {
-            System.out.println(executor + " can't create user");
+        try {
+            executor.hasAdminRight();
+        } catch (AccountRightException e) {
+            System.out.println(e.getMessage());
             return null;
         }
 
@@ -386,8 +392,13 @@ public class User extends Account {
     public static @Nullable User select(Account executor) {
         if (getUserList().isEmpty()) {
             System.out.println("Nothing to select, there is no user");
-            if (executor.hasAdminRight()) return User.create(executor);
-            return null;
+            try {
+                executor.hasAdminRight();
+                return User.create(executor);
+            } catch (AccountRightException e) {
+                System.out.println(e.getMessage());
+                return null;
+            }
         }
 
         Action action = new Action("Select a user");

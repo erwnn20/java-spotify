@@ -424,27 +424,29 @@ public abstract class Account {
      * Checks if the account has rights to access or modify the given playlist.
      * <p>
      * An account has rights to a playlist if it is the owner of the playlist,
-     * a collaborator on the playlist, or an instance of Admin.
+     * a collaborator on the playlist, or an instance of {@link Admin}.
      * </p>
      *
-     * @param playlist the playlist to check rights for
-     * @return {@code true} if the account has rights to the playlist, otherwise {@code false}
+     * @param playlist the {@link Playlist} to check rights for
+     * @throws AccountRightException if the account does not have rights to the playlist
      */
-    public boolean hasPlaylistRight(@NotNull Playlist playlist) {
-        return (this.equals(playlist.getOwner()) || playlist.getCollaborators().contains(this) || this instanceof Admin);
+    public void hasPlaylistRight(@NotNull Playlist playlist) throws AccountRightException {
+        if (!(this.equals(playlist.getOwner()) || playlist.getCollaborators().contains(this) || this instanceof Admin))
+            throw new AccountRightException(this + " does not have rights to access or modify the playlist " + playlist + ".");
     }
 
     /**
      * Checks if the account has rights to access or modify the given album.
      * <p>
-     * An account has rights to an album if it is the owner of the album or an instance of Admin.
+     * An account has rights to an album if it is the owner of the album or an instance of {@link Admin}.
      * </p>
      *
-     * @param album the album to check rights for
-     * @return {@code true} if the account has rights to the album, otherwise {@code false}
+     * @param album the {@link Album} to check rights for
+     * @throws AccountRightException if the account does not have rights to the album
      */
-    public boolean hasAlbumRight(@NotNull Album album) {
-        return (this.equals(album.getOwner()) || this instanceof Admin);
+    public void hasAlbumRight(@NotNull Album album) throws AccountRightException {
+        if (!(this.equals(album.getOwner()) || this instanceof Admin))
+            throw new AccountRightException(this + " does not have rights to access or modify the album " + album + ".");
     }
 
     /**
@@ -453,32 +455,36 @@ public abstract class Account {
      * An account has rights to another account if it is the same account or an instance of Admin.
      * </p>
      *
-     * @param account the account to check rights for
-     * @return {@code true} if the account has rights to the other account, otherwise {@code false}
+     * @param account the {@link Account} to check rights for
+     * @throws AccountRightException if the account does not have rights to the other account
      */
-    public boolean hasAccountRight(Account account) {
-        return (this.equals(account) || this instanceof Admin);
+    public void hasAccountRight(Account account) throws AccountRightException {
+        if (!(this.equals(account) || this instanceof Admin))
+            throw new AccountRightException(this + " does not have rights to access or modify the account " + account + ".");
     }
 
     /**
-     * Checks if the account has rights to access or modify music.
+     * Checks if the account has rights to access or modify {@link com.spotify.music.Music}.
      * <p>
-     * An account has music rights if it is an instance of Admin or Artist.
+     * An account has music rights if it is an instance of {@link Admin} or {@link Artist}.
      * </p>
      *
-     * @return {@code true} if the account has music rights, otherwise {@code false}
+     * @throws AccountRightException if the account does not have music rights
      */
-    public boolean hasMusicRight() {
-        return (this instanceof Admin || this instanceof Artist);
+    public void hasMusicRight() throws AccountRightException {
+        if (!(this instanceof Admin || this instanceof Artist))
+            throw new AccountRightException(this + " does not have rights to access, create or modify musics.");
     }
 
     /**
-     * Checks if the account is an instance of Admin.
+     * Checks if the account has {@link Admin} rights
      *
-     * @return {@code true} if the account is an instance of Admin, otherwise {@code false}
+     * @throws AccountRightException if the account is not an instance of {@link Admin}
      */
-    public boolean hasAdminRight() {
-        return this instanceof Admin;
+    public void hasAdminRight() throws AccountRightException {
+        if (!(this instanceof Admin))
+            throw new AccountRightException(this + " does not have admin rights.");
+
     }
 
 }

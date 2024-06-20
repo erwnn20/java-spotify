@@ -1,9 +1,6 @@
 package com.spotify.music;
 
-import com.spotify.user.Account;
-import com.spotify.user.Admin;
-import com.spotify.user.Artist;
-import com.spotify.user.User;
+import com.spotify.user.*;
 import com.spotify.util.Action;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
@@ -339,8 +336,7 @@ public class Playlist implements Listenable {
      * does not have sufficient rights, access will be denied.
      *
      * <p>
-     * The method prompts the user to select
-     * a song either randomly or by choice and plays it until the user decides to stop.
+     * The method prompts the user to select a song either randomly or by choice and plays it until the user decides to stop.
      * </p>
      *
      * @param executor the account trying to listen to the playlist
@@ -348,8 +344,12 @@ public class Playlist implements Listenable {
      */
     @Override
     public void listen(Account executor, boolean random) {
-        if (this.getAutorisation().equals(Autorisation.PRIVATE) && !executor.hasPlaylistRight(this)) {
-            System.out.println("Error: " + executor.getName() + " is not allowed to listen this playlist");
+        try {
+            executor.hasPlaylistRight(this);
+            if (this.getAutorisation().equals(Autorisation.PRIVATE))
+                throw new AccountRightException(executor.getName() + " is not allowed to listen " + this);
+        } catch (AccountRightException e) {
+            System.out.println(e.getMessage());
             return;
         }
         if (this.getPlaylist().isEmpty()) {
@@ -393,8 +393,10 @@ public class Playlist implements Listenable {
      * @param executor the account attempting to modify the playlist
      */
     public void modify(@NotNull Account executor) {
-        if (!executor.hasPlaylistRight(this)) {
-            System.out.println("Error: " + executor.getName() + " is not allowed to modify this playlist\n");
+        try {
+            executor.hasPlaylistRight(this);
+        } catch (AccountRightException e) {
+            System.out.println(e.getMessage());
             return;
         }
 
@@ -447,10 +449,13 @@ public class Playlist implements Listenable {
      * @param executor   the account attempting to add music to the playlist
      */
     public void add(Music music, boolean duplicates, @NotNull Account executor) {
-        if (!executor.hasPlaylistRight(this)) {
-            System.out.println("Error: " + executor.getName() + " is not allowed to add to this playlist");
+        try {
+            executor.hasPlaylistRight(this);
+        } catch (AccountRightException e) {
+            System.out.println(e.getMessage());
             return;
         }
+
         if (this.getPlaylist().contains(music))
             if (duplicates)
                 do {
@@ -489,8 +494,10 @@ public class Playlist implements Listenable {
      * @param executor the account attempting to remove music from the playlist
      */
     public void remove(Music music, @NotNull Account executor) {
-        if (!executor.hasPlaylistRight(this)) {
-            System.out.println("Error: " + executor.getName() + " is not allowed to remove from " + this);
+        try {
+            executor.hasPlaylistRight(this);
+        } catch (AccountRightException e) {
+            System.out.println(e.getMessage());
             return;
         }
 

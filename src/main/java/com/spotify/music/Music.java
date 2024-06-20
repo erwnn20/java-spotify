@@ -1,6 +1,7 @@
 package com.spotify.music;
 
 import com.spotify.user.Account;
+import com.spotify.user.AccountRightException;
 import com.spotify.user.Admin;
 import com.spotify.user.Artist;
 import com.spotify.util.Action;
@@ -376,8 +377,10 @@ public class Music implements Listenable {
      * @param executor the account attempting to modify the music track
      */
     public void modify(@NotNull Account executor) {
-        if (!executor.hasAdminRight()) {
-            System.out.println(executor + " has no admin right");
+        try {
+            executor.hasAdminRight();
+        } catch (AccountRightException e) {
+            System.out.println(e.getMessage());
             return;
         }
 
@@ -519,10 +522,13 @@ public class Music implements Listenable {
      * @return a new instance of {@link Music}, or null if the executor does not have the right to create music
      */
     public static @Nullable Music create(List<Artist> artists, Album album, @NotNull Account executor) {
-        if (!executor.hasMusicRight()) {
-            System.out.println(executor + " can't create music");
+        try {
+            executor.hasMusicRight();
+        } catch (AccountRightException e) {
+            System.out.println(e.getMessage());
             return null;
         }
+
         if (artists == null) artists = new ArrayList<>();
 
         Scanner scanner;
