@@ -10,17 +10,35 @@ import org.jetbrains.annotations.Nullable;
 import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
 
+/**
+ * Represents a user account in the system.
+ * Inherits from the Account class and includes additional properties specific to users,
+ * such as playlists and premium status.
+ */
 public class User extends Account {
     private Map<String, Playlist> playlists = new HashMap<>();
     private boolean premium;
 
     private static final List<User> list = new ArrayList<>(); // switch to set
 
+    /**
+     * Default constructor for nes User
+     * Adds the newly created User to the list of all users.
+     */
     public User() {
         super();
         User.list.add(this);
     }
 
+    /**
+     * Constructs a new User with the specified name, email, and password.
+     * Initializes the premium status to false and creates a private "Likes" {@link Playlist} for the user.
+     * Adds the newly created User to the list of all users.
+     *
+     * @param name     the name of the user
+     * @param email    the email of the user
+     * @param password the password of the user
+     */
     public User(String name, String email, String password) {
         super(name, email, password);
         this.setPremium(false);
@@ -31,26 +49,54 @@ public class User extends Account {
         User.list.add(this);
     }
 
+    /**
+     * @return a map of playlist names to {@link Playlist}
+     */
     public Map<String, Playlist> getPlaylists() {
         return playlists;
     }
 
+    /**
+     * Sets the playlists of the user.
+     *
+     * @param playlists a map of playlist names to Playlist objects
+     */
     public void setPlaylists(Map<String, Playlist> playlists) {
         this.playlists = playlists;
     }
 
+    /**
+     * Checks if the user has a premium account.
+     *
+     * @return {@code true} if the user is premium, {@code false} otherwise
+     */
     public boolean isPremium() {
         return premium;
     }
 
+    /**
+     * Sets the premium status of the user.
+     *
+     * @param premium the new premium status
+     */
     public void setPremium(boolean premium) {
         this.premium = premium;
     }
 
+    /**
+     * @return a list of all users
+     */
     public static List<User> getUserList() {
         return User.list;
     }
 
+    /**
+     * Compares this user to the specified object. The result is true if and only if the argument is not null and is a
+     * User object that has the same properties as this user.
+     *
+     * @param o the object to compare this User against
+     * @return true if the given object represents a User equivalent to this user, false otherwise
+     */
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -60,6 +106,12 @@ public class User extends Account {
         return isPremium() == user.isPremium() && Objects.equals(getPlaylists(), user.getPlaylists());
     }
 
+    /**
+     * Returns a hash code value for the user. This method is supported for the benefit of hash tables such as those
+     * provided by HashMap.
+     *
+     * @return a hash code value for this user
+     */
     @Override
     public int hashCode() {
         return Objects.hash(super.hashCode(), getPlaylists(), isPremium());
@@ -67,6 +119,18 @@ public class User extends Account {
 
     // format methods
 
+    /**
+     * Returns a detailed string representation of the user.
+     * <p>
+     * Example of output:
+     * <pre>{@code
+     * User : John Doe (Premium)
+     * E-mail : john.doe@example.com
+     * }</pre>
+     * </p>
+     *
+     * @return a detailed string representation of the user including class name, name, premium status, and email
+     */
     @Override
     public String toStringFull() {
         return this.getClass().getSimpleName() + " : " + this.getName() + " (" + (this.isPremium() ? "Premium" : "Free") + ")" + '\n' +
@@ -75,6 +139,10 @@ public class User extends Account {
 
     // utils methods
 
+    /**
+     * Modifies the attributes of the user. The user can change their {@code name}, {@code email},
+     * {@code password}, and {@code premium} status. The changes are applied based on user input.
+     */
     @Override
     public void modify() {
         Action action = new Action();
@@ -100,6 +168,14 @@ public class User extends Account {
         }
     }
 
+    /**
+     * Adds a {@code playlist} to the user's playlist collection if the {@code executor} has the
+     * appropriate rights and if the {@code playlist} meets the criteria for addition.
+     *
+     * @param playlist the {@link Playlist} to be added
+     * @param message  whether to display a message after addition
+     * @param executor the {@link Account} executing the action
+     */
     public void addPlaylist(Playlist playlist, boolean message, @NotNull Account executor) {
         if (!executor.hasAccountRight(this)) {
             System.out.println("Error : " + executor.getName() + " not allowed to add a playlist to " + this.getName() + "\n");
@@ -117,6 +193,14 @@ public class User extends Account {
         if (message) System.out.println("Playlist " + playlist.getTitle() + " added to " + this.getName());
     }
 
+    /**
+     * Removes a {@code playlist} from the user's playlist collection if the {@code executor} has the
+     * appropriate rights and if the {@code playlist} is in the user's collection.
+     *
+     * @param playlist the {@link Playlist} to be removed
+     * @param message  whether to display a message after removal
+     * @param executor the {@link Account} executing the action
+     */
     public void removePlaylist(Playlist playlist, boolean message, @NotNull Account executor) {
         if (!executor.hasAccountRight(this)) {
             System.out.println("Error : " + executor.getName() + " not allowed to remove a playlist to " + this.getName() + "\n");
@@ -130,11 +214,18 @@ public class User extends Account {
         if (message) System.out.println("Playlist " + playlist.getTitle() + " removed to " + this.getName());
     }
 
+    /**
+     * Initiates the creation of a new {@link Playlist} by the user.
+     */
     public void createPlaylist() {
         System.out.println(this.getName() + " creating a new playlist");
         Playlist.create(this);
     }
 
+    /**
+     * Modifies an existing {@link Playlist} owned by the user. If the playlist title is changed,
+     * the playlist is updated in the user's collection.
+     */
     public void modifyPlaylist() {
         final Playlist playlist = this.selectPlaylist(false);
         if (playlist != null) {
@@ -148,6 +239,13 @@ public class User extends Account {
         }
     }
 
+    /**
+     * Selects a playlist from the user's collection based on user input.
+     * Optionally, the "Likes" playlist can be included in the selection.
+     *
+     * @param selectLike whether to include the "Likes" playlist in the selection
+     * @return the selected {@link Playlist}, or {@code null} if no valid selection is made
+     */
     public Playlist selectPlaylist(boolean selectLike) {
         if (!selectLike && this.getPlaylists().size() <= 1) {
             System.out.println("No playlist to select");
@@ -185,6 +283,12 @@ public class User extends Account {
         }
     }
 
+    /**
+     * Asks the user if they want to follow a given playlist.
+     * If the user agrees, the playlist is added to the user's collection.
+     *
+     * @param playlist the {@link Playlist} to be followed
+     */
     public void askFollowPlaylist(Playlist playlist) {
         do {
             Scanner scanner = new Scanner(System.in);
@@ -202,6 +306,13 @@ public class User extends Account {
 
     // static methods
 
+    /**
+     * Creates a new user if the {@code executor} has admin rights. Prompts the executor
+     * for account information and prints a message upon successful creation.
+     *
+     * @param executor the {@link Account} attempting to create a new user
+     * @return the newly created {@link User}, or {@code null} if the {@code executor} lacks admin rights
+     */
     public static @Nullable User create(@NotNull Account executor) {
         if (!executor.hasAdminRight()) {
             System.out.println(executor + " can't create user");
@@ -215,6 +326,13 @@ public class User extends Account {
         return new User(accountInfo.get("username"), accountInfo.get("email"), accountInfo.get("password"));
     }
 
+    /**
+     * Selects an existing user from the user list. If the list is empty and the {@code executor}
+     * has admin rights, prompts the creation of a new user.
+     *
+     * @param executor the {@link Account} attempting to select a user
+     * @return the selected {@link User}, or a newly created {@link User} if the list was empty and the {@code executor} has admin rights, or {@code null} otherwise
+     */
     public static @Nullable User select(Account executor) {
         if (getUserList().isEmpty()) {
             System.out.println("Nothing to select, there is no user");
@@ -229,6 +347,15 @@ public class User extends Account {
         return getUserList().get(index);
     }
 
+    /**
+     * Creates a list of users based on user input. Allows the executor to select existing users,
+     * create new users, or finish the selection. Users in the exclusion list or already added
+     * to the new list are not re-added.
+     *
+     * @param excludes the list of users to exclude from the selection
+     * @param executor the {@link Account} attempting to create the list
+     * @return the list of selected or newly created {@link User}
+     */
     public static List<User> createList(List<User> excludes, Account executor) {
         if (excludes == null) excludes = new ArrayList<>();
 
@@ -256,6 +383,12 @@ public class User extends Account {
 
     // listen methods
 
+    /**
+     * Listens to a specific music track. The user can choose to continue listening,
+     * add the track to a playlist, remove the track from a playlist, or exit listening.
+     *
+     * @param music the {@link Music} to listen to
+     */
     private void listen(Music music) {
         Action action = new Action("What's next ?",
                 List.of("Continue listening", "Add to a playlist", "Remove from a playlist", "Exit listening"));
@@ -288,6 +421,13 @@ public class User extends Account {
         }
     }
 
+    /**
+     * Listens to a specific playlist. The user can choose to change the playlist
+     * or exit listening. If the playlist is public, the user is prompted to follow it.
+     *
+     * @param playlist       the {@link Playlist} to listen to
+     * @param publicPlaylist indicates whether the playlist comes from the public list
+     */
     private void listen(Playlist playlist, boolean publicPlaylist) {
         Action action = new Action("What's next ?",
                 List.of("Change playlist", "Exit listening"));
@@ -319,6 +459,12 @@ public class User extends Account {
         }
     }
 
+    /**
+     * Listens to a specific album. The user can choose to change the album or exit listening.
+     * The user is also prompted to follow the album.
+     *
+     * @param album the {@link Album} to listen to
+     */
     private void listen(Album album) {
         Action action = new Action("What's next ?",
                 List.of("Change album", "Exit listening"));
@@ -348,6 +494,11 @@ public class User extends Account {
         }
     }
 
+    /**
+     * Listens to a specific artist. The user can choose to change the artist or exit listening.
+     *
+     * @param artist the {@link Artist} to listen to
+     */
     private void listen(Artist artist) {
         Action action = new Action("What's next ?",
                 List.of("Change artist", "Exit listening"));
@@ -375,6 +526,10 @@ public class User extends Account {
         }
     }
 
+    /**
+     * Prompts the user to select what they want to listen to: {@link Music}, a personal {@link Playlist},
+     * a {@code public Playlist}, an {@link Album}, or an {@link Artist}. The appropriate listening method is then called.
+     */
     public void listen() {
         Action action = new Action("What do you want to listen to?",
                 List.of("Music", "Your Playlist", "Public Playlist", "Album", "Artist"));
