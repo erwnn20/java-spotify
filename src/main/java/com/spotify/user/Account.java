@@ -344,15 +344,30 @@ public abstract class Account {
     }
 
     /**
-     * Checks if the provided password meets the required format criteria.
-     * Returns {@code true} if the password is null or empty; {@code false} otherwise.
+     * Checks if the given password meets the specified criteria.
+     * <p>
+     * The password must:
+     * <ul>
+     *   <li>Be at least 5 characters long</li>
+     *   <li>Contain at least one letter (either lowercase or uppercase)</li>
+     *   <li>Contain at least one digit</li>
+     * </ul>
+     * </p>
      *
-     * @param password the password to be checked
-     * @return {@code true} if password is incorrect {@code false} otherwise
+     * @param password the password to check
+     * @return {@code true} if the password meets all criteria, otherwise {@code false}
      */
     protected static boolean checkPasswordFormat(String password) {
-        if (password == null || password.isEmpty()) return true;
-        /**/
+        if (password == null || password.length() < 5) return false;
+
+        boolean hasLetter = false;
+        boolean hasDigit = false;
+
+        for (char ch : password.toCharArray()) {
+            if (Character.isLetter(ch)) hasLetter = true;
+            if (Character.isDigit(ch)) hasDigit = true;
+            if (hasLetter && hasDigit) return true;
+        }
         return false;
     }
 
