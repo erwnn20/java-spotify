@@ -715,8 +715,6 @@ public class Music implements Listenable {
 
             Scanner input = new Scanner(System.in);
             newTitle = input.nextLine();
-
-            System.out.println();
         } while (newTitle == null || newTitle.isEmpty());
         return newTitle;
     }

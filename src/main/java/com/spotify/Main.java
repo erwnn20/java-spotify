@@ -1,4 +1,4 @@
-package main.java;
+package com.spotify;
 
 import com.spotify.music.Album;
 import com.spotify.music.Music;
@@ -20,6 +20,7 @@ public class Main {
         Action action = new Action();
         Account currentAccount = null;
 
+        Main.clearScreen();
         while (true) {
 
             while (currentAccount == null) {
@@ -33,7 +34,6 @@ public class Main {
                 int index = -1;
                 try {
                     index = input.nextInt() - 1;
-                    System.out.println();
 
                     if (index < 0 || index >= action.size()) throw new InputMismatchException();
                 } catch (InputMismatchException _) {
@@ -51,7 +51,6 @@ public class Main {
                             System.exit(0);
                         }
                     }
-                    System.out.println();
                 }
             }
 
@@ -107,6 +106,12 @@ public class Main {
     }
 
     private static void saveData() {
+    }
+
+    public static void clearScreen() {
+        System.out.println("clear screen");
+        System.out.print("\033[H\033[2J");
+        System.out.flush();
     }
 
     private static void createData() {

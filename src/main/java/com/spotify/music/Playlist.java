@@ -379,7 +379,6 @@ public class Playlist implements Listenable {
                 if (random) index = ThreadLocalRandom.current().nextInt(this.getPlaylist().size());
                 else index = (index + 1) % this.getPlaylist().size();
             }
-            System.out.println();
         }
 
         System.out.println(executor.getName() + " stop listening to " + this.getTitle());
@@ -542,7 +541,7 @@ public class Playlist implements Listenable {
 
         if (newUser == null) return;
         if (this.getOwner().equals(newUser) || this.getCollaborators().contains(newUser)) {
-            System.out.println("Error: " + newUser.getName() + " is already a collaborator to " + this.getTitle() + "\n");
+            System.out.println("Error: " + newUser.getName() + " is already a collaborator to " + this.getTitle());
             return;
         }
         this.collaborators.add(newUser);
@@ -599,8 +598,6 @@ public class Playlist implements Listenable {
         List<Account> collaborators = new ArrayList<>(userCollaborators);
 
         List<Music> musicList = createMusicList(creator);
-
-        System.out.println();
         return new Playlist(title, creator, collaborators, musicList);
     }
 

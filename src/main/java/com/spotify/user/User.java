@@ -188,7 +188,7 @@ public class User extends Account {
             return;
         }
         if (this.getPlaylists().get(playlist.getTitle().toLowerCase()) != null) {
-            System.out.println("Error : Playlist (" + playlist.getTitle() + ") is already added\n");
+            System.out.println("Error : Playlist (" + playlist.getTitle() + ") is already added");
             return;
         }
 
@@ -235,7 +235,6 @@ public class User extends Account {
         final Playlist playlist = this.selectPlaylist(false);
         if (playlist != null) {
             final String exTitle = playlist.getTitle().toLowerCase();
-            System.out.println();
             playlist.modify(this);
             if (!playlist.getTitle().toLowerCase().equals(exTitle)) {
                 this.playlists.remove(exTitle);
@@ -283,7 +282,7 @@ public class User extends Account {
                     return this.getPlaylists().get(key);
                 } else throw new NumberFormatException();
             } catch (NumberFormatException e) {
-                System.out.println("Invalid input. Please enter a valid name or index.\n");
+                System.out.println("Invalid input. Please enter a valid name or index.");
             }
         }
     }
@@ -304,7 +303,7 @@ public class User extends Account {
                 this.addPlaylist(playlist, true, this);
                 return;
             } else if (List.of("no", "n", "").contains(input)) return;
-            else System.out.println("Invalid input.\n");
+            else System.out.println("Invalid input.");
 
         } while (true);
     }
@@ -478,7 +477,6 @@ public class User extends Account {
         while (true) {
             if (music == null) return;
             music.listen(this, false);
-            System.out.println();
 
             while (true) {
                 int index = action.select();
@@ -526,10 +524,8 @@ public class User extends Account {
                 random = List.of("y", "yes").contains(input);
             }
             playlist.listen(this, random);
-            System.out.println();
             if (publicPlaylist) {
                 this.askFollowPlaylist(playlist);
-                System.out.println();
             }
 
             int index = action.select();
@@ -563,9 +559,7 @@ public class User extends Account {
                 random = List.of("y", "yes").contains(input);
             }
             album.listen(this, random);
-            System.out.println();
             this.askFollowPlaylist(album);
-            System.out.println();
 
             int index = action.select();
             switch (index) {
@@ -597,7 +591,6 @@ public class User extends Account {
                 random = List.of("y", "yes").contains(input);
             }
             artist.listen(this, random);
-            System.out.println();
 
             int index = action.select();
             switch (index) {

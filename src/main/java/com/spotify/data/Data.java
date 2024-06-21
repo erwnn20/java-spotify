@@ -3,7 +3,7 @@ package com.spotify.data;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.spotify.user.Admin;
-import main.java.Main;
+import com.spotify.Main;
 
 import java.io.*;
 import java.util.Arrays;

@@ -236,8 +236,6 @@ public abstract class Account {
 
             Scanner input = new Scanner(System.in);
             newUser = input.nextLine();
-
-            System.out.println();
         } while (checkUsernameFormat(newUser));
         this.setName(newUser);
     }
@@ -253,8 +251,6 @@ public abstract class Account {
 
             Scanner input = new Scanner(System.in);
             newEmail = input.nextLine();
-
-            System.out.println();
         } while (checkEmailFormat(newEmail));
         this.setEmail(newEmail);
     }
@@ -275,7 +271,7 @@ public abstract class Account {
             if (password.equals("//forget") || password.equals(this.getPassword())) {
                 switchPassword = true;
                 break;
-            } else System.out.println("Invalid password, " + (attemptsRemaining) + " remaining attempts\n");
+            } else System.out.println("Invalid password, " + (attemptsRemaining) + " remaining attempts");
         }
 
         if (switchPassword) {

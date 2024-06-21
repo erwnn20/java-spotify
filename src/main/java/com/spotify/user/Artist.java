@@ -257,7 +257,6 @@ public class Artist extends Account implements Listenable {
             if (List.of("yes", "y").contains(input)) return;
             else if (!List.of("no", "n", "").contains(input))
                 System.out.println("Invalid input, continue to listening " + this.getName() + "...");
-            System.out.println();
         }
     }
 
@@ -278,7 +277,6 @@ public class Artist extends Account implements Listenable {
                 case 3 -> {
                     System.out.println("Current description :");
                     System.out.println(this.getDescription());
-                    System.out.println();
 
                     Scanner scanner = new Scanner(System.in);
                     StringBuilder description = new StringBuilder();
@@ -314,12 +312,12 @@ public class Artist extends Account implements Listenable {
             return;
         }
         if (this.getAlbums().contains(album)) {
-            System.out.println("Error : Album (" + album.getTitle() + ") already exists\n");
+            System.out.println("Error : Album (" + album.getTitle() + ") already exists");
             return;
         }
 
         this.albums.add(album);
-        if (message) System.out.println("Album " + album.getTitle() + " added to " + this.getName() + "\n");
+        if (message) System.out.println("Album " + album.getTitle() + " added to " + this.getName());
     }
 
     /**
@@ -414,7 +412,7 @@ public class Artist extends Account implements Listenable {
             description.append(line).append("\n");
         }
 
-        System.out.println("New artist created : " + accountInfo.get("username") + "\n");
+        System.out.println("New artist created : " + accountInfo.get("username"));
         return new Artist(accountInfo.get("username"), accountInfo.get("email"), accountInfo.get("password"), null, description.toString());
     }
 
