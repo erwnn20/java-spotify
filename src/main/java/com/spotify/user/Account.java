@@ -20,7 +20,7 @@ public abstract class Account {
     private String email;
     private String password;
 
-    private static final List<Account> list = new ArrayList<>(); // switch to set
+    private static final List<Account> list = new ArrayList<>();
     private static final String defaultPassword = "12345";
 
     /**

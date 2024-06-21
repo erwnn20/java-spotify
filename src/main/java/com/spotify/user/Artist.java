@@ -19,7 +19,7 @@ import java.util.concurrent.ThreadLocalRandom;
  * </p>
  */
 public class Artist extends Account implements Listenable {
-    private List<Album> albums; // switch to set
+    private List<Album> albums;
     private Playlist singles;
     private String description;
 

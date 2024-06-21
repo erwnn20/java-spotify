@@ -20,7 +20,7 @@ public class User extends Account {
     private Map<String, Playlist> playlists = new HashMap<>();
     private boolean premium;
 
-    private static final List<User> list = new ArrayList<>(); // switch to set
+    private static final List<User> list = new ArrayList<>();
 
     /**
      * Default constructor for nes User

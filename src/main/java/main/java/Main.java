@@ -21,7 +21,6 @@ public class Main {
         Account currentAccount = null;
 
         while (true) {
-            // clear screen
 
             while (currentAccount == null) {
                 action.setList(List.of("Connect", "Create a new account", "End program"));
@@ -55,7 +54,6 @@ public class Main {
                     System.out.println();
                 }
             }
-            // clear screen
 
             action.setMessage("Select an action :");
             if (currentAccount.getClass() == Admin.class) {

@@ -20,12 +20,12 @@ public class Playlist implements Listenable {
     private List<Music> playlist;
     private Autorisation autorisation;
     private Account owner;
-    private List<Account> collaborators; // switch to set
+    private List<Account> collaborators;
     private int size;
     private int time;
 
-    private static final List<Playlist> list = new ArrayList<>(); // switch to set
-    private static final List<Playlist> publicList = new ArrayList<>(); // switch to set
+    private static final List<Playlist> list = new ArrayList<>();
+    private static final List<Playlist> publicList = new ArrayList<>();
 
     /**
      * Enum representing the authorization level of the playlist.
