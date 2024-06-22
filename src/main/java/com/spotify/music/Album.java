@@ -1,5 +1,6 @@
 package com.spotify.music;
 
+import com.spotify.data.Data;
 import com.spotify.user.Account;
 import com.spotify.user.Artist;
 import com.spotify.util.Action;
@@ -11,7 +12,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.*;
 
 public class Album extends Playlist {
-    private LocalDate releaseDate;
+    private Map<String, Integer> releaseDateMap = new HashMap<>();
 
     private static final List<Album> list = new ArrayList<>();
 
@@ -25,17 +26,30 @@ public class Album extends Playlist {
         this.setReleaseDate(releaseDate);
 
         artist.newAlbum(this, false, artist);
-        for (Music music : this.getPlaylist()) music.setAlbum(this);
+        for (Music music : this.playlist()) music.setAlbum(this);
 
         list.add(this);
     }
 
-    public LocalDate getReleaseDate() {
-        return releaseDate;
+    public Map<String, Integer> getReleaseDateMap() {
+        return releaseDateMap;
+    }
+
+    public void setReleaseDateMap(Map<String, Integer> releaseDateMap) {
+        this.releaseDateMap = releaseDateMap != null ? releaseDateMap : new HashMap<>();
+    }
+
+    public LocalDate releaseDate() {
+        Map<String, Integer> map = this.getReleaseDateMap();
+        if (map.get("day") != null && map.get("month") != null && map.get("year") != null)
+            return LocalDate.of(map.get("year"), map.get("month"), map.get("day"));
+        return LocalDate.of(1, 1, 1);
     }
 
     public void setReleaseDate(@NotNull LocalDate releaseDate) {
-        this.releaseDate = releaseDate;
+        this.getReleaseDateMap().put("day", releaseDate.getDayOfMonth());
+        this.getReleaseDateMap().put("month", releaseDate.getMonthValue());
+        this.getReleaseDateMap().put("year", releaseDate.getYear());
     }
 
     public static List<Album> getAlbumList() {
@@ -48,12 +62,12 @@ public class Album extends Playlist {
         if (o == null || getClass() != o.getClass()) return false;
         if (!super.equals(o)) return false;
         Album album = (Album) o;
-        return Objects.equals(getReleaseDate(), album.getReleaseDate());
+        return Objects.equals(getReleaseDateMap(), album.getReleaseDateMap());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), getReleaseDate());
+        return Objects.hash(super.hashCode(), getReleaseDateMap());
     }
 
     // format methods
@@ -70,15 +84,15 @@ public class Album extends Playlist {
         StringBuilder output = new StringBuilder();
         output.append("Title: ").append(this.getTitle()).append("\n");
         output.append("Playlist (").append(this.getSize()).append(") ").append(this.formatTime()).append(" : \n");
-        if (this.getPlaylist() != null && !this.getPlaylist().isEmpty()) {
-            for (Music music : this.getPlaylist()) {
+        if (this.playlist() != null && !this.playlist().isEmpty()) {
+            for (Music music : this.playlist()) {
                 output.append("\t- ");
 
                 output.append(music.getTitle()).append(" (").append(String.format("%d:%02d", music.getTime() / 60, music.getTime() % 60)).append(")");
-                if (music.getArtists().size() > 1) {
+                if (music.artists().size() > 1) {
                     StringJoiner joiner = new StringJoiner(", ");
-                    for (Artist collaborator : music.getArtists())
-                        if (!collaborator.equals(this.getOwner())) joiner.add(collaborator.getName());
+                    for (Artist collaborator : music.artists())
+                        if (!collaborator.equals(this.owner())) joiner.add(collaborator.getName());
                     output.append(" - with ").append(joiner);
                 }
 
@@ -86,11 +100,11 @@ public class Album extends Playlist {
             }
         } else output.append("\tNo music in the playlist\n");
 
-        output.append("Owner: ").append(this.getOwner() != null ? this.getOwner().getName() : "No owner").append("\n");
-        if (this.getCollaborators() != null && !this.getCollaborators().isEmpty()) {
+        output.append("Owner: ").append(this.owner() != null ? this.owner().getName() : "No owner").append("\n");
+        if (this.collaborators() != null && !this.collaborators().isEmpty()) {
             output.append("Collaborators: ");
             StringJoiner joiner = new StringJoiner(", ");
-            for (Account collaborator : getCollaborators()) joiner.add(collaborator.getName());
+            for (Account collaborator : collaborators()) joiner.add(collaborator.getName());
             output.append(joiner);
         } else output.append("No collaborators");
         output.append("\nRelease Date: ").append(this.formatReleaseDate());
@@ -101,7 +115,7 @@ public class Album extends Playlist {
     }
 
     private @NotNull String formatReleaseDate() {
-        return this.getReleaseDate() != null ? this.getReleaseDate().format(DateTimeFormatter.ofPattern("dd MMM. yyyy", Locale.ENGLISH)).toLowerCase() : "No release date";
+        return this.releaseDate() != null ? this.releaseDate().format(DateTimeFormatter.ofPattern("dd MMM. yyyy", Locale.ENGLISH)).toLowerCase() : "No release date";
     }
 
     // utils methods
@@ -110,15 +124,15 @@ public class Album extends Playlist {
         Music newMusic = Music.select(null);
         if (newMusic == null) return;
 
-        if (!newMusic.getArtists().contains(((Artist) this.getOwner()))) {
-            System.out.println(newMusic.getTitle() + " is not by " + this.getOwner());
+        if (!newMusic.artists().contains(((Artist) this.owner()))) {
+            System.out.println(newMusic.getTitle() + " is not by " + this.owner());
             return;
         }
-        if (this.getPlaylist().contains(newMusic)) {
+        if (this.playlist().contains(newMusic)) {
             System.out.println(newMusic.getTitle() + " is already in this album");
             return;
         }
-        this.add(newMusic, false, this.getOwner());
+        this.add(newMusic, false, this.owner());
     }
 
     public void modify(@NotNull Account executor) {
@@ -196,6 +210,10 @@ public class Album extends Playlist {
 
         LocalDate date = Music.createDate();
         return new Album(title, artist, collaborators, musicList, date);
+    }
+
+    public static void save() {
+        Data.save(new ArrayList<>(Album.getAlbumList()), "album.json");
     }
 
 }

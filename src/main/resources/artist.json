@@ -1,0 +1,25 @@
+[ {
+  "id" : 5,
+  "name" : "Billie Eilish",
+  "email" : "billie_eilish@spotify.com",
+  "password" : "12345",
+  "albumIds" : [ 8 ],
+  "singlesId" : 3,
+  "description" : "young artist"
+}, {
+  "id" : 6,
+  "name" : "Jsp 1",
+  "email" : "jsp_1@spotify.com",
+  "password" : "12345",
+  "albumIds" : [ 6, 7 ],
+  "singlesId" : 4,
+  "description" : "artiste de teste n°1"
+}, {
+  "id" : 7,
+  "name" : "Jsp 2",
+  "email" : "jsp_2@spotify.com",
+  "password" : "12345",
+  "albumIds" : [ ],
+  "singlesId" : 5,
+  "description" : ""
+} ]

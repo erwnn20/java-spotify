@@ -1,11 +1,13 @@
 package com.spotify.user;
 
+import com.spotify.data.Data;
 import com.spotify.music.Album;
 import com.spotify.music.Music;
 import com.spotify.music.Playlist;
 import com.spotify.util.Action;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
@@ -13,16 +15,25 @@ import java.util.Scanner;
 public class Admin extends Account {
     private static final String password = "admin";
 
+    private static final List<Admin> list = new ArrayList<>();
+
     public Admin() {
         super();
+        Admin.list.add(this);
     }
 
     public Admin(boolean isActive) {
         super(isActive);
-    } // for temporary admin
+        if (isActive) Admin.list.add(this);
+    }
 
     public Admin(String name, String email, String password) {
         super(name, email, password);
+        Admin.list.add(this);
+    }
+
+    public static List<Admin> getAdminList() {
+        return list;
     }
 
     // utils methods
@@ -109,6 +120,10 @@ public class Admin extends Account {
         }
         System.out.println("Account creation aborted");
         return null;
+    }
+
+    public static void save() {
+        Data.save(new ArrayList<>(Admin.getAdminList()), "admin.json");
     }
 
 }

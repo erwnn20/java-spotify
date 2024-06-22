@@ -1,5 +1,6 @@
 package com.spotify.music;
 
+import com.spotify.data.Data;
 import com.spotify.user.Account;
 import com.spotify.user.Admin;
 import com.spotify.user.Artist;
@@ -13,11 +14,12 @@ import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class Playlist implements Listenable {
+    private int id = -1;
     private String title;
-    private List<Music> playlist;
+    private List<Integer> playlistIds;
     private Autorisation autorisation;
-    private Account owner;
-    private List<Account> collaborators; // switch to set
+    private int ownerId;
+    private List<Integer> collaboratorIds; // switch to set
     private int size;
     private int time;
 
@@ -33,13 +35,22 @@ public class Playlist implements Listenable {
     }
 
     public Playlist(@NotNull String title, @NotNull Account owner, List<Account> collaborators, List<Music> musicList) {
+        list.add(this);
+        this.setId(Playlist.getList().size());
+
         this.setTitle(title);
         this.setPlaylist(musicList);
         this.setAutorisation(Autorisation.PUBLIC);
         this.setOwner(owner);
         this.setCollaborators(collaborators);
+    }
 
-        list.add(this);
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public String getTitle() {
@@ -50,12 +61,30 @@ public class Playlist implements Listenable {
         this.title = title;
     }
 
-    public List<Music> getPlaylist() {
+    public List<Integer> getPlaylistIds() {
+        return playlistIds;
+    }
+
+    public void setPlaylistIds(List<Integer> playlistIds) {
+        this.playlistIds = playlistIds != null ? playlistIds : new ArrayList<>();
+        this.updateSize();
+        this.updateTime();
+    }
+
+    public List<Music> playlist() {
+        List<Music> playlist = new ArrayList<>();
+        for (Integer id : this.getPlaylistIds())
+            playlist.add(Music.getById(id));
         return playlist;
     }
 
     public void setPlaylist(List<Music> playlist) {
-        this.playlist = playlist != null ? new ArrayList<>(playlist) : new ArrayList<>();
+        List<Integer> playlistIds = new ArrayList<>();
+        if (playlist != null)
+            for (Music music : playlist)
+                playlistIds.add(music.getId());
+        this.setPlaylistIds(playlistIds);
+
         this.updateSize();
         this.updateTime();
     }
@@ -70,32 +99,58 @@ public class Playlist implements Listenable {
         else publicList.remove(this);
     }
 
-    public Account getOwner() {
-        return owner;
+    public int getOwnerId() {
+        return ownerId;
+    }
+
+    public void setOwnerId(int ownerId) {
+        this.ownerId = ownerId;
+    }
+
+    public Account owner() {
+        return Account.getById(this.getOwnerId());
     }
 
     public void setOwner(@NotNull Account owner) {
-        if (this.getOwner() != null && this.getOwner().getClass() == User.class)
-            ((User) this.getOwner()).removePlaylist(this, false, owner);
-        this.owner = owner;
-        if (this.getOwner().getClass() == User.class) ((User) this.getOwner()).addPlaylist(this, false, owner);
+        if (this.owner() instanceof User)
+            ((User) this.owner()).removePlaylist(this, false, owner);
+        this.setOwnerId(owner.getId());
+        if (this.owner() instanceof User) ((User) this.owner()).addPlaylist(this, false, owner);
     }
 
-    public List<Account> getCollaborators() {
+    public List<Integer> getCollaboratorIds() {
+        return collaboratorIds;
+    }
+
+    public void setCollaboratorIds(List<Integer> collaboratorIds) {
+        this.collaboratorIds = collaboratorIds != null ? collaboratorIds : new ArrayList<>();
+    }
+
+    public List<Account> collaborators() {
+        List<Account> collaborators = new ArrayList<>();
+        if (this.getCollaboratorIds() != null)
+            for (Integer id : this.getCollaboratorIds())
+                collaborators.add(Account.getById(id));
         return collaborators;
     }
 
     public void setCollaborators(List<Account> collaborators) {
-        if (this.getCollaborators() != null)
-            for (Account collaborator : this.getCollaborators())
-                if (collaborator.getClass() == User.class)
-                    ((User) collaborator).removePlaylist(this, false, collaborator);
+        List<Account> oldCollaborators = new ArrayList<>();
+        if (this.getCollaboratorIds() != null)
+            for (Integer accountId : this.getCollaboratorIds())
+                oldCollaborators.add(Account.getById(accountId));
+        for (Account collaborator : oldCollaborators)
+            if (collaborator instanceof User)
+                ((User) collaborator).removePlaylist(this, false, collaborator);
 
-        this.collaborators = collaborators != null ? collaborators : new ArrayList<>();
-
-        for (Account collaborator : this.getCollaborators())
-            if (collaborator.getClass() == User.class)
-                ((User) collaborator).addPlaylist(this, false, collaborator);
+        List<Integer> newCollaboratorIds = new ArrayList<>();
+        if (collaborators != null)
+            for (Account collaborator : collaborators) {
+                newCollaboratorIds.add(collaborator.getId());
+                if (collaborator instanceof User)
+                    ((User) collaborator).addPlaylist(this, false, collaborator);
+            }
+        this.setCollaboratorIds(newCollaboratorIds);
     }
 
     public int getSize() {
@@ -126,26 +181,26 @@ public class Playlist implements Listenable {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
-        Playlist playlist1 = (Playlist) o;
-        return getSize() == playlist1.getSize() && getTime() == playlist1.getTime() && Objects.equals(getTitle(), playlist1.getTitle()) && Objects.equals(getPlaylist(), playlist1.getPlaylist()) && getAutorisation() == playlist1.getAutorisation() && Objects.equals(getOwner(), playlist1.getOwner()) && Objects.equals(getCollaborators(), playlist1.getCollaborators());
+        Playlist playlist = (Playlist) o;
+        return getId() == playlist.getId() && getOwnerId() == playlist.getOwnerId() && getSize() == playlist.getSize() && getTime() == playlist.getTime() && Objects.equals(getTitle(), playlist.getTitle()) && Objects.equals(getPlaylistIds(), playlist.getPlaylistIds()) && getAutorisation() == playlist.getAutorisation() && Objects.equals(getCollaboratorIds(), playlist.getCollaboratorIds());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(getTitle(), getPlaylist(), getAutorisation(), getOwner(), getCollaborators(), getSize(), getTime());
+        return Objects.hash(getId(), getTitle(), getPlaylistIds(), getAutorisation(), getOwnerId(), getCollaboratorIds(), getSize(), getTime());
     }
 
     // format methods
 
     @Override
     public String toString() {
-        return this.getTitle() + " (" + this.getOwner() + ")";
+        return this.getTitle() + " (" + this.owner() + ")";
     }
 
     @Override
     public String toSelect() {
         return this.getTitle() +
-                " - " + this.getOwner() +
+                " - " + this.owner() +
                 " (" + this.getSize() + " title" + (this.getSize() > 1 ? "s" : "") +
                 ", " + this.formatTime() + ")";
     }
@@ -155,16 +210,16 @@ public class Playlist implements Listenable {
         output.append("Title: ").append(this.getTitle()).append("\n");
 
         output.append("Playlist (").append(this.getSize()).append(") ").append(this.formatTime()).append(" : \n");
-        if (this.getPlaylist() != null && !this.getPlaylist().isEmpty())
-            for (Music music : this.getPlaylist()) output.append("\t- ").append(music.toSelect()).append('\n');
+        if (this.playlist() != null && !this.playlist().isEmpty())
+            for (Music music : this.playlist()) output.append("\t- ").append(music.toSelect()).append('\n');
         else output.append("\tNo music in the playlist\n");
 
         output.append("Autorisation: ").append(this.getAutorisation() != null ? this.getAutorisation().name() : "No autorisation").append("\n");
-        output.append("Owner: ").append(this.getOwner() != null ? this.getOwner().toString() : "No owner").append("\n");
+        output.append("Owner: ").append(this.owner() != null ? this.owner().toString() : "No owner").append("\n");
         output.append("Collaborators: ");
-        if (this.getCollaborators() != null && !this.getCollaborators().isEmpty()) {
+        if (this.collaborators() != null && !this.collaborators().isEmpty()) {
             StringJoiner joiner = new StringJoiner(", ");
-            for (Account collaborator : this.getCollaborators()) joiner.add(collaborator.getName());
+            for (Account collaborator : this.collaborators()) joiner.add(collaborator.getName());
             output.append(joiner);
         } else output.append("No collaborators");
         output.append("\n");
@@ -184,21 +239,21 @@ public class Playlist implements Listenable {
             System.out.println("Error: " + executor.getName() + " is not allowed to listen this playlist");
             return;
         }
-        if (this.getPlaylist().isEmpty()) {
+        if (this.playlist().isEmpty()) {
             System.out.println(this.getTitle() + " is empty, no music to listen");
             return;
         }
 
         int index;
-        if (random) index = ThreadLocalRandom.current().nextInt(this.getPlaylist().size());
+        if (random) index = ThreadLocalRandom.current().nextInt(this.playlist().size());
         else {
             Action action = new Action("Select a song :");
-            for (Music music : this.getPlaylist()) action.add(music.toSelect());
+            for (Music music : this.playlist()) action.add(music.toSelect());
             index = action.select();
         }
 
         while (true) {
-            this.getPlaylist().get(index).listen(executor, false);
+            this.playlist().get(index).listen(executor, false);
 
             System.out.print("Stop listening to " + this.getTitle() + " ? [y/N] : ");
 
@@ -208,8 +263,8 @@ public class Playlist implements Listenable {
             if (List.of("yes", "y").contains(input)) break;
             else {
                 if (!List.of("no", "n", "").contains(input)) System.out.println("Invalid input, playlist continue...");
-                if (random) index = ThreadLocalRandom.current().nextInt(this.getPlaylist().size());
-                else index = (index + 1) % this.getPlaylist().size();
+                if (random) index = ThreadLocalRandom.current().nextInt(this.playlist().size());
+                else index = (index + 1) % this.playlist().size();
             }
             System.out.println();
         }
@@ -249,12 +304,12 @@ public class Playlist implements Listenable {
 
     private void updateTime() {
         int newTime = 0;
-        for (Music music : this.getPlaylist()) newTime += music.getTime();
+        for (Music music : this.playlist()) if (music != null) newTime += music.getTime();
         this.setTime(newTime);
     }
 
     private void updateSize() {
-        this.setSize(this.getPlaylist().size());
+        this.setSize(this.playlist().size());
     }
 
     public void add(Music music, boolean duplicates, @NotNull Account executor) {
@@ -262,7 +317,7 @@ public class Playlist implements Listenable {
             System.out.println("Error: " + executor.getName() + " is not allowed to add to this playlist");
             return;
         }
-        if (this.getPlaylist().contains(music))
+        if (this.playlist().contains(music))
             if (duplicates)
                 do {
                     Scanner scanner = new Scanner(System.in);
@@ -278,7 +333,7 @@ public class Playlist implements Listenable {
                 return;
             }
         System.out.println(music.getTitle() + " added to the " + this.getTitle() + '\n');
-        this.playlist.add(music);
+        this.playlistIds.add(music.getId());
         this.updateSize();
         this.updateTime();
     }
@@ -287,7 +342,7 @@ public class Playlist implements Listenable {
         Music newMusic = Music.select(null);
         if (newMusic == null) return;
 
-        this.add(newMusic, true, this.getOwner());
+        this.add(newMusic, true, this.owner());
     }
 
     public void remove(Music music, @NotNull Account executor) {
@@ -296,7 +351,10 @@ public class Playlist implements Listenable {
             return;
         }
 
-        if (this.playlist.remove(music)) {
+        if (this.getPlaylistIds().contains(music.getId())) {
+            int musicIndex = this.getPlaylistIds().indexOf(music.getId());
+            this.playlistIds.remove(musicIndex);
+
             System.out.println(music + " removed from " + this.getTitle());
             this.updateSize();
             this.updateTime();
@@ -305,41 +363,42 @@ public class Playlist implements Listenable {
     }
 
     protected void remove() {
-        if (this.getPlaylist().isEmpty()) {
+        if (this.playlist().isEmpty()) {
             System.out.println("Error: " + this.getTitle() + " is empty");
             return;
         }
 
         Action action = new Action("Choose a music to remove");
-        for (Music music : this.getPlaylist()) action.add(music.getTitle());
+        for (Music music : this.playlist()) action.add(music.getTitle());
 
         int index = action.select();
-        Music music = this.playlist.remove(index);
+        Integer musicId = this.playlistIds.remove(index);
         this.updateSize();
         this.updateTime();
 
-        if (this.getClass().equals(Album.class)) music.setAlbum(null);
+        Music music = Music.getById(musicId);
+        if (this instanceof Album && music != null) music.setAlbum(null);
     }
 
     protected void addCollaborator(Account executor) {
         Account newUser;
-        if (this.getClass() == Album.class) newUser = Artist.select(executor);
+        if (this instanceof Album) newUser = Artist.select(executor);
         else newUser = User.select(executor);
 
         if (newUser == null) return;
-        if (this.getOwner().equals(newUser) || this.getCollaborators().contains(newUser)) {
+        if (this.owner().equals(newUser) || this.collaborators().contains(newUser)) {
             System.out.println("Error: " + newUser.getName() + " is already a collaborator to " + this.getTitle() + "\n");
             return;
         }
-        this.collaborators.add(newUser);
+        this.collaboratorIds.add(newUser.getId());
     }
 
     protected void removeCollaborator() {
         Action action = new Action("Choose a collaborator to remove");
-        for (Account collaborator : this.getCollaborators()) action.add(collaborator.toString());
+        for (Account collaborator : this.collaborators()) action.add(collaborator.toString());
 
         int index = action.select();
-        this.collaborators.remove(index);
+        this.collaboratorIds.remove(index);
     }
 
     private void switchAutorisation() {
@@ -424,6 +483,19 @@ public class Playlist implements Listenable {
         Scanner input = new Scanner(System.in);
         String choice = input.nextLine().toLowerCase();
         return List.of("y", "yes").contains(choice) ? Music.createList(null, true, executor) : null;
+    }
+
+    public static @Nullable Playlist getById(int id) {
+        for (Playlist playlist1 : Playlist.getList())
+            if (playlist1.getId() == id) return playlist1;
+        return null;
+    }
+
+    public static void save() {
+        List<Playlist> playlists = new ArrayList<>();
+        for (Playlist playlist : Playlist.getList())
+            if (!(playlist instanceof Album)) playlists.add(playlist);
+        Data.save(new ArrayList<>(playlists), "playlist.json");
     }
 
 }

@@ -1,35 +1,21 @@
 [ {
-  "userName" : "Corentin",
-  "email" : "corentin.reyleroux@ynov.com",
-  "password" : "New York",
-  "musicLikeId" : [ "1", "2", "3" ],
-  "albumLikeId" : [ "1", "2", "3" ],
-  "podcastLikeId" : [ "1", "2", "3" ],
-  "albumLike" : [ ],
-  "musicLike" : [ ],
-  "podcastLike" : [ ]
+  "id" : 1,
+  "name" : "user",
+  "email" : "user@spotify.com",
+  "password" : "12345",
+  "playlistIds" : {
+    "playtest" : 9,
+    "likes" : 1
+  },
+  "premium" : false
 }, {
-  "userName" : "Erwann",
-  "email" : "erwann.varlet@ynov.com",
-  "password" : "Wonderland",
-  "musicLikeId" : [ "1", "2", "3" ],
-  "albumLikeId" : [ "1", "2", "3" ],
-  "podcastLikeId" : [ "1", "2", "3" ]
-}, {
-  "userName" : "Aymeric",
-  "email" : "aymeric.moncla@ynov.com",
-  "password" : "Builder",
-  "musicLikeId" : [ "1", "2", "3" ],
-  "albumLikeId" : [ "1", "2", "3" ],
-  "podcastLikeId" : [ "aa", "az", "cc" ]
-}, {
-  "userName" : "Corentin",
-  "email" : "corentin.reyleroux@ynov.com",
-  "password" : "test",
-  "musicLikeId" : [ "1", "2", "3" ],
-  "albumLikeId" : [ "1", "2", "3" ],
-  "podcastLikeId" : [ "1", "2", "3" ],
-  "musicLike" : null,
-  "albumLike" : null,
-  "podcastLike" : null
-}]
+  "id" : 2,
+  "name" : "user2",
+  "email" : "user2@spotify.com",
+  "password" : "12345",
+  "playlistIds" : {
+    "playtest" : 9,
+    "likes" : 2
+  },
+  "premium" : false
+} ]

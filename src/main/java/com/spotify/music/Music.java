@@ -1,5 +1,6 @@
 package com.spotify.music;
 
+import com.spotify.data.Data;
 import com.spotify.user.Account;
 import com.spotify.user.Admin;
 import com.spotify.user.Artist;
@@ -14,13 +15,14 @@ import java.time.format.DateTimeFormatter;
 import java.util.*;
 
 public class Music implements Listenable {
+    private int id = -1;
     private String title;
-    private List<Artist> artists;
-    private Album album;
+    private List<Integer> artistIds;
+    private int albumId;
     private Genre genre;
     private int time;
     private int listeners;
-    private LocalDate releaseDate;
+    private Map<String, Integer> releaseDateMap = new HashMap<>();
 
     private static final List<Music> list = new ArrayList<>();
 
@@ -35,6 +37,9 @@ public class Music implements Listenable {
     }
 
     public Music(@NotNull String title, List<Artist> artists, Album album, @NotNull Genre genre, int time, @NotNull LocalDate releaseDate) {
+        list.add(this);
+        this.setId(Music.getList().size());
+
         this.setTitle(title);
         this.setArtists(artists);
         this.setGenre(genre);
@@ -42,8 +47,14 @@ public class Music implements Listenable {
         this.setReleaseDate(releaseDate);
         this.setListeners(0);
         this.setAlbum(album);
+    }
 
-        list.add(this);
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public String getTitle() {
@@ -54,22 +65,52 @@ public class Music implements Listenable {
         this.title = title;
     }
 
-    public List<Artist> getArtists() {
+    public List<Integer> getArtistIds() {
+        return artistIds;
+    }
+
+    public void setArtistIds(List<Integer> artistIds) {
+        this.artistIds = artistIds != null ? artistIds : new ArrayList<>();
+    }
+
+    public List<Artist> artists() {
+        List<Artist> artists = new ArrayList<>();
+        for (Integer id : this.getArtistIds()) {
+            Account artist = Account.getById(id);
+            if (artist instanceof Artist) artists.add((Artist) artist);
+        }
         return artists;
     }
 
     public void setArtists(List<Artist> artists) {
-        this.artists = artists != null ? artists : new ArrayList<>();
+        List<Integer> ids = new ArrayList<>();
+        if (artists != null)
+            for (Artist artist : artists) ids.add(artist.getId());
+        this.setArtistIds(ids);
     }
 
-    public Album getAlbum() {
-        return album;
+    public int getAlbumId() {
+        return albumId;
+    }
+
+    public void setAlbumId(int albumId) {
+        this.albumId = albumId;
+    }
+
+    public Album album() {
+        Playlist album = Playlist.getById(this.getAlbumId());
+        if (album instanceof Album) return (Album) album;
+        return null;
     }
 
     public void setAlbum(Album album) {
-        if (this.getAlbum() != null) this.album.remove(this, new Admin(false));
-        this.album = album;
-        if (this.getAlbum() != null) this.album.add(this, false, new Admin(false));
+        Album oldAlbum = this.album();
+        if (oldAlbum != null) oldAlbum.remove(this, new Admin(false));
+
+        if (album != null) {
+            this.setAlbumId(album.getId());
+            album.add(this, false, new Admin(false));
+        } else this.setAlbumId(-1);
     }
 
     public Genre getGenre() {
@@ -96,12 +137,25 @@ public class Music implements Listenable {
         this.listeners = listeners;
     }
 
-    public LocalDate getReleaseDate() {
-        return releaseDate;
+    public Map<String, Integer> getReleaseDateMap() {
+        return releaseDateMap;
+    }
+
+    public void setReleaseDateMap(Map<String, Integer> releaseDateMap) {
+        this.releaseDateMap = releaseDateMap != null ? releaseDateMap : new HashMap<>();
+    }
+
+    public LocalDate releaseDate() {
+        Map<String, Integer> map = this.getReleaseDateMap();
+        if (map.get("day") != null && map.get("month") != null && map.get("year") != null)
+            return LocalDate.of(map.get("year"), map.get("month"), map.get("day"));
+        return LocalDate.of(1, 1, 1);
     }
 
     public void setReleaseDate(@NotNull LocalDate releaseDate) {
-        this.releaseDate = releaseDate;
+        this.getReleaseDateMap().put("day", releaseDate.getDayOfMonth());
+        this.getReleaseDateMap().put("month", releaseDate.getMonthValue());
+        this.getReleaseDateMap().put("year", releaseDate.getYear());
     }
 
     public static List<Music> getList() {
@@ -113,12 +167,12 @@ public class Music implements Listenable {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Music music = (Music) o;
-        return getTime() == music.getTime() && getListeners() == music.getListeners() && Objects.equals(getTitle(), music.getTitle()) && Objects.equals(getArtists(), music.getArtists()) && Objects.equals(getAlbum(), music.getAlbum()) && getGenre() == music.getGenre() && Objects.equals(getReleaseDate(), music.getReleaseDate());
+        return getId() == music.getId() && getAlbumId() == music.getAlbumId() && getTime() == music.getTime() && getListeners() == music.getListeners() && Objects.equals(getTitle(), music.getTitle()) && Objects.equals(getArtistIds(), music.getArtistIds()) && getGenre() == music.getGenre() && Objects.equals(getReleaseDateMap(), music.getReleaseDateMap());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(getTitle(), getArtists(), getAlbum(), getGenre(), getTime(), getListeners(), getReleaseDate());
+        return Objects.hash(getId(), getTitle(), getArtistIds(), getAlbumId(), getGenre(), getTime(), getListeners(), getReleaseDateMap());
     }
 
     // format methods
@@ -130,19 +184,19 @@ public class Music implements Listenable {
 
     @Override
     public String toSelect() {
-        return this.getTitle() + " by " + this.formatArtists() + " - " + this.formatReleaseDate() + " (" + (this.getAlbum() != null ? "Album: " + this.getAlbum().getTitle() : "No album") + ")";
+        return this.getTitle() + " by " + this.formatArtists() + " - " + this.formatReleaseDate() + " (" + (this.album() != null ? "Album: " + this.album().getTitle() : "No album") + ")";
     }
 
     public String toStringFull() {
         StringBuilder output = new StringBuilder();
         output.append("Title: ").append(this.getTitle()).append("\n");
 
-        if (!this.getArtists().isEmpty())
-            output.append("Artist").append(this.getArtists().size() > 1 ? "s" : "").append(": ").append(this.formatArtists());
+        if (!this.artists().isEmpty())
+            output.append("Artist").append(this.artists().size() > 1 ? "s" : "").append(": ").append(this.formatArtists());
         else output.append("No artist listed");
         output.append("\n");
 
-        output.append(this.getAlbum() != null ? "Album: " + this.getAlbum().getTitle() : "No album").append("\n");
+        output.append(this.album() != null ? "Album: " + this.album().getTitle() : "No album").append("\n");
         output.append("Genre: ").append(this.getGenre() != null ? this.getGenre() : "No genre").append("\n");
         output.append("Time: ").append(this.formatTime()).append("\n");
         output.append("Listeners: ").append(this.getListeners()).append("\n");
@@ -152,12 +206,12 @@ public class Music implements Listenable {
     }
 
     private @NotNull String formatReleaseDate() {
-        return this.getReleaseDate() != null ? this.getReleaseDate().format(DateTimeFormatter.ofPattern("dd MMM. yyyy", Locale.ENGLISH)).toLowerCase() : "No release date";
+        return this.releaseDate() != null ? this.releaseDate().format(DateTimeFormatter.ofPattern("dd MMM. yyyy", Locale.ENGLISH)).toLowerCase() : "No release date";
     }
 
     private String formatArtists() {
         StringJoiner output = new StringJoiner(", ");
-        for (Artist artist : this.getArtists()) output.add(artist.toString());
+        for (Artist artist : this.artists()) output.add(artist.toString());
         return output.toString();
     }
 
@@ -225,7 +279,7 @@ public class Music implements Listenable {
     }
 
     private void modifyAlbum() {
-        Action action = new Action("Current album : " + this.getAlbum(), List.of("Select a new Album", "No Album"));
+        Action action = new Action("Current album : " + this.album(), List.of("Select a new Album", "No Album"));
         switch (action.select()) {
             case 0 -> this.setAlbum(Album.select());
             case 1 -> this.setAlbum(null);
@@ -240,10 +294,13 @@ public class Music implements Listenable {
             switch (index) {
                 case 0 -> {
                     Artist newArtist = Artist.select(executor);
-                    if (newArtist != null) this.artists.add(newArtist);
+                    if (newArtist != null) this.artistIds.add(newArtist.getId());
                     else System.out.println("No artist selected");
                 }
-                case 1 -> this.artists.remove(this.selectArtist());
+                case 1 -> {
+                    int artistIndex = this.getArtistIds().indexOf(this.selectArtist().getId());
+                    this.artistIds.remove(artistIndex);
+                }
                 case 2 -> {
                     return;
                 }
@@ -253,8 +310,8 @@ public class Music implements Listenable {
 
     private Artist selectArtist() {
         Action action = new Action("Select artist");
-        for (Artist artist : this.getArtists()) action.add(artist.toSelect());
-        return this.getArtists().get(action.select());
+        for (Artist artist : this.artists()) action.add(artist.toSelect());
+        return this.artists().get(action.select());
     }
 
     // static methods
@@ -439,6 +496,16 @@ public class Music implements Listenable {
             System.out.println();
         } while (newTitle == null || newTitle.isEmpty());
         return newTitle;
+    }
+
+    public static @Nullable Music getById(int id) {
+        for (Music music : Music.getList())
+            if (music.getId() == id) return music;
+        return null;
+    }
+
+    public static void save() {
+        Data.save(new ArrayList<>(Music.getList()), "music.json");
     }
 
 }

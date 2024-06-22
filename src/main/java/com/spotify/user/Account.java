@@ -12,6 +12,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public abstract class Account {
+    private int id = -1;
     private String name;
     private String email;
     private String password;
@@ -33,6 +34,15 @@ public abstract class Account {
         this.setPassword(password);
 
         list.add(this);
+        this.setId(Account.getList().size());
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public String getName() {
@@ -68,12 +78,12 @@ public abstract class Account {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Account account = (Account) o;
-        return Objects.equals(getName(), account.getName()) && Objects.equals(getEmail(), account.getEmail()) && Objects.equals(getPassword(), account.getPassword());
+        return getId() == account.getId() && Objects.equals(getName(), account.getName()) && Objects.equals(getEmail(), account.getEmail()) && Objects.equals(getPassword(), account.getPassword());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(getName(), getEmail(), getPassword());
+        return Objects.hash(getId(), getName(), getEmail(), getPassword());
     }
 
     // format methods
@@ -242,14 +252,20 @@ public abstract class Account {
         return getList().get(index).connect();
     }
 
+    public static @Nullable Account getById(int id) {
+        for (Account account : getList())
+            if (account.getId() == id) return account;
+        return null;
+    }
+
     // right methods
 
     public boolean hasPlaylistRight(@NotNull Playlist playlist) {
-        return (this.equals(playlist.getOwner()) || playlist.getCollaborators().contains(this) || this instanceof Admin);
+        return (this.equals(playlist.owner()) || playlist.collaborators().contains(this) || this instanceof Admin);
     }
 
     public boolean hasAlbumRight(@NotNull Album album) {
-        return (this.equals(album.getOwner()) || this instanceof Admin);
+        return (this.equals(album.owner()) || this instanceof Admin);
     }
 
     public boolean hasAccountRight(Account account) {

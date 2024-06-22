@@ -1,0 +1,43 @@
+[ {
+  "id" : 6,
+  "title" : "JSP",
+  "playlistIds" : [ 3, 4, 5 ],
+  "autorisation" : "PUBLIC",
+  "ownerId" : 6,
+  "collaboratorIds" : [ 7 ],
+  "size" : 3,
+  "time" : 705,
+  "releaseDateMap" : {
+    "month" : 4,
+    "year" : 2020,
+    "day" : 14
+  }
+}, {
+  "id" : 7,
+  "title" : "First",
+  "playlistIds" : [ 6, 7 ],
+  "autorisation" : "PUBLIC",
+  "ownerId" : 6,
+  "collaboratorIds" : [ ],
+  "size" : 2,
+  "time" : 470,
+  "releaseDateMap" : {
+    "month" : 7,
+    "year" : 2012,
+    "day" : 14
+  }
+}, {
+  "id" : 8,
+  "title" : "HIT ME HARD AND SOFT",
+  "playlistIds" : [ 1 ],
+  "autorisation" : "PUBLIC",
+  "ownerId" : 5,
+  "collaboratorIds" : [ ],
+  "size" : 1,
+  "time" : 303,
+  "releaseDateMap" : {
+    "month" : 4,
+    "year" : 2020,
+    "day" : 14
+  }
+} ]

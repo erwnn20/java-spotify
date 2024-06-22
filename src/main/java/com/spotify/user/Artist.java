@@ -1,5 +1,6 @@
 package com.spotify.user;
 
+import com.spotify.data.Data;
 import com.spotify.music.Album;
 import com.spotify.music.Listenable;
 import com.spotify.music.Music;
@@ -12,8 +13,8 @@ import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class Artist extends Account implements Listenable {
-    private List<Album> albums; // switch to set
-    private Playlist singles;
+    private List<Integer> albumIds;
+    private int singlesId;
     private String description;
 
     private static final List<Artist> list = new ArrayList<>();
@@ -34,12 +35,30 @@ public class Artist extends Account implements Listenable {
         Artist.list.add(this);
     }
 
-    public List<Album> getAlbums() {
+    public List<Integer> getAlbumIds() {
+        return albumIds;
+    }
+
+    public void setAlbumIds(List<Integer> albumIds) {
+        this.albumIds = albumIds != null ? albumIds : new ArrayList<>();
+    }
+
+    public List<Album> albums() {
+        List<Album> albums = new ArrayList<>();
+        for (Integer id : this.getAlbumIds()) {
+            Playlist album = Playlist.getById(id);
+            if (album instanceof Album)
+                albums.add((Album) album);
+        }
         return albums;
     }
 
     public void setAlbums(List<Album> albums) {
-        this.albums = albums != null ? albums : new ArrayList<>();
+        List<Integer> albumIds = new ArrayList<>();
+        if (albums != null)
+            for (Album album : albums)
+                albumIds.add(album.getId());
+        this.setAlbumIds(albumIds);
     }
 
     public String getDescription() {
@@ -50,16 +69,26 @@ public class Artist extends Account implements Listenable {
         this.description = description != null ? description : "";
     }
 
-    public static List<Artist> getArtistList() {
-        return Artist.list;
+    public int getSinglesId() {
+        return singlesId;
     }
 
-    public Playlist getSingles() {
-        return singles;
+    public void setSinglesId(int singlesId) {
+        this.singlesId = singlesId;
+    }
+
+    public Playlist singles() {
+        return Playlist.getById(this.getSinglesId());
     }
 
     public void setSingles(Playlist singles) {
-        this.singles = singles;
+        if (singles != null)
+            this.setSinglesId(singles.getId());
+        else this.setSinglesId(-1);
+    }
+
+    public static List<Artist> getArtistList() {
+        return Artist.list;
     }
 
     @Override
@@ -68,12 +97,12 @@ public class Artist extends Account implements Listenable {
         if (o == null || getClass() != o.getClass()) return false;
         if (!super.equals(o)) return false;
         Artist artist = (Artist) o;
-        return Objects.equals(getAlbums(), artist.getAlbums()) && Objects.equals(getSingles(), artist.getSingles()) && Objects.equals(getDescription(), artist.getDescription());
+        return getSinglesId() == artist.getSinglesId() && Objects.equals(getAlbumIds(), artist.getAlbumIds()) && Objects.equals(getDescription(), artist.getDescription());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), getAlbums(), getSingles(), getDescription());
+        return Objects.hash(super.hashCode(), getAlbumIds(), getSinglesId(), getDescription());
     }
 
     // format methods
@@ -83,13 +112,13 @@ public class Artist extends Account implements Listenable {
         StringBuilder output = new StringBuilder();
 
         output.append(this.getName()).append(" - ");
-        if (this.getAlbums().isEmpty()) output.append("No albums");
-        else output.append(this.getAlbums().size()).append(" album").append(this.getAlbums().size() > 1 ? "s" : "");
+        if (this.albums().isEmpty()) output.append("No albums");
+        else output.append(this.albums().size()).append(" album").append(this.albums().size() > 1 ? "s" : "");
 
         output.append(" - ");
-        if (this.getSingles().getPlaylist().isEmpty()) output.append("No single");
+        if (this.singles().playlist().isEmpty()) output.append("No single");
         else
-            output.append(this.getSingles().getPlaylist().size()).append(" single").append(this.getSingles().getPlaylist().size() > 1 ? "s" : "");
+            output.append(this.singles().playlist().size()).append(" single").append(this.singles().playlist().size() > 1 ? "s" : "");
 
         return output.toString();
     }
@@ -99,10 +128,10 @@ public class Artist extends Account implements Listenable {
         StringBuilder output = new StringBuilder();
         output.append("Artist : ").append(this.getName()).append('\n');
 
-        if (!this.getAlbums().isEmpty()) {
-            output.append("Album").append(this.getAlbums().size() > 1 ? "s" : "")
-                    .append(" (").append(this.getAlbums().size()).append(") :\n");
-            for (Album album : this.getAlbums()) output.append("\t- ").append(album.toSelect()).append('\n');
+        if (!this.albums().isEmpty()) {
+            output.append("Album").append(this.albums().size() > 1 ? "s" : "")
+                    .append(" (").append(this.albums().size()).append(") :\n");
+            for (Album album : this.albums()) output.append("\t- ").append(album.toSelect()).append('\n');
         } else output.append("No albums\n");
 
 
@@ -116,7 +145,7 @@ public class Artist extends Account implements Listenable {
 
     @Override
     public void listen(Account executor, boolean random) {
-        if (this.getAlbums().isEmpty() && this.getSingles().getPlaylist().isEmpty()) {
+        if (this.albums().isEmpty() && this.singles().playlist().isEmpty()) {
             System.out.println("No albums and singles for " + this.getName());
             return;
         }
@@ -125,13 +154,13 @@ public class Artist extends Account implements Listenable {
         while (true) {
             if (random) {
                 do {
-                    final int albumIndex = ThreadLocalRandom.current().nextInt(this.getAlbums().size() + 1);
-                    if (albumIndex < this.getAlbums().size()) album = this.getAlbums().get(albumIndex);
-                    else album = this.getSingles();
+                    final int albumIndex = ThreadLocalRandom.current().nextInt(this.albums().size() + 1);
+                    if (albumIndex < this.albums().size()) album = this.albums().get(albumIndex);
+                    else album = this.singles();
                 } while (album.getSize() <= 0);
 
                 final int musicIndex = ThreadLocalRandom.current().nextInt(album.getSize());
-                album.getPlaylist().get(musicIndex).listen(executor, false);
+                album.playlist().get(musicIndex).listen(executor, false);
             } else {
                 album = this.selectPlaylist();
                 album.listen(executor, true);
@@ -185,15 +214,15 @@ public class Artist extends Account implements Listenable {
             System.out.println("Error : " + executor.getName() + " not allowed to add an album to " + this.getName() + "\n");
             return;
         }
-        if (this.getAlbums().contains(album)) {
+        if (this.albums().contains(album)) {
             System.out.println("Error : Album (" + album.getTitle() + ") already exists\n");
             return;
         }
-        if (!album.getOwner().equals(this)) {
-            System.out.println("Error : Album (" + album.getTitle() + " by " + album.getOwner() + ") is not by this artist (" + this.getName() + ")\n");
+        if (!album.owner().equals(this)) {
+            System.out.println("Error : Album (" + album.getTitle() + " by " + album.owner() + ") is not by this artist (" + this.getName() + ")\n");
             return;
         }
-        this.albums.add(album);
+        this.albumIds.add(album.getId());
         if (message) System.out.println("Album " + album.getTitle() + " added to " + this.getName() + "\n");
     }
 
@@ -203,26 +232,26 @@ public class Artist extends Account implements Listenable {
     }
 
     public Album selectAlbum() {
-        if (this.getAlbums().isEmpty()) {
+        if (this.albums().isEmpty()) {
             System.out.println("No album to select");
             return null;
         }
 
         Action action = new Action("Select album :");
-        for (Album album : this.getAlbums()) action.add(album.toSelect());
+        for (Album album : this.albums()) action.add(album.toSelect());
         int index = action.select();
 
-        return this.getAlbums().get(index);
+        return this.albums().get(index);
     }
 
     public Playlist selectPlaylist() {
-        if (this.getAlbums().isEmpty() && this.getSingles().getPlaylist().isEmpty()) {
+        if (this.albums().isEmpty() && this.singles().playlist().isEmpty()) {
             System.out.println("No album to select");
             return null;
         }
 
-        List<Playlist> playlists = new ArrayList<>(this.getAlbums());
-        playlists.add(this.getSingles());
+        List<Playlist> playlists = new ArrayList<>(this.albums());
+        playlists.add(this.singles());
 
         Action action = new Action("Select album :");
         for (Playlist playlist : playlists) action.add(playlist.toSelect());
@@ -238,7 +267,10 @@ public class Artist extends Account implements Listenable {
 
     public void createSingle() {
         Music newSingle = Music.create(List.of(this), null, this);
-        this.singles.add(newSingle, false, this);
+        Playlist singles = Playlist.getById(this.getSinglesId());
+        if (singles != null)
+            singles.add(newSingle, false, this);
+        else System.out.println("Error : No singles playlist for " + this.getName());
     }
 
     // static methods
@@ -302,6 +334,10 @@ public class Artist extends Account implements Listenable {
                     System.out.println(newArtist + " can't be added as collaborator");
                 else artistList.add(newArtist);
         }
+    }
+
+    public static void save() {
+        Data.save(new ArrayList<>(Artist.getArtistList()), "artist.json");
     }
 
 }

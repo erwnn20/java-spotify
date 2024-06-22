@@ -3,10 +3,10 @@ package com.spotify.data;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.spotify.user.Admin;
-import main.java.Main;
+import com.spotify.Main;
 
 import java.io.*;
-import java.util.Arrays;
+import java.nio.file.Paths;
 import java.util.List;
 
 /**
@@ -14,40 +14,37 @@ import java.util.List;
  * Every method to link json file
  */
 public class Data {
-    static final ObjectMapper mapper = new ObjectMapper();
+    private final static String resourcePath = Paths.get("src/main/resources").toAbsolutePath().toString();
+
     public static List<Admin> read(String filepath) throws IOException {
-        try (InputStream inJson = Main.class.getResourceAsStream(filepath)){
-            return mapper.readValue(inJson, new TypeReference<>() {});
+        final ObjectMapper MAPPER = new ObjectMapper();
+
+        try (InputStream inJson = Main.class.getResourceAsStream(filepath)) {
+            return MAPPER.readValue(inJson, new TypeReference<>() {
+            });
         }
     }
-
 
 
     /**
      * Class
      */
-    private static final ObjectMapper MAPPER = new ObjectMapper();
-    public static void save(Object object, String path) {
-        File file = new File(path);
-        if (!file.exists()) {
-            try {
-                file.createNewFile();
-                MAPPER.writerWithDefaultPrettyPrinter()
-                        .writeValue(file, Arrays.asList(object));
-            } catch (IOException e) {
-                System.err.println("Error creating file: " + e.getMessage());
+    public static void save(List<Object> objects, String path) {
+        final ObjectMapper MAPPER = new ObjectMapper();
+
+        File file = new File(Paths.get(resourcePath, path).toString());
+        try {
+            if (!file.exists()) {
+                boolean fileCreated = file.createNewFile();
+                if (!fileCreated) {
+                    System.err.println("Error creating file: " + file);
+                    return;
+                }
             }
-        } else {
-            try {
-                List<Object> users = MAPPER.readValue(file, new TypeReference<List<Object>>() {});
-                users.add(object);
-                MAPPER.writerWithDefaultPrettyPrinter()
-                        .writeValue(file, users);
-            } catch (IOException e) {
-                System.err.println("Error saving user: " + e.getMessage());
-            }
+            MAPPER.writerWithDefaultPrettyPrinter().writeValue(file, objects);
+        } catch (IOException e) {
+            System.err.println("Error saving objects: " + e.getMessage());
         }
     }
-
 
 }

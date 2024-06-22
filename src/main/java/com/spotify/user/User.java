@@ -1,5 +1,6 @@
 package com.spotify.user;
 
+import com.spotify.data.Data;
 import com.spotify.music.Album;
 import com.spotify.music.Music;
 import com.spotify.music.Playlist;
@@ -11,7 +12,7 @@ import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class User extends Account {
-    private Map<String, Playlist> playlists = new HashMap<>();
+    private Map<String, Integer> playlistIds = new HashMap<>();
     private boolean premium;
 
     private static final List<User> list = new ArrayList<>(); // switch to set
@@ -31,12 +32,19 @@ public class User extends Account {
         User.list.add(this);
     }
 
-    public Map<String, Playlist> getPlaylists() {
-        return playlists;
+    public Map<String, Integer> getPlaylistIds() {
+        return playlistIds;
     }
 
-    public void setPlaylists(Map<String, Playlist> playlists) {
-        this.playlists = playlists;
+    public void setPlaylistIds(Map<String, Integer> playlistIds) {
+        this.playlistIds = playlistIds != null ? playlistIds : new HashMap<>();
+    }
+
+    public Map<String, Playlist> playlists() {
+        Map<String, Playlist> playlists = new HashMap<>();
+        for (String key : this.getPlaylistIds().keySet())
+            playlists.put(key, Playlist.getById(this.getPlaylistIds().get(key)));
+        return playlists;
     }
 
     public boolean isPremium() {
@@ -57,12 +65,12 @@ public class User extends Account {
         if (o == null || getClass() != o.getClass()) return false;
         if (!super.equals(o)) return false;
         User user = (User) o;
-        return isPremium() == user.isPremium() && Objects.equals(getPlaylists(), user.getPlaylists());
+        return isPremium() == user.isPremium() && Objects.equals(getPlaylistIds(), user.getPlaylistIds());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), getPlaylists(), isPremium());
+        return Objects.hash(super.hashCode(), getPlaylistIds(), isPremium());
     }
 
     // format methods
@@ -105,15 +113,15 @@ public class User extends Account {
             System.out.println("Error : " + executor.getName() + " not allowed to add a playlist to " + this.getName() + "\n");
             return;
         }
-        if (this.getPlaylists().get(playlist.getTitle().toLowerCase()) != null) {
+        if (this.playlists().get(playlist.getTitle().toLowerCase()) != null) {
             System.out.println("Error : Playlist (" + playlist.getTitle() + ") is already added\n");
             return;
         }
-        if (!(playlist.getOwner().equals(this) || playlist.getCollaborators().contains(this) || playlist.getAutorisation().equals(Playlist.Autorisation.PUBLIC))) {
-            System.out.println("Error : Playlist (" + playlist.getTitle() + " by " + playlist.getOwner() + ") can't be added to playlist List (" + this.getName() + ")\n");
+        if (!(playlist.owner().equals(this) || playlist.collaborators().contains(this) || playlist.getAutorisation().equals(Playlist.Autorisation.PUBLIC))) {
+            System.out.println("Error : Playlist (" + playlist.getTitle() + " by " + playlist.owner() + ") can't be added to playlist List (" + this.getName() + ")\n");
             return;
         }
-        this.playlists.put(playlist.getTitle().toLowerCase(), playlist);
+        this.playlistIds.put(playlist.getTitle().toLowerCase(), playlist.getId());
         if (message) System.out.println("Playlist " + playlist.getTitle() + " added to " + this.getName());
     }
 
@@ -122,11 +130,11 @@ public class User extends Account {
             System.out.println("Error : " + executor.getName() + " not allowed to remove a playlist to " + this.getName() + "\n");
             return;
         }
-        if (this.getPlaylists().get(playlist.getTitle().toLowerCase()) == null) {
+        if (this.playlists().get(playlist.getTitle().toLowerCase()) == null) {
             System.out.println("Error : Playlist (" + playlist.getTitle() + ") is not in playlist list of " + this.getName() + "\n");
             return;
         }
-        this.playlists.remove(playlist.getTitle().toLowerCase());
+        this.playlistIds.remove(playlist.getTitle().toLowerCase());
         if (message) System.out.println("Playlist " + playlist.getTitle() + " removed to " + this.getName());
     }
 
@@ -142,33 +150,33 @@ public class User extends Account {
             System.out.println();
             playlist.modify(this);
             if (!playlist.getTitle().toLowerCase().equals(exTitle)) {
-                this.playlists.remove(exTitle);
+                this.playlistIds.remove(exTitle);
                 this.addPlaylist(playlist, false, this);
             }
         }
     }
 
     public Playlist selectPlaylist(boolean selectLike) {
-        if (!selectLike && this.getPlaylists().size() <= 1) {
+        if (!selectLike && this.playlists().size() <= 1) {
             System.out.println("No playlist to select");
             return null;
         }
 
         while (true) {
             Scanner scanner = new Scanner(System.in);
-            List<String> keys = new ArrayList<>(this.getPlaylists().keySet());
+            List<String> keys = new ArrayList<>(this.playlists().keySet());
 
             System.out.println("Select an playlist :");
             for (int i = 0; i < keys.size(); i++)
-                if (selectLike) System.out.println((i + 1) + ": " + this.getPlaylists().get(keys.get(i)).toSelect());
+                if (selectLike) System.out.println((i + 1) + ": " + this.playlists().get(keys.get(i)).toSelect());
                 else if (!keys.get(i).equals("likes"))
-                    System.out.println((i + 1) + ": " + this.getPlaylists().get(keys.get(i)).getTitle());
+                    System.out.println((i + 1) + ": " + this.playlists().get(keys.get(i)).getTitle());
 
             System.out.print("Enter the name or index of the playlist -> ");
             String input = scanner.nextLine().toLowerCase();
 
             if (!selectLike && input.equals("likes")) input = "";
-            if (this.getPlaylists().containsKey(input)) return this.getPlaylists().get(input);
+            if (this.playlists().containsKey(input)) return this.playlists().get(input);
 
             try {
                 int index = Integer.parseInt(input) - 1;
@@ -177,7 +185,7 @@ public class User extends Account {
                     if (!selectLike && keys.get(index).equals("likes")) throw new NumberFormatException();
 
                     String key = keys.get(index);
-                    return this.getPlaylists().get(key);
+                    return this.playlists().get(key);
                 } else throw new NumberFormatException();
             } catch (NumberFormatException e) {
                 System.out.println("Invalid input. Please enter a valid name or index.\n");
@@ -252,6 +260,10 @@ public class User extends Account {
                     System.out.println(newUser + " can't be added to this list");
                 else userList.add(newUser);
         }
+    }
+
+    public static void save() {
+        Data.save(new ArrayList<>(User.getUserList()), "user.json");
     }
 
     // listen methods

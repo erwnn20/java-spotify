@@ -1,4 +1,4 @@
-package main.java;
+package com.spotify;
 
 import com.spotify.music.Album;
 import com.spotify.music.Music;
@@ -103,16 +103,35 @@ public class Main {
         }
     }
 
+    public static void main2(String[] args) {
+        createData();
+
+        User.save();
+        Admin.save();
+        Artist.save();
+        Playlist.save();
+        Album.save();
+        Music.save();
+    }
+
     private static void loadData() {
+        createData();
     }
 
     private static void saveData() {
+        User.save();
+        Admin.save();
+        Artist.save();
+        Playlist.save();
+        Album.save();
+        Music.save();
     }
 
     private static void createData() {
         User user1 = new User("user", null, null);
         User user2 = new User("user2", null, null);
         Admin admin = new Admin("admin", null, null);
+        Admin admin2 = new Admin("admin2", null, null);
 
         Artist billie_eilish = new Artist("Billie Eilish", null, null, null, "young artist");
         Artist artist1 = new Artist("Jsp 1", null, null, null, "artiste de teste n°1");
