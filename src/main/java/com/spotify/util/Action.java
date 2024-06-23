@@ -124,7 +124,6 @@ public class Action {
 
             try {
                 index = input.nextInt() - 1;
-                System.out.println();
 
                 if (index < 0 || index >= this.size()) throw new InputMismatchException();
 
@@ -132,6 +131,8 @@ public class Action {
                 System.out.println("please enter a valid index, between 1 and " + this.size());
                 index = -1;
             }
+            System.out.println();
+
         } while (index == -1);
         return index;
     }

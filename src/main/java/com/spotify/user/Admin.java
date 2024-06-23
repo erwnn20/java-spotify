@@ -95,11 +95,13 @@ public class Admin extends Account {
      * Allows the Admin to create a new element based on their selected type ({@link Music}, {@link Playlist}, {@link Album}, or {@link Artist}).
      * <p>
      * The method uses {@link #selectElementType()} to determine which type of element the Admin wishes to create.
-     * Depending on the selected type, the appropriate creation method is called: <br>
-     * - {@link Music#create(List, Album, Account)} <br>
-     * - {@link Playlist#create(Admin)} <br>
-     * - {@link Album#create(Admin)} <br>
-     * - {@link Artist#create(Account)} <br>
+     * Depending on the selected type, the appropriate creation method is called:
+     * <ul>
+     *     <li>{@link Music#create(List, Album, Account)}</li>
+     *     <li> {@link Playlist#create(Admin)}</li>
+     *     <li>{@link Album#create(Admin)}</li>
+     *     <li>{@link Artist#create(Account)}</li>
+     * </ul>
      * </p>
      */
     public void createElement() {
@@ -112,6 +114,7 @@ public class Admin extends Account {
             }
             case "Artist" -> Artist.create(this);
         }
+        System.out.println();
     }
 
     /**
@@ -171,11 +174,12 @@ public class Admin extends Account {
 
             if (adminPassword.equals(Admin.password())) {
                 Map<String, String> accountInfo = Account.accountInfo();
-                System.out.println("New admin created : " + accountInfo.get("username"));
+                System.out.println("New admin created : " + accountInfo.get("username") + '\n');
                 return new Admin(accountInfo.get("username"), accountInfo.get("email"), accountInfo.get("password"));
             } else System.out.println("Incorrect password, " + attemptsLimit + " attempts left");
+            if (attemptsLimit > 0) System.out.println();
         }
-        System.out.println("Account creation aborted");
+        System.out.println("Account creation aborted\n");
         return null;
     }
 

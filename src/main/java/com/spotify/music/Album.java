@@ -121,7 +121,7 @@ public class Album extends Playlist {
      * }</pre>
      * </p>
      *
-     * @return a string containing the title, formatted release date, number of titles in the album,
+     * @return a string containing the title, formatted release date, number of titles on the album,
      * and total time of the album in a concise format
      */
     @Override
@@ -225,6 +225,8 @@ public class Album extends Playlist {
             return;
         }
         this.add(newMusic, false, this.getOwner());
+        newMusic.setAlbum(this);
+        System.out.println();
     }
 
     /**
@@ -325,17 +327,23 @@ public class Album extends Playlist {
             }
         }
 
-        System.out.print("Are there any collaborators ? [y/N] : ");
-        input = new Scanner(System.in);
-        String choice = input.nextLine().toLowerCase();
-        List<Artist> collaborators = List.of("y", "yes").contains(choice) ? Artist.createList(List.of(artist), executor) : null;
+        List<Artist> collaborators = null;
+        do {
+            System.out.print("Are there any collaborators ? [y/N] : ");
+            input = new Scanner(System.in);
+            String choice = input.nextLine().toLowerCase();
+            if (List.of("y", "yes").contains(choice))
+                collaborators = Artist.createList(List.of(artist), executor);
+            else if (List.of("n", "no", "").contains(choice))
+                collaborators = new ArrayList<>();
+            else System.out.println("Invalid input.\n");
+        } while (collaborators == null);
 
-        System.out.print("Do you already want to add music ? [y/N] : ");
-        input = new Scanner(System.in);
-        choice = input.nextLine().toLowerCase();
-        List<Music> musicList = List.of("y", "yes").contains(choice) ? Music.createList(null, false, executor) : null;
+        List<Music> musicList = Playlist.createMusicList(executor, false);
 
         LocalDate date = Music.createDate();
+
+        System.out.println("\nNew album created : " + title);
         return new Album(title, artist, collaborators, musicList, date);
     }
 

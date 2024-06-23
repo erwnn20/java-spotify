@@ -257,6 +257,7 @@ public class Artist extends Account implements Listenable {
             if (List.of("yes", "y").contains(input)) return;
             else if (!List.of("no", "n", "").contains(input))
                 System.out.println("Invalid input, continue to listening " + this.getName() + "...");
+            System.out.println();
         }
     }
 
@@ -276,7 +277,7 @@ public class Artist extends Account implements Listenable {
                 case 2 -> this.changePassword();
                 case 3 -> {
                     System.out.println("Current description :");
-                    System.out.println(this.getDescription());
+                    System.out.println(this.getDescription() + '\n');
 
                     Scanner scanner = new Scanner(System.in);
                     StringBuilder description = new StringBuilder();
@@ -335,7 +336,7 @@ public class Artist extends Account implements Listenable {
      */
     public Album selectAlbum() {
         if (this.getAlbums().isEmpty()) {
-            System.out.println("No album to select");
+            System.out.println("No album to select\n");
             return null;
         }
 
@@ -373,6 +374,7 @@ public class Artist extends Account implements Listenable {
     public void createAlbum() {
         System.out.println(this.getName() + " creating a new album");
         Album.create(this, this);
+        System.out.println();
     }
 
     /**
@@ -381,6 +383,7 @@ public class Artist extends Account implements Listenable {
     public void createSingle() {
         Music newSingle = Music.create(List.of(this), null, this);
         this.singles.add(newSingle, false, this);
+        System.out.println();
     }
 
     // static methods
@@ -470,8 +473,9 @@ public class Artist extends Account implements Listenable {
             }
             if (newArtist != null)
                 if (excludes.contains(newArtist) || artistList.contains(newArtist))
-                    System.out.println(newArtist + " can't be added as collaborator");
+                    System.out.println(newArtist + " can't be added as collaborator\n");
                 else artistList.add(newArtist);
+            else System.out.println();
         }
     }
 

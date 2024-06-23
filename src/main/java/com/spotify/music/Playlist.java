@@ -152,7 +152,7 @@ public class Playlist implements Listenable {
                 if (collaborator.getClass() == User.class)
                     ((User) collaborator).removePlaylist(this, false, collaborator);
 
-        this.collaborators = collaborators != null ? collaborators : new ArrayList<>();
+        this.collaborators = collaborators != null ? new ArrayList<>(collaborators) : new ArrayList<>();
 
         for (Account collaborator : this.getCollaborators())
             if (collaborator.getClass() == User.class)
@@ -345,9 +345,8 @@ public class Playlist implements Listenable {
     @Override
     public void listen(Account executor, boolean random) {
         try {
-            executor.hasPlaylistRight(this);
             if (this.getAutorisation().equals(Autorisation.PRIVATE))
-                throw new AccountRightException(executor.getName() + " is not allowed to listen " + this);
+                executor.hasPlaylistRight(this);
         } catch (AccountRightException e) {
             System.out.println(e.getMessage());
             return;
@@ -379,9 +378,10 @@ public class Playlist implements Listenable {
                 if (random) index = ThreadLocalRandom.current().nextInt(this.getPlaylist().size());
                 else index = (index + 1) % this.getPlaylist().size();
             }
+            System.out.println();
         }
 
-        System.out.println(executor.getName() + " stop listening to " + this.getTitle());
+        System.out.println(executor.getName() + " stop listening to " + this.getTitle() + '\n');
     }
 
     /**
@@ -414,7 +414,7 @@ public class Playlist implements Listenable {
                 case 4 -> this.removeCollaborator();
                 case 5 -> {
                     this.switchAutorisation();
-                    System.out.println("Authorisation is now " + this.getAutorisation());
+                    System.out.println("Authorisation is now " + this.getAutorisation() + '\n');
                 }
                 case 6 -> {
                     return;
@@ -463,14 +463,15 @@ public class Playlist implements Listenable {
                     System.out.print("Would you add it anyway ? [y/N] : ");
                     String input = scanner.nextLine().toLowerCase();
                     if (List.of("yes", "y").contains(input)) break;
-                    else if (!List.of("no", "n", "").contains(input)) return;
+                    else if (List.of("no", "n", "").contains(input)) return;
                     else System.out.println("Invalid input");
+                    System.out.println();
                 } while (true);
             else {
                 System.out.println("Error: " + executor.getName() + " is already added to this playlist");
                 return;
             }
-        System.out.println(music.getTitle() + " added to the " + this.getTitle() + '\n');
+        System.out.println(music.getTitle() + " added to " + this.getTitle());
         this.playlist.add(music);
         this.updateSize();
         this.updateTime();
@@ -482,8 +483,8 @@ public class Playlist implements Listenable {
     private void add() {
         Music newMusic = Music.select(null);
         if (newMusic == null) return;
-
         this.add(newMusic, true, this.getOwner());
+        System.out.println();
     }
 
     /**
@@ -505,7 +506,6 @@ public class Playlist implements Listenable {
             this.updateSize();
             this.updateTime();
         } else System.out.println(music.getTitle() + " can't be removed from " + this);
-        System.out.println();
     }
 
     /**
@@ -526,6 +526,7 @@ public class Playlist implements Listenable {
         this.updateTime();
 
         if (this.getClass().equals(Album.class)) music.setAlbum(null);
+        System.out.println();
     }
 
     /**
@@ -541,7 +542,7 @@ public class Playlist implements Listenable {
 
         if (newUser == null) return;
         if (this.getOwner().equals(newUser) || this.getCollaborators().contains(newUser)) {
-            System.out.println("Error: " + newUser.getName() + " is already a collaborator to " + this.getTitle());
+            System.out.println("Error: " + newUser.getName() + " is already a collaborator to " + this.getTitle() + '\n');
             return;
         }
         this.collaborators.add(newUser);
@@ -551,6 +552,11 @@ public class Playlist implements Listenable {
      * Prompts the user to select a collaborator to remove from the playlist and removes them.
      */
     protected void removeCollaborator() {
+        if (this.getCollaborators().isEmpty()) {
+            System.out.println(this.getTitle() + " as no collaborator\n");
+            return;
+        }
+
         Action action = new Action("Choose a collaborator to remove");
         for (Account collaborator : this.getCollaborators()) action.add(collaborator.toString());
 
@@ -591,13 +597,9 @@ public class Playlist implements Listenable {
             title = input.nextLine();
         } while (title == null || title.isEmpty());
 
-        System.out.print("Are there any collaborators ? [y/N] : ");
-        input = new Scanner(System.in);
-        String choice = input.nextLine().toLowerCase();
-        List<User> userCollaborators = List.of("y", "yes").contains(choice) ? User.createList(List.of(creator), creator) : new ArrayList<>();
-        List<Account> collaborators = new ArrayList<>(userCollaborators);
+        List<Account> collaborators = new ArrayList<>(Playlist.createCollaboratorsList(List.of(creator), creator));
+        List<Music> musicList = Playlist.createMusicList(creator, true);
 
-        List<Music> musicList = createMusicList(creator);
         return new Playlist(title, creator, collaborators, musicList);
     }
 
@@ -619,21 +621,16 @@ public class Playlist implements Listenable {
             title = input.nextLine();
         } while (title == null || title.isEmpty());
 
-        System.out.println("Select owner of this playlist");
+        System.out.println("\nSelect owner of this playlist");
         User owner;
         do {
             owner = User.select(admin);
         } while (owner == null);
 
-        System.out.print("Are there any collaborators ? [y/N] : ");
-        input = new Scanner(System.in);
-        String choice = input.nextLine().toLowerCase();
-        List<User> userCollaborators = List.of("y", "yes").contains(choice) ? User.createList(null, admin) : new ArrayList<>();
-        List<Account> collaborators = new ArrayList<>(userCollaborators);
+        List<Account> collaborators = new ArrayList<>(Playlist.createCollaboratorsList(List.of(owner), admin));
+        List<Music> musicList = Playlist.createMusicList(admin, true);
 
-        List<Music> musicList = createMusicList(admin);
-
-        System.out.println();
+        System.out.println("\nNew playlist created : " + title);
         return new Playlist(title, owner, collaborators, musicList);
     }
 
@@ -656,6 +653,22 @@ public class Playlist implements Listenable {
         return getPublicList().get(index);
     }
 
+    private static @NotNull List<User> createCollaboratorsList(List<User> excludes, Account executor) {
+        Scanner input;
+        List<User> userCollaborators = null;
+        do {
+            System.out.print("Are there any collaborators ? [y/N] : ");
+            input = new Scanner(System.in);
+            String choice = input.nextLine().toLowerCase();
+            if (List.of("y", "yes").contains(choice))
+                userCollaborators = User.createList(excludes, executor);
+            else if (List.of("n", "no", "").contains(choice))
+                userCollaborators = new ArrayList<>();
+            else System.out.println("Invalid input.\n");
+        } while (userCollaborators == null);
+        return userCollaborators;
+    }
+
     /**
      * Prompts the executor to decide whether to create a list of music tracks to add to the playlist.
      * If chosen, it invokes the {@link Music} class to create a list of music tracks.
@@ -664,11 +677,17 @@ public class Playlist implements Listenable {
      * @return a list of music tracks selected by the executor, or null if not chosen
      * @see Music#createList(List, boolean, Account)
      */
-    private static @Nullable List<Music> createMusicList(Account executor) {
-        System.out.print("Do you already want to add music ? [y/N] : ");
-        Scanner input = new Scanner(System.in);
-        String choice = input.nextLine().toLowerCase();
-        return List.of("y", "yes").contains(choice) ? Music.createList(null, true, executor) : null;
+    protected static @Nullable List<Music> createMusicList(Account executor, boolean duplicates) {
+        do {
+            System.out.print("Do you already want to add music ? [y/N] : ");
+            Scanner input = new Scanner(System.in);
+            String choice = input.nextLine().toLowerCase();
+            if (List.of("y", "yes").contains(choice))
+                return Music.createList(null, duplicates, executor);
+            else if (List.of("n", "no", "").contains(choice))
+                return null;
+            else System.out.println("Invalid input.\n");
+        } while (true);
     }
 
 }

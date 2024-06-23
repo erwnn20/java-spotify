@@ -161,6 +161,7 @@ public class User extends Account {
                     this.setPremium(!this.isPremium());
                     if (this.isPremium()) System.out.println(this.getName() + " is now a premium user");
                     else System.out.println(this.getName() + " is no longer a premium user");
+                    System.out.println();
                 }
                 case 4 -> {
                     return;
@@ -177,7 +178,7 @@ public class User extends Account {
      * @param message  whether to display a message after addition
      * @param executor the {@link Account} executing the action
      */
-    public void addPlaylist(Playlist playlist, boolean message, @NotNull Account executor) {
+    public void addPlaylist(@NotNull Playlist playlist, boolean message, @NotNull Account executor) {
         try {
             executor.hasAccountRight(this);
 
@@ -204,7 +205,7 @@ public class User extends Account {
      * @param message  whether to display a message after removal
      * @param executor the {@link Account} executing the action
      */
-    public void removePlaylist(Playlist playlist, boolean message, @NotNull Account executor) {
+    public void removePlaylist(@NotNull Playlist playlist, boolean message, @NotNull Account executor) {
         try {
             executor.hasAccountRight(this);
 
@@ -225,6 +226,7 @@ public class User extends Account {
     public void createPlaylist() {
         System.out.println(this.getName() + " creating a new playlist");
         Playlist.create(this);
+        System.out.println();
     }
 
     /**
@@ -262,9 +264,10 @@ public class User extends Account {
 
             System.out.println("Select an playlist :");
             for (int i = 0; i < keys.size(); i++)
-                if (selectLike) System.out.println((i + 1) + ": " + this.getPlaylists().get(keys.get(i)).toSelect());
+                if (selectLike)
+                    System.out.println("\t" + (i + 1) + " : " + this.getPlaylists().get(keys.get(i)).toSelect());
                 else if (!keys.get(i).equals("likes"))
-                    System.out.println((i + 1) + ": " + this.getPlaylists().get(keys.get(i)).getTitle());
+                    System.out.println("\t" + (i + 1) + ": " + this.getPlaylists().get(keys.get(i)).getTitle());
 
             System.out.print("Enter the name or index of the playlist -> ");
             String input = scanner.nextLine().toLowerCase();
@@ -283,6 +286,8 @@ public class User extends Account {
                 } else throw new NumberFormatException();
             } catch (NumberFormatException e) {
                 System.out.println("Invalid input. Please enter a valid name or index.");
+            } finally {
+                System.out.println();
             }
         }
     }
@@ -304,7 +309,7 @@ public class User extends Account {
                 return;
             } else if (List.of("no", "n", "").contains(input)) return;
             else System.out.println("Invalid input.");
-
+            System.out.println();
         } while (true);
     }
 
@@ -336,8 +341,9 @@ public class User extends Account {
         for (Artist artist : Artist.getArtistList())
             if (artist.getName().toLowerCase().contains(input) && !results.contains(artist)) results.add(artist);
 
+        System.out.println();
         if (results.isEmpty()) {
-            System.out.println("no results found");
+            System.out.println("No results found\n");
             return;
         }
 
@@ -377,7 +383,7 @@ public class User extends Account {
         System.out.println("Creating new user");
         Map<String, String> accountInfo = Account.accountInfo();
 
-        System.out.println("New user created : " + accountInfo.get("username"));
+        System.out.println("New user created : " + accountInfo.get("username") + '\n');
         return new User(accountInfo.get("username"), accountInfo.get("email"), accountInfo.get("password"));
     }
 
@@ -436,8 +442,9 @@ public class User extends Account {
             }
             if (newUser != null)
                 if (excludes.contains(newUser) || userList.contains(newUser))
-                    System.out.println(newUser + " can't be added to this list");
+                    System.out.println(newUser + " can't be added to this list\n");
                 else userList.add(newUser);
+            else System.out.println();
         }
     }
 
@@ -452,8 +459,8 @@ public class User extends Account {
      *
      * @param item the Listenable item to listen to.
      */
-    private void listen(Listenable item) {
-        System.out.println(item.getClass().getSimpleName());
+    private void listen(@NotNull Listenable item) {
+        System.out.println();
         switch (item) {
             case Music music -> this.listen(music);
             case Album album -> this.listen(album);
@@ -477,6 +484,7 @@ public class User extends Account {
         while (true) {
             if (music == null) return;
             music.listen(this, false);
+            System.out.println();
 
             while (true) {
                 int index = action.select();
@@ -488,10 +496,12 @@ public class User extends Account {
                     case 1 -> {
                         Playlist playlist = this.selectPlaylist(true);
                         playlist.add(music, true, this);
+                        System.out.println();
                     }
                     case 2 -> {
                         Playlist playlist2 = this.selectPlaylist(true);
                         playlist2.remove(music, this);
+                        System.out.println();
                     }
                     case 3 -> {
                         return;
@@ -526,6 +536,7 @@ public class User extends Account {
             playlist.listen(this, random);
             if (publicPlaylist) {
                 this.askFollowPlaylist(playlist);
+                System.out.println();
             }
 
             int index = action.select();
@@ -560,6 +571,7 @@ public class User extends Account {
             }
             album.listen(this, random);
             this.askFollowPlaylist(album);
+            System.out.println();
 
             int index = action.select();
             switch (index) {
@@ -591,6 +603,7 @@ public class User extends Account {
                 random = List.of("y", "yes").contains(input);
             }
             artist.listen(this, random);
+            System.out.println();
 
             int index = action.select();
             switch (index) {

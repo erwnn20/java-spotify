@@ -20,7 +20,6 @@ public class Main {
         Action action = new Action();
         Account currentAccount = null;
 
-        Main.clearScreen();
         while (true) {
 
             while (currentAccount == null) {
@@ -40,6 +39,7 @@ public class Main {
                     System.out.println("please enter a valid index, between 1 and " + action.size());
                     index = -1;
                 } finally {
+                    System.out.println();
                     switch (index) {
                         case 0 -> {
                             if (Account.getList().isEmpty()) System.out.println("No account to log in to");
@@ -55,7 +55,7 @@ public class Main {
             }
 
             action.setMessage("Select an action :");
-            if (currentAccount.getClass() == Admin.class) {
+            if (currentAccount instanceof Admin) {
                 action.setList(List.of("Create Element", "Modify Element", "Modify profile", "Log out"));
 
                 int index = action.select();
@@ -69,7 +69,7 @@ public class Main {
 
             //
 
-            if (currentAccount != null && currentAccount.getClass() == Artist.class) {
+            if (currentAccount instanceof Artist) {
                 action.setList(List.of("Create Single", "Create Album", "Modify Album", "Modify profile", "Log out"));
 
                 int index = action.select();
@@ -84,8 +84,8 @@ public class Main {
 
             //
 
-            if (currentAccount != null && currentAccount.getClass() == User.class) {
-                action.setList(List.of("Search","Listen song", "Create a Playlist", "Modify a Playlist", "Modify profile", "Log out"));
+            if (currentAccount instanceof User) {
+                action.setList(List.of("Search", "Listen song", "Create a Playlist", "Modify a Playlist", "Modify profile", "Log out"));
 
                 int index = action.select();
                 switch (index) {
@@ -103,6 +103,8 @@ public class Main {
 
     private static void loadData() {
         createData();
+
+        System.out.println();
     }
 
     private static void saveData() {

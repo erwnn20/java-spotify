@@ -210,13 +210,13 @@ public abstract class Account {
             String password = scanner.nextLine();
 
             if (password.equals(this.getPassword())) {
-                System.out.println("Connected to " + this.getName());
+                System.out.println("Connected to " + this.getName() + '\n');
                 return this;
-            } else {
-                System.out.println("Incorrect password, " + attemptsLimit + " attempts left");
             }
+            System.out.println("Incorrect password, " + attemptsLimit + " attempts left");
+            if (attemptsLimit > 0) System.out.println();
         }
-        System.out.println("Account connection aborted");
+        System.out.println("Account connection aborted\n");
         return null;
     }
 
@@ -238,6 +238,7 @@ public abstract class Account {
             newUser = input.nextLine();
         } while (checkUsernameFormat(newUser));
         this.setName(newUser);
+        System.out.println();
     }
 
     /**
@@ -253,6 +254,7 @@ public abstract class Account {
             newEmail = input.nextLine();
         } while (checkEmailFormat(newEmail));
         this.setEmail(newEmail);
+        System.out.println();
     }
 
     /**
@@ -263,7 +265,7 @@ public abstract class Account {
      */
     protected void changePassword() {
         boolean switchPassword = false;
-        for (int attemptsRemaining = 3; attemptsRemaining > 0; attemptsRemaining--) {
+        for (int attemptsRemaining = 2; attemptsRemaining >= 0; attemptsRemaining--) {
             Scanner scanner = new Scanner(System.in);
             System.out.print("Enter current password (enter '//forget' if you forget it) : ");
             String password = scanner.nextLine();
@@ -271,7 +273,8 @@ public abstract class Account {
             if (password.equals("//forget") || password.equals(this.getPassword())) {
                 switchPassword = true;
                 break;
-            } else System.out.println("Invalid password, " + (attemptsRemaining) + " remaining attempts");
+            } else System.out.println("Invalid password, " + attemptsRemaining + " remaining attempts");
+            if (attemptsRemaining > 0) System.out.println();
         }
 
         if (switchPassword) {
@@ -281,6 +284,7 @@ public abstract class Account {
                 this.setPassword(scanner.nextLine());
             } while (checkPasswordFormat(this.getPassword()));
         } else System.out.println("Change password failed");
+        System.out.println();
     }
 
     // static methods
@@ -330,10 +334,13 @@ public abstract class Account {
      * @return {@code true} if username is incorrect {@code false} otherwise
      */
     protected static boolean checkUsernameFormat(String username) {
-        if (username == null || username.isEmpty()) return true;
+        if (username == null || username.isEmpty()) {
+            System.out.println("Incorrect new username\n");
+            return true;
+        }
         for (Account account : getList())
             if (account.getName().equals(username)) {
-                System.out.println("Username already exists");
+                System.out.println("Username already exists\n");
                 return true;
             }
         return false;
@@ -351,10 +358,13 @@ public abstract class Account {
      * </p>
      *
      * @param password the password to check
-     * @return {@code true} if the password meets all criteria, otherwise {@code false}
+     * @return {@code true} if password is incorrect, {@code false} otherwise
      */
     protected static boolean checkPasswordFormat(String password) {
-        if (password == null || password.length() < 5) return false;
+        if (password == null || password.length() < 5) {
+            System.out.println("Incorrect new password\n");
+            return true;
+        }
 
         boolean hasLetter = false;
         boolean hasDigit = false;
@@ -362,9 +372,10 @@ public abstract class Account {
         for (char ch : password.toCharArray()) {
             if (Character.isLetter(ch)) hasLetter = true;
             if (Character.isDigit(ch)) hasDigit = true;
-            if (hasLetter && hasDigit) return true;
+            if (hasLetter && hasDigit) return false;
         }
-        return false;
+        System.out.println("Incorrect new password\n");
+        return true;
     }
 
     /**
@@ -386,16 +397,14 @@ public abstract class Account {
      * </p>
      *
      * @param email the email address to be checked
-     * @return {@code true} if email is incorrect {@code false} otherwise
+     * @return {@code true} if email is incorrect, {@code false} otherwise
      */
     protected static boolean checkEmailFormat(String email) {
-        if (email == null || email.isEmpty()) return true;
-
         final String EMAIL_REGEX = "^[a-zA-Z0-9._-]+@[a-zA-Z]+\\.(com|fr)$";
         final Pattern EMAIL_PATTERN = Pattern.compile(EMAIL_REGEX);
 
         Matcher matcher = EMAIL_PATTERN.matcher(email);
-        if (!matcher.matches()) System.out.println("Invalid email format");
+        if (!matcher.matches()) System.out.println("Invalid email format\n");
         return !matcher.matches();
     }
 

@@ -98,7 +98,7 @@ public class Music implements Listenable {
      * @param artists the list of artists to set.
      */
     public void setArtists(List<Artist> artists) {
-        this.artists = artists != null ? artists : new ArrayList<>();
+        this.artists = artists != null ? new ArrayList<>(artists) : new ArrayList<>();
     }
 
     /**
@@ -394,7 +394,7 @@ public class Music implements Listenable {
                 case 1 -> this.modifyArtistList(executor);
                 case 2 -> this.modifyAlbum();
                 case 3 -> {
-                    System.out.println("Current genre : " + this.getGenre());
+                    System.out.println("Current genre : " + this.getGenre() + '\n');
                     this.setGenre(Music.selectGenre());
                 }
                 case 4 -> {
@@ -409,14 +409,16 @@ public class Music implements Listenable {
                             if (newTime < 1) throw new InputMismatchException();
                         } catch (InputMismatchException _) {
                             System.out.println("Invalid time");
-                            newTime = -1;
+                            newTime = 0;
                         }
-                    } while (newTime == -1);
+                        System.out.println();
+                    } while (newTime == 0);
                     this.setTime(newTime);
                 }
                 case 5 -> {
                     System.out.println("Current release date : " + this.formatReleaseDate());
                     this.setReleaseDate(Music.createDate());
+                    System.out.println();
                 }
                 case 6 -> {
                     return;
@@ -432,11 +434,13 @@ public class Music implements Listenable {
      * </p>
      */
     private void modifyAlbum() {
-        Action action = new Action("Current album : " + this.getAlbum(), List.of("Select a new Album", "No Album"));
+        Action action = new Action("Current album : " + this.getAlbum(),
+                List.of("Select a new Album", "No Album"));
         switch (action.select()) {
             case 0 -> this.setAlbum(Album.select());
             case 1 -> this.setAlbum(null);
         }
+        System.out.println();
     }
 
     /**
@@ -455,10 +459,16 @@ public class Music implements Listenable {
             switch (index) {
                 case 0 -> {
                     Artist newArtist = Artist.select(executor);
-                    if (newArtist != null) this.artists.add(newArtist);
-                    else System.out.println("No artist selected");
+                    if (newArtist != null)
+                        if (!this.getArtists().contains(newArtist)) this.artists.add(newArtist);
+                        else System.out.println(newArtist + " is already in " + this + " artists list\n");
+                    else System.out.println("No artist selected\n");
                 }
-                case 1 -> this.artists.remove(this.selectArtist());
+                case 1 -> {
+                    if (this.getArtists().size() > 1)
+                        this.artists.remove(this.selectArtist());
+                    else System.out.println(this + " artists list must contains at least one artist\n");
+                }
                 case 2 -> {
                     return;
                 }
@@ -504,6 +514,7 @@ public class Music implements Listenable {
 
             output = genres.get(genre);
             if (output == null) System.out.println("Genre not found, select another one");
+            System.out.println();
         } while (output == null);
 
         return output;
@@ -541,12 +552,11 @@ public class Music implements Listenable {
             title = scanner.nextLine();
         } while (title == null || title.isEmpty());
 
-        System.out.print("Artists : ");
+        System.out.print("\nArtists : ");
         StringJoiner artistsJoiner = new StringJoiner(", ");
         if (!artists.isEmpty()) for (Artist artist : artists) artistsJoiner.add(artist.getName());
         else artistsJoiner.add("No artists");
         System.out.println(artistsJoiner);
-
         List<Artist> newArtists = Artist.createList(artists, executor);
         newArtists.addAll(artists);
 
@@ -555,7 +565,7 @@ public class Music implements Listenable {
             if (action.select() == 0) album = Album.select();
         }
 
-        Genre genre = selectGenre();
+        Genre genre = Music.selectGenre();
 
         int time;
         do {
@@ -564,15 +574,17 @@ public class Music implements Listenable {
 
             try {
                 time = scanner.nextInt();
+                if (time <= 0) throw new InputMismatchException();
             } catch (InputMismatchException _) {
                 System.out.println("Invalid time");
                 time = 0;
             }
-        } while (time <= 0);
+            System.out.println();
+        } while (time == 0);
 
         LocalDate date = Music.createDate();
 
-        System.out.println("New music created : " + title);
+        System.out.println("\nNew music created : " + title);
         return new Music(title, newArtists, album, genre, time, date);
     }
 
@@ -632,7 +644,7 @@ public class Music implements Listenable {
             }
             if (newMusic != null)
                 if (excludes.contains(newMusic) || musicList.contains(newMusic))
-                    if (duplicates)
+                    if (duplicates) {
                         do {
                             Scanner scanner = new Scanner(System.in);
                             System.out.println(newMusic.getTitle() + " is already in this playlist");
@@ -641,11 +653,13 @@ public class Music implements Listenable {
                             if (List.of("yes", "y").contains(input)) {
                                 musicList.add(newMusic);
                                 break;
-                            } else if (!List.of("no", "n", "").contains(input)) break;
-                            else System.out.println("Invalid input");
+                            } else if (List.of("no", "n", "").contains(input)) break;
+                            else System.out.println("Invalid input\n");
                         } while (true);
-                    else System.out.println(newMusic + " can't be added at this music list");
+                        System.out.println();
+                    } else System.out.println(newMusic + " can't be added at this music list");
                 else musicList.add(newMusic);
+            else System.out.println();
         }
     }
 
@@ -668,7 +682,7 @@ public class Music implements Listenable {
             try {
                 year = scanner.nextInt();
             } catch (InputMismatchException _) {
-                System.out.println("Invalid year input");
+                System.out.println("Invalid year input\n");
                 year = 0;
             }
         } while (year == 0);
@@ -681,7 +695,7 @@ public class Music implements Listenable {
 
                 if (month < 1 || month > 12) throw new InputMismatchException();
             } catch (InputMismatchException _) {
-                System.out.println("Invalid month input");
+                System.out.println("Invalid month input\n");
                 month = 0;
             }
         } while (month == 0);
@@ -694,7 +708,7 @@ public class Music implements Listenable {
 
                 if (day < 1 || day > Month.of(month).length(Year.isLeap(year))) throw new InputMismatchException();
             } catch (InputMismatchException _) {
-                System.out.println("Invalid day input");
+                System.out.println("Invalid day input\n");
                 day = 0;
             }
         } while (day == 0);
@@ -715,7 +729,10 @@ public class Music implements Listenable {
 
             Scanner input = new Scanner(System.in);
             newTitle = input.nextLine();
+
+            if (newTitle == null || newTitle.isEmpty()) System.out.println("Incorrect title\n");
         } while (newTitle == null || newTitle.isEmpty());
+        System.out.println();
         return newTitle;
     }
 
