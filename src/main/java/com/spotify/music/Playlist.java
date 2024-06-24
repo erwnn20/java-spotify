@@ -62,10 +62,22 @@ public class Playlist implements Listenable {
         this.setCollaborators(collaborators);
     }
 
+    /**
+     * Gets the ID of the playlist.
+     *
+     * @return the playlist ID.
+     */
     public int getId() {
         return id;
     }
 
+    /**
+     * Sets the ID of the playlist.
+     * <p>
+     * <b>Warning:</b> Manually setting the ID of the playlist may create conflicts with other playlists.
+     *
+     * @param id the new playlist ID.
+     */
     public void setId(int id) {
         this.id = id;
     }
@@ -86,16 +98,27 @@ public class Playlist implements Listenable {
         this.title = title;
     }
 
+    /**
+     * @return the list of music IDs in the playlist.
+     */
     public List<Integer> getPlaylistIds() {
         return playlistIds;
     }
 
+    /**
+     * Sets the list of music IDs in the playlist, then updates time and size value of this object.
+     *
+     * @param playlistIds the new list of music IDs.
+     */
     public void setPlaylistIds(List<Integer> playlistIds) {
         this.playlistIds = playlistIds != null ? playlistIds : new ArrayList<>();
         this.updateSize();
         this.updateTime();
     }
 
+    /**
+     * @return the list of {@link Music} in the playlist.
+     */
     public List<Music> playlist() {
         List<Music> playlist = new ArrayList<>();
         for (Integer id : this.getPlaylistIds())
@@ -139,14 +162,27 @@ public class Playlist implements Listenable {
         else publicList.remove(this);
     }
 
+    /**
+     * @return the owner ID of the playlist.
+     */
     public int getOwnerId() {
         return ownerId;
     }
 
+    /**
+     * Sets the owner ID of the playlist.
+     *
+     * @param ownerId the new owner ID.
+     */
     public void setOwnerId(int ownerId) {
         this.ownerId = ownerId;
     }
 
+    /**
+     * Gets the owner {@link Account} of the playlist.
+     *
+     * @return the owner {@link Account} of the playlist.
+     */
     public Account owner() {
         return Account.getById(this.getOwnerId());
     }
@@ -164,16 +200,24 @@ public class Playlist implements Listenable {
         if (this.owner() instanceof User) ((User) this.owner()).addPlaylist(this, false, owner);
     }
 
+    /**
+     * @return the list of collaborator IDs of the playlist.
+     */
     public List<Integer> getCollaboratorIds() {
         return collaboratorIds;
     }
 
+    /**
+     * Sets the list of collaborator IDs of the playlist.
+     *
+     * @param collaboratorIds the new list of collaborator IDs.
+     */
     public void setCollaboratorIds(List<Integer> collaboratorIds) {
         this.collaboratorIds = collaboratorIds != null ? collaboratorIds : new ArrayList<>();
     }
 
     /**
-     * @return the list of collaborators of the playlist
+     * @return the list of collaborators {@link Account} of the playlist
      */
     public List<Account> collaborators() {
         List<Account> collaborators = new ArrayList<>();
@@ -744,12 +788,23 @@ public class Playlist implements Listenable {
         } while (true);
     }
 
+    /**
+     * Gets a {@link Playlist} by its ID.
+     *
+     * @param id the ID of the playlist wanted
+     * @return the {@link Playlist} object with the specified ID, or {@code null} if not found
+     */
     public static @Nullable Playlist getById(int id) {
         for (Playlist playlist1 : Playlist.getList())
             if (playlist1.getId() == id) return playlist1;
         return null;
     }
 
+    /**
+     * Saves the current list of all non {@link Album} playlists  to a JSON file named "playlist.json".
+     *
+     * @see Data#save(List, String)
+     */
     public static void save() {
         List<Playlist> playlists = new ArrayList<>();
         for (Playlist playlist : Playlist.getList())

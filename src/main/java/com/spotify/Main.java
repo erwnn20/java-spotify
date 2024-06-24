@@ -114,6 +114,8 @@ public class Main {
 
     private static void loadData() {
         createData();
+
+        System.out.println();
     }
 
     private static void saveData() {

@@ -56,10 +56,22 @@ public abstract class Account {
         this.setPassword(password);
     }
 
+    /**
+     * @return the ID of the account
+     */
     public int getId() {
         return id;
     }
 
+    /**
+     * Sets the unique identifier of the account.
+     * <p>
+     * <b>Warning:</b> Manually setting the ID of the account can create conflicts with other accounts.
+     * Ensure that the ID is unique to avoid unexpected behavior.
+     * </p>
+     *
+     * @param id the unique identifier to set
+     */
     public void setId(int id) {
         this.id = id;
     }
@@ -448,6 +460,12 @@ public abstract class Account {
         return getList().get(index).connect();
     }
 
+    /**
+     * Gets a {@link Account} by its ID.
+     *
+     * @param id the ID of the account wanted
+     * @return the {@link Account} object with the specified ID, or {@code null} if not found
+     */
     public static @Nullable Account getById(int id) {
         for (Account account : getList())
             if (account.getId() == id) return account;

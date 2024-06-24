@@ -51,14 +51,29 @@ public class User extends Account {
         User.list.add(this);
     }
 
+    /**
+     * Retrieves the map of {@link Playlist} IDs associated with this user.
+     *
+     * @return a {@link Map} where keys are playlist titles and values are playlist IDs
+     */
     public Map<String, Integer> getPlaylistIds() {
         return playlistIds;
     }
 
+    /**
+     * Sets the map of {@link Playlist} IDs associated with this user.
+     *
+     * @param playlistIds the map of playlist IDs to set
+     */
     public void setPlaylistIds(Map<String, Integer> playlistIds) {
         this.playlistIds = playlistIds != null ? playlistIds : new HashMap<>();
     }
 
+    /**
+     * Retrieves the {@link Playlist} associated with this user.
+     *
+     * @return a map where keys are playlist titles and values are {@link Playlist} objects
+     */
     public Map<String, Playlist> playlists() {
         Map<String, Playlist> playlists = new HashMap<>();
         for (String key : this.getPlaylistIds().keySet())
@@ -448,6 +463,11 @@ public class User extends Account {
         }
     }
 
+    /**
+     * Saves the current list of users to a JSON file named "user.json".
+     *
+     * @see Data#save(List, String)
+     */
     public static void save() {
         Data.save(new ArrayList<>(User.getUserList()), "user.json");
     }

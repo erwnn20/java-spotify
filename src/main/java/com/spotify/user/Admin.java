@@ -61,6 +61,9 @@ public class Admin extends Account {
         Admin.list.add(this);
     }
 
+    /**
+     * @return a list of all {@link Admin} accounts in the system
+     */
     public static List<Admin> getAdminList() {
         return list;
     }
@@ -194,6 +197,11 @@ public class Admin extends Account {
         return null;
     }
 
+    /**
+     * Saves the current list of admins to a JSON file named "admin.json".
+     *
+     * @see Data#save(List, String)
+     */
     public static void save() {
         Data.save(new ArrayList<>(Admin.getAdminList()), "admin.json");
     }

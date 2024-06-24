@@ -4,7 +4,7 @@
   "email" : "user@spotify.com",
   "password" : "12345",
   "playlistIds" : {
-    "newtitle" : 9,
+    "playtest" : 9,
     "likes" : 1
   },
   "premium" : false

@@ -60,14 +60,25 @@ public class Artist extends Account implements Listenable {
         Artist.list.add(this);
     }
 
+    /**
+     * @return a list of {@link Album} IDs associated with this artist.
+     */
     public List<Integer> getAlbumIds() {
         return albumIds;
     }
 
+    /**
+     * Sets the list of album IDs associated with this artist.
+     *
+     * @param albumIds the list of {@link Album} IDs to set
+     */
     public void setAlbumIds(List<Integer> albumIds) {
         this.albumIds = albumIds != null ? albumIds : new ArrayList<>();
     }
 
+    /**
+     * @return a list of {@link Album} associated with this artist.
+     */
     public List<Album> albums() {
         List<Album> albums = new ArrayList<>();
         for (Integer id : this.getAlbumIds()) {
@@ -113,24 +124,43 @@ public class Artist extends Account implements Listenable {
         this.description = description != null ? description : "";
     }
 
+    /**
+     * @return the ID of the singles {@link Playlist} containing singles of this artist.
+     */
     public int getSinglesId() {
         return singlesId;
     }
 
+    /**
+     * Sets the ID of the {@link Playlist} containing singles of this artist.
+     *
+     * @param singlesId the ID of the singles playlist to set
+     */
     public void setSinglesId(int singlesId) {
         this.singlesId = singlesId;
     }
 
+    /**
+     * @return the singles {@link Playlist} containing singles of this artist.
+     */
     public Playlist singles() {
         return Playlist.getById(this.getSinglesId());
     }
 
+    /**
+     * Sets the singles playlist of this artist.
+     *
+     * @param singles the singles playlist to set
+     */
     public void setSingles(Playlist singles) {
         if (singles != null)
             this.setSinglesId(singles.getId());
         else this.setSinglesId(-1);
     }
 
+    /**
+     * @return a list of all {@link Artist} instances in the system.
+     */
     public static List<Artist> getArtistList() {
         return Artist.list;
     }
@@ -317,7 +347,7 @@ public class Artist extends Account implements Listenable {
      * @param message  if true, prints a success message
      * @param executor the account that is executing the command
      */
-    public void newAlbum(Album album, boolean message, @NotNull Account executor) {
+    public void newAlbum(@NotNull Album album, boolean message, @NotNull Account executor) {
         try {
             executor.hasAccountRight(this);
 
@@ -500,6 +530,11 @@ public class Artist extends Account implements Listenable {
         }
     }
 
+    /**
+     * Saves the current list of artists to a JSON file named "artist.json".
+     *
+     * @see Data#save(List, String)
+     */
     public static void save() {
         Data.save(new ArrayList<>(Artist.getArtistList()), "artist.json");
     }

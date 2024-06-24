@@ -73,10 +73,20 @@ public class Music implements Listenable {
         this.setAlbum(album);
     }
 
+    /**
+     * @return the ID of the music
+     */
     public int getId() {
         return id;
     }
 
+    /**
+     * Sets the ID of the music.
+     *
+     * <p><b>Warning:</b> Manually setting the ID of the music can create conflicts with other musics.
+     *
+     * @param id the new ID of the music
+     */
     public void setId(int id) {
         this.id = id;
     }
@@ -97,14 +107,25 @@ public class Music implements Listenable {
         this.title = title;
     }
 
+    /**
+     * @return the list of artist IDs associated with the music
+     */
     public List<Integer> getArtistIds() {
         return artistIds;
     }
 
+    /**
+     * Sets the list of artist IDs associated with the music.
+     *
+     * @param artistIds the new list of artist IDs
+     */
     public void setArtistIds(List<Integer> artistIds) {
         this.artistIds = artistIds != null ? artistIds : new ArrayList<>();
     }
 
+    /**
+     * @return the list of {@link Artist} associated with the music
+     */
     public List<Artist> artists() {
         List<Artist> artists = new ArrayList<>();
         for (Integer id : this.getArtistIds()) {
@@ -126,10 +147,18 @@ public class Music implements Listenable {
         this.setArtistIds(ids);
     }
 
+    /**
+     * @return the album ID associated with the music
+     */
     public int getAlbumId() {
         return albumId;
     }
 
+    /**
+     * Sets the album ID associated with the music.
+     *
+     * @param albumId the new album ID
+     */
     public void setAlbumId(int albumId) {
         this.albumId = albumId;
     }
@@ -206,14 +235,28 @@ public class Music implements Listenable {
         this.listeners = listeners;
     }
 
+    /**
+     * @return A map containing the release date in this form {@code {year=2024, month=6, day=24}}
+     */
     public Map<String, Integer> getReleaseDateMap() {
         return releaseDateMap;
     }
 
+    /**
+     * Sets the release date map. If the provided map is null, a new empty map is assigned.
+     *
+     * @param releaseDateMap A map containing the release date with keys "day", "month", and "year".
+     */
     public void setReleaseDateMap(Map<String, Integer> releaseDateMap) {
         this.releaseDateMap = releaseDateMap != null ? releaseDateMap : new HashMap<>();
     }
 
+    /**
+     * Gets the release date as a LocalDate object.
+     * If any of the keys "day", "month", or "year" are missing, returns LocalDate of (1, 1, 1).
+     *
+     * @return The release date as a {@link LocalDate} object.
+     */
     public LocalDate releaseDate() {
         Map<String, Integer> map = this.getReleaseDateMap();
         if (map.get("day") != null && map.get("month") != null && map.get("year") != null)
@@ -225,6 +268,7 @@ public class Music implements Listenable {
      * Sets the release date of the music.
      *
      * @param releaseDate the release date of the music to set.
+     *                    Must not be null.
      */
     public void setReleaseDate(@NotNull LocalDate releaseDate) {
         this.getReleaseDateMap().put("day", releaseDate.getDayOfMonth());
@@ -542,8 +586,7 @@ public class Music implements Listenable {
                     if (this.artists().size() > 1) {
                         int artistIndex = this.getArtistIds().indexOf(this.selectArtist().getId());
                         this.artistIds.remove(artistIndex);
-                    }
-                    else System.out.println(this + " artists list must contains at least one artist\n");
+                    } else System.out.println(this + " artists list must contains at least one artist\n");
                 }
                 case 2 -> {
                     return;
@@ -812,12 +855,23 @@ public class Music implements Listenable {
         return newTitle;
     }
 
+    /**
+     * Gets a {@link Music} by its ID.
+     *
+     * @param id the ID of the music wanted
+     * @return the {@link Music} object with the specified ID, or {@code null} if not found
+     */
     public static @Nullable Music getById(int id) {
         for (Music music : Music.getList())
             if (music.getId() == id) return music;
         return null;
     }
 
+    /**
+     * Saves the current list of musics to a JSON file named "music.json".
+     *
+     * @see Data#save(List, String)
+     */
     public static void save() {
         Data.save(new ArrayList<>(Music.getList()), "music.json");
     }

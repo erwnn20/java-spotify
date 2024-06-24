@@ -3,9 +3,4 @@
   "name" : "admin",
   "email" : "admin@spotify.com",
   "password" : "12345"
-}, {
-  "id" : 4,
-  "name" : "admin2",
-  "email" : "admin2@spotify.com",
-  "password" : "12345"
 } ]

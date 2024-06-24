@@ -51,14 +51,28 @@ public class Album extends Playlist {
         list.add(this);
     }
 
+    /**
+     * @return A map containing the release date in this form {@code {year=2024, month=6, day=24}}
+     */
     public Map<String, Integer> getReleaseDateMap() {
         return releaseDateMap;
     }
 
+    /**
+     * Sets the release date map. If the provided map is null, a new empty map is assigned.
+     *
+     * @param releaseDateMap A map containing the release date with keys "day", "month", and "year".
+     */
     public void setReleaseDateMap(Map<String, Integer> releaseDateMap) {
         this.releaseDateMap = releaseDateMap != null ? releaseDateMap : new HashMap<>();
     }
 
+    /**
+     * Gets the release date as a LocalDate object.
+     * If any of the keys "day", "month", or "year" are missing, returns LocalDate of (1, 1, 1).
+     *
+     * @return The release date as a {@link LocalDate} object.
+     */
     public LocalDate releaseDate() {
         Map<String, Integer> map = this.getReleaseDateMap();
         if (map.get("day") != null && map.get("month") != null && map.get("year") != null)
@@ -66,6 +80,12 @@ public class Album extends Playlist {
         return LocalDate.of(1, 1, 1);
     }
 
+    /**
+     * Sets the release date from a LocalDate object.
+     *
+     * @param releaseDate The release date to set as a LocalDate object.
+     *                    Must not be null.
+     */
     public void setReleaseDate(@NotNull LocalDate releaseDate) {
         this.getReleaseDateMap().put("day", releaseDate.getDayOfMonth());
         this.getReleaseDateMap().put("month", releaseDate.getMonthValue());
@@ -353,6 +373,11 @@ public class Album extends Playlist {
         return new Album(title, artist, collaborators, musicList, date);
     }
 
+    /**
+     * Saves the current list of albums to a JSON file named "album.json".
+     *
+     * @see Data#save(List, String)
+     */
     public static void save() {
         Data.save(new ArrayList<>(Album.getAlbumList()), "album.json");
     }
