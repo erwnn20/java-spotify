@@ -2,18 +2,26 @@ package com.spotify.music;
 
 import com.spotify.data.Data;
 import com.spotify.user.Account;
+import com.spotify.user.AccountRightException;
 import com.spotify.user.Admin;
 import com.spotify.user.Artist;
 import com.spotify.util.Action;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.io.IOException;
 import java.time.LocalDate;
 import java.time.Month;
 import java.time.Year;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 
+/**
+ * Represents a music.
+ *
+ * <p>{@code Music} objects encapsulate information such as title, artists, album, genre, duration,
+ * release date, and listener statistics.
+ */
 public class Music implements Listenable {
     private int id = -1;
     private String title;
@@ -26,16 +34,32 @@ public class Music implements Listenable {
 
     private static final List<Music> list = new ArrayList<>();
 
+    /**
+     * Enumeration of music genres.
+     */
     public enum Genre {
         CLASSIC, POP, ROCK, HIP_HOP, RAP,
         HOUSE, TECHNO, FOLK, BLUES, COUNTRY,
         JAZZ
     }
 
+    /**
+     * Default constructor. Registers this Music instance to the static list.
+     */
     public Music() {
         list.add(this);
     }
 
+    /**
+     * Constructs a Music object with specified attributes.
+     *
+     * @param title       the title of the music.
+     * @param artists     the list of artists associated with the music.
+     * @param album       the album that contains the music.
+     * @param genre       the genre of the music.
+     * @param time        the duration of the music in seconds.
+     * @param releaseDate the release date of the music.
+     */
     public Music(@NotNull String title, List<Artist> artists, Album album, @NotNull Genre genre, int time, @NotNull LocalDate releaseDate) {
         list.add(this);
         this.setId(Music.getList().size());
@@ -57,10 +81,18 @@ public class Music implements Listenable {
         this.id = id;
     }
 
+    /**
+     * @return the title of the music.
+     */
     public String getTitle() {
         return title;
     }
 
+    /**
+     * Sets the title of the music.
+     *
+     * @param title the title of the music to set.
+     */
     public void setTitle(@NotNull String title) {
         this.title = title;
     }
@@ -82,6 +114,11 @@ public class Music implements Listenable {
         return artists;
     }
 
+    /**
+     * Sets the list of artists associated with the music.
+     *
+     * @param artists the list of artists to set.
+     */
     public void setArtists(List<Artist> artists) {
         List<Integer> ids = new ArrayList<>();
         if (artists != null)
@@ -97,12 +134,20 @@ public class Music implements Listenable {
         this.albumId = albumId;
     }
 
+    /**
+     * @return the album that contains the music.
+     */
     public Album album() {
         Playlist album = Playlist.getById(this.getAlbumId());
         if (album instanceof Album) return (Album) album;
         return null;
     }
 
+    /**
+     * Sets the album that contains the music.
+     *
+     * @param album the album to set.
+     */
     public void setAlbum(Album album) {
         Album oldAlbum = this.album();
         if (oldAlbum != null) oldAlbum.remove(this, new Admin(false));
@@ -113,26 +158,50 @@ public class Music implements Listenable {
         } else this.setAlbumId(-1);
     }
 
+    /**
+     * @return the genre of the music.
+     */
     public Genre getGenre() {
         return genre;
     }
 
+    /**
+     * Sets the genre of the music.
+     *
+     * @param genre the genre of the music to set.
+     */
     public void setGenre(@NotNull Genre genre) {
         this.genre = genre;
     }
 
+    /**
+     * @return the duration of the music in seconds.
+     */
     public int getTime() {
         return time;
     }
 
+    /**
+     * Sets the duration of the music in seconds.
+     *
+     * @param time the duration of the music to set.
+     */
     public void setTime(int time) {
         this.time = time;
     }
 
+    /**
+     * @return the number of listeners of the music.
+     */
     public int getListeners() {
         return listeners;
     }
 
+    /**
+     * Sets the number of listeners of the music.
+     *
+     * @param listeners the number of listeners to set.
+     */
     public void setListeners(int listeners) {
         this.listeners = listeners;
     }
@@ -152,16 +221,33 @@ public class Music implements Listenable {
         return LocalDate.of(1, 1, 1);
     }
 
+    /**
+     * Sets the release date of the music.
+     *
+     * @param releaseDate the release date of the music to set.
+     */
     public void setReleaseDate(@NotNull LocalDate releaseDate) {
         this.getReleaseDateMap().put("day", releaseDate.getDayOfMonth());
         this.getReleaseDateMap().put("month", releaseDate.getMonthValue());
         this.getReleaseDateMap().put("year", releaseDate.getYear());
     }
 
+    /**
+     * @return the list of all Music objects.
+     */
     public static List<Music> getList() {
         return list;
     }
 
+    /**
+     * Compare this {@link Music} object with another object for equality.
+     * Two {@link Music} objects are considered equal if they have the same attributes:
+     * title, artists, album, genre, time, listeners, and release date.
+     *
+     * @param o the object to compare with this Music object.
+     * @return {@code true} if the objects are equal; {@code false} otherwise.
+     * @see Object#equals(Object)
+     */
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -170,6 +256,14 @@ public class Music implements Listenable {
         return getId() == music.getId() && getAlbumId() == music.getAlbumId() && getTime() == music.getTime() && getListeners() == music.getListeners() && Objects.equals(getTitle(), music.getTitle()) && Objects.equals(getArtistIds(), music.getArtistIds()) && getGenre() == music.getGenre() && Objects.equals(getReleaseDateMap(), music.getReleaseDateMap());
     }
 
+    /**
+     * The hash code is computed based on the attributes:
+     * title, artists, album, genre, time, listeners, and release date.
+     *
+     * @return a hash code value for this {@link Music} object.
+     * @see Object#hashCode()
+     * @see HashMap
+     */
     @Override
     public int hashCode() {
         return Objects.hash(getId(), getTitle(), getArtistIds(), getAlbumId(), getGenre(), getTime(), getListeners(), getReleaseDateMap());
@@ -177,16 +271,62 @@ public class Music implements Listenable {
 
     // format methods
 
+    /**
+     * Returns a string representation of the music.
+     * <p>
+     * Example of output:
+     * <pre>{@code
+     * Song Title by Artist A, Artist B
+     * }</pre>
+     * </p>
+     *
+     * @return a string containing the title of the music followed by the formatted list of artists.
+     */
     @Override
     public String toString() {
         return this.getTitle() + " by " + this.formatArtists();
     }
 
+    /**
+     * Returns a string representation of the music suitable for selection purposes.
+     * <p>
+     * Example of output:
+     * <pre>{@code
+     * Song Title by Artist A, Artist B - 19 jun. 2024 (Album: Album Title)
+     * }</pre>
+     * If there's no album associated:
+     * <pre>{@code
+     * Song Title by Artist A, Artist B - 19 jun. 2024 (No album)
+     * }</pre>
+     * </p>
+     *
+     * @return a string containing the title of the music, formatted list of artists,
+     * formatted release date, and the title of the album if available.
+     */
     @Override
     public String toSelect() {
         return this.getTitle() + " by " + this.formatArtists() + " - " + this.formatReleaseDate() + " (" + (this.album() != null ? "Album: " + this.album().getTitle() : "No album") + ")";
     }
 
+    /**
+     * Returns a detailed string representation of the music.
+     * <p>
+     * Example of output:
+     * <pre>{@code
+     * Title: Song Title
+     * Artists: Artist A, Artist B
+     * Album: Album Title
+     * Genre: POP
+     * Time: 3:20
+     * Listeners: 100
+     * Release Date: 19 jun. 2024
+     * }</pre>
+     * </p>
+     *
+     * @return a detailed string containing the title, artists, album, genre, time,
+     * listeners, and release date of the music.
+     */
+    @Override
     public String toStringFull() {
         StringBuilder output = new StringBuilder();
         output.append("Title: ").append(this.getTitle()).append("\n");
@@ -205,35 +345,116 @@ public class Music implements Listenable {
         return output.toString();
     }
 
+    /**
+     * Formats the release date of the music into a string representation.
+     * <p>
+     * Example of output:
+     * <pre>{@code
+     * 19 jun. 2024
+     * }</pre>
+     * If release date is null:
+     * <pre>{@code
+     * No release date
+     * }</pre>
+     * </p>
+     *
+     * @return a formatted string representation of the release date.
+     */
     private @NotNull String formatReleaseDate() {
         return this.releaseDate() != null ? this.releaseDate().format(DateTimeFormatter.ofPattern("dd MMM. yyyy", Locale.ENGLISH)).toLowerCase() : "No release date";
     }
 
+    /**
+     * Formats the list of artists associated with the music into a string representation.
+     * <p>
+     * Example of output:
+     * <pre>{@code
+     * Artist A, Artist B
+     * }</pre>
+     * </p>
+     *
+     * @return a formatted string representation of the artists.
+     */
     private String formatArtists() {
         StringJoiner output = new StringJoiner(", ");
         for (Artist artist : this.artists()) output.add(artist.toString());
         return output.toString();
     }
 
+    /**
+     * Formats the time duration of the music into a string representation.
+     * <p>
+     * Example of output:
+     * <pre>{@code
+     * 3:20
+     * }</pre>
+     * </p>
+     *
+     * @return a formatted string representation of the time duration.
+     * @see Music#formatTime(int)
+     */
     private String formatTime() {
-        return String.format("%d:%02d", this.getTime() / 60, this.getTime() % 60);
+        return Music.formatTime(this.getTime());
     }
 
     // utils methods
 
+    /**
+     * Increments the number of listeners for this music track.
+     */
     private void addListener() {
         this.listeners++;
     }
 
+    /**
+     * Simulates listening to the music by the specified {@link Account} and increments the listener count.
+     *
+     * @param executor the account listening to the music
+     * @param random   not used in this implementation
+     */
     @Override
     public void listen(Account executor, boolean random) {
-        System.out.println(executor + " listening : " + this);
         this.addListener();
+        System.out.print(executor + " listening : " + this + " (press 'Enter' to stop)");
+
+        Thread dotsThread = Music.getDotsThread();
+
+        dotsThread.start();
+        long start = System.currentTimeMillis();
+        boolean userOut = false;
+
+        try {
+            long endTime = start + this.getTime() * 1000L;
+            while (System.currentTimeMillis() < endTime)
+                if (System.in.available() > 0) {
+                    Scanner scanner = new Scanner(System.in);
+                    scanner.nextLine();
+                    userOut = true;
+                    break;
+                }
+        } catch (IOException e) {
+            System.err.println("Error reading input: " + e.getMessage());
+        } finally {
+            dotsThread.interrupt();
+            if (!userOut) System.out.println();
+            int listeningTime = (int) ((System.currentTimeMillis() - start) / 1000);
+            System.out.println(executor + " to listen to " + this + " during " + Music.formatTime(listeningTime) + "/" + this.formatTime());
+        }
     }
 
+    /**
+     * Allows an {@link Admin} account to modify various attributes of the music track.
+     * <p>
+     * The admin can modify the title, artists, album, genre, time, and release date.
+     * </p>
+     *
+     * @param executor the account attempting to modify the music track
+     */
     public void modify(@NotNull Account executor) {
-        if (!executor.hasAdminRight()) {
-            System.out.println(executor + " has no admin right");
+        try {
+            executor.hasAdminRight();
+        } catch (AccountRightException e) {
+            System.out.println(e.getMessage());
             return;
         }
 
@@ -247,7 +468,7 @@ public class Music implements Listenable {
                 case 1 -> this.modifyArtistList(executor);
                 case 2 -> this.modifyAlbum();
                 case 3 -> {
-                    System.out.println("Current genre : " + this.getGenre());
+                    System.out.println("Current genre : " + this.getGenre() + '\n');
                     this.setGenre(Music.selectGenre());
                 }
                 case 4 -> {
@@ -262,14 +483,16 @@ public class Music implements Listenable {
                             if (newTime < 1) throw new InputMismatchException();
                         } catch (InputMismatchException _) {
                             System.out.println("Invalid time");
-                            newTime = -1;
+                            newTime = 0;
                         }
-                    } while (newTime == -1);
+                        System.out.println();
+                    } while (newTime == 0);
                     this.setTime(newTime);
                 }
                 case 5 -> {
                     System.out.println("Current release date : " + this.formatReleaseDate());
                     this.setReleaseDate(Music.createDate());
+                    System.out.println();
                 }
                 case 6 -> {
                     return;
@@ -278,14 +501,30 @@ public class Music implements Listenable {
         }
     }
 
+    /**
+     * Allows the modification of the {@link Album} associated with this music track.
+     * <p>
+     * The user can select a new album or set no album for the music track.
+     * </p>
+     */
     private void modifyAlbum() {
-        Action action = new Action("Current album : " + this.album(), List.of("Select a new Album", "No Album"));
+        Action action = new Action("Current album : " + this.album(),
+                List.of("Select a new Album", "No Album"));
         switch (action.select()) {
             case 0 -> this.setAlbum(Album.select());
             case 1 -> this.setAlbum(null);
         }
+        System.out.println();
     }
 
+    /**
+     * Allows the modification of the artist list associated with this music track.
+     * <p>
+     * The executor can add a new {@link Artist}, remove an existing artist, or exit the modification menu.
+     * </p>
+     *
+     * @param executor the {@link Account} modifying the artist list
+     */
     private void modifyArtistList(Account executor) {
         Action action = new Action(List.of("Add", "Remove", "Exit"));
         while (true) {
@@ -294,12 +533,17 @@ public class Music implements Listenable {
             switch (index) {
                 case 0 -> {
                     Artist newArtist = Artist.select(executor);
-                    if (newArtist != null) this.artistIds.add(newArtist.getId());
-                    else System.out.println("No artist selected");
+                    if (newArtist != null)
+                        if (!this.artists().contains(newArtist)) this.artistIds.add(newArtist.getId());
+                        else System.out.println(newArtist + " is already in " + this + " artists list\n");
+                    else System.out.println("No artist selected\n");
                 }
                 case 1 -> {
-                    int artistIndex = this.getArtistIds().indexOf(this.selectArtist().getId());
-                    this.artistIds.remove(artistIndex);
+                    if (this.artists().size() > 1) {
+                        int artistIndex = this.getArtistIds().indexOf(this.selectArtist().getId());
+                        this.artistIds.remove(artistIndex);
+                    }
+                    else System.out.println(this + " artists list must contains at least one artist\n");
                 }
                 case 2 -> {
                     return;
@@ -308,6 +552,14 @@ public class Music implements Listenable {
         }
     }
 
+    /**
+     * Prompts the user to select an {@link Artist} from the list of artists associated with this music track.
+     * <p>
+     * The user is presented with a list of artists to choose from.
+     * </p>
+     *
+     * @return the selected artist
+     */
     private Artist selectArtist() {
         Action action = new Action("Select artist");
         for (Artist artist : this.artists()) action.add(artist.toSelect());
@@ -316,6 +568,11 @@ public class Music implements Listenable {
 
     // static methods
 
+    /**
+     * Prompts the user to select a genre from the list of available genres.
+     *
+     * @return the selected {@link Genre}
+     */
     private static Genre selectGenre() {
         Map<String, Genre> genres = new HashMap<>();
         StringJoiner genreJoiner = new StringJoiner(", ");
@@ -333,16 +590,32 @@ public class Music implements Listenable {
 
             output = genres.get(genre);
             if (output == null) System.out.println("Genre not found, select another one");
+            System.out.println();
         } while (output == null);
 
         return output;
     }
 
+    /**
+     * Creates a new instance of {@link Music}.
+     * <p>
+     * This method checks if the executor has the right to create music. It prompts the user to enter
+     * the details of the new music such as title, artists, album, genre, time in seconds, and release date.
+     * </p>
+     *
+     * @param artists  the list of {@link Artist} objects associated with the music, can be null
+     * @param album    the {@link Album} to which the music belongs, can be null
+     * @param executor the {@link Account} that is creating the music, must not be null
+     * @return a new instance of {@link Music}, or null if the executor does not have the right to create music
+     */
     public static @Nullable Music create(List<Artist> artists, Album album, @NotNull Account executor) {
-        if (!executor.hasMusicRight()) {
-            System.out.println(executor + " can't create music");
+        try {
+            executor.hasMusicRight();
+        } catch (AccountRightException e) {
+            System.out.println(e.getMessage());
             return null;
         }
+
         if (artists == null) artists = new ArrayList<>();
 
         Scanner scanner;
@@ -355,12 +628,11 @@ public class Music implements Listenable {
             title = scanner.nextLine();
         } while (title == null || title.isEmpty());
 
-        System.out.print("Artists : ");
+        System.out.print("\nArtists : ");
         StringJoiner artistsJoiner = new StringJoiner(", ");
         if (!artists.isEmpty()) for (Artist artist : artists) artistsJoiner.add(artist.getName());
         else artistsJoiner.add("No artists");
         System.out.println(artistsJoiner);
-
         List<Artist> newArtists = Artist.createList(artists, executor);
         newArtists.addAll(artists);
 
@@ -369,7 +641,7 @@ public class Music implements Listenable {
             if (action.select() == 0) album = Album.select();
         }
 
-        Genre genre = selectGenre();
+        Genre genre = Music.selectGenre();
 
         int time;
         do {
@@ -378,18 +650,30 @@ public class Music implements Listenable {
 
             try {
                 time = scanner.nextInt();
+                if (time < 1) throw new InputMismatchException();
             } catch (InputMismatchException _) {
                 System.out.println("Invalid time");
-                time = 0;
+                time = -1;
             }
-        } while (time <= 0);
+            System.out.println();
+        } while (time == -1);
 
         LocalDate date = Music.createDate();
 
-        System.out.println("New music created : " + title);
+        System.out.println("\nNew music created : " + title);
         return new Music(title, newArtists, album, genre, time, date);
     }
 
+    /**
+     * Selects a {@link Music} instance from the list of created music.
+     * <p>
+     * If the list of music is empty, this method will either prompt the executor to create new music
+     * (if the executor is not null) or return null.
+     * </p>
+     *
+     * @param executor the {@link Account} used to create new music if no music exists, can be null
+     * @return the selected {@link Music} instance, or null if the list is empty and no new music is created
+     */
     public static @Nullable Music select(Account executor) {
         if (getList().isEmpty()) {
             System.out.println("No music created");
@@ -404,6 +688,18 @@ public class Music implements Listenable {
         return getList().get(index);
     }
 
+    /**
+     * Creates a list of {@link Music} instances by allowing the user to select existing music, or create new music.
+     * <p>
+     * The method displays options to the user for selecting existing music, creating new music, or finishing the selection. It handles duplicates
+     * based on the provided flag and ensures excluded music is not added to the list.
+     * </p>
+     *
+     * @param excludes   the list of {@link Music} instances to exclude from selection, can be null
+     * @param duplicates a boolean flag indicating whether duplicates are allowed in the created list
+     * @param executor   the {@link Account} used for creating new music
+     * @return a list of selected or created {@link Music} instances
+     */
     public static List<Music> createList(List<Music> excludes, boolean duplicates, Account executor) {
         if (excludes == null) excludes = new ArrayList<>();
 
@@ -424,7 +720,7 @@ public class Music implements Listenable {
             }
             if (newMusic != null)
                 if (excludes.contains(newMusic) || musicList.contains(newMusic))
-                    if (duplicates)
+                    if (duplicates) {
                         do {
                             Scanner scanner = new Scanner(System.in);
                             System.out.println(newMusic.getTitle() + " is already in this playlist");
@@ -433,14 +729,25 @@ public class Music implements Listenable {
                             if (List.of("yes", "y").contains(input)) {
                                 musicList.add(newMusic);
                                 break;
-                            } else if (!List.of("no", "n", "").contains(input)) break;
-                            else System.out.println("Invalid input");
+                            } else if (List.of("no", "n", "").contains(input)) break;
+                            else System.out.println("Invalid input\n");
                         } while (true);
-                    else System.out.println(newMusic + " can't be added at this music list");
+                        System.out.println();
+                    } else System.out.println(newMusic + " can't be added at this music list");
                 else musicList.add(newMusic);
+            else System.out.println();
         }
     }
 
+    /**
+     * Creates a {@link LocalDate} object based on user input for year, month, and day.
+     * <p>
+     * The method prompts the user to input the year, month (as a number), and day to create a valid {@link LocalDate}.
+     * It handles input validation to ensure the entered date is valid.
+     * </p>
+     *
+     * @return a {@link LocalDate} object representing the date input by the user
+     */
     public static @NotNull LocalDate createDate() {
         Scanner scanner;
 
@@ -451,7 +758,7 @@ public class Music implements Listenable {
             try {
                 year = scanner.nextInt();
             } catch (InputMismatchException _) {
-                System.out.println("Invalid year input");
+                System.out.println("Invalid year input\n");
                 year = 0;
             }
         } while (year == 0);
@@ -464,7 +771,7 @@ public class Music implements Listenable {
 
                 if (month < 1 || month > 12) throw new InputMismatchException();
             } catch (InputMismatchException _) {
-                System.out.println("Invalid month input");
+                System.out.println("Invalid month input\n");
                 month = 0;
             }
         } while (month == 0);
@@ -477,13 +784,19 @@ public class Music implements Listenable {
 
                 if (day < 1 || day > Month.of(month).length(Year.isLeap(year))) throw new InputMismatchException();
             } catch (InputMismatchException _) {
-                System.out.println("Invalid day input");
+                System.out.println("Invalid day input\n");
                 day = 0;
             }
         } while (day == 0);
         return LocalDate.of(year, month, day);
     }
 
+    /**
+     * Prompts the user to input a new title.
+     *
+     * @param currentTitle the current title to display as a reference
+     * @return a valid non-empty string representing the new title entered by the user
+     */
     public static String newTitle(String currentTitle) {
         String newTitle;
         do {
@@ -493,8 +806,9 @@ public class Music implements Listenable {
             Scanner input = new Scanner(System.in);
             newTitle = input.nextLine();
 
-            System.out.println();
+            if (newTitle == null || newTitle.isEmpty()) System.out.println("Incorrect title\n");
         } while (newTitle == null || newTitle.isEmpty());
+        System.out.println();
         return newTitle;
     }
 
@@ -508,4 +822,48 @@ public class Music implements Listenable {
         Data.save(new ArrayList<>(Music.getList()), "music.json");
     }
 
+    /**
+     * <p>
+     * Example of output:
+     * <pre>{@code
+     * 3:20
+     * }</pre>
+     * </p>
+     *
+     * @param seconds time in seconds that will be formated
+     * @return a formatted string representation of the time duration.
+     */
+    private static String formatTime(int seconds) {
+        return String.format("%d:%02d", seconds / 60, seconds % 60);
+    }
+
+    /**
+     * Returns a thread that prints ellipsis dots ("...") repeatedly until interrupted.
+     * <p>
+     * The thread runs in a loop printing dots to standard output every 500 milliseconds,
+     * totaling to three dots. After printing each set of dots, it erases them by printing
+     * backspace characters ("\b") and waits for another 500 milliseconds before printing
+     * the next set.
+     * <p>
+     * The thread can be interrupted externally to stop the continuous printing of dots.
+     * Upon interruption, the thread terminates gracefully.
+     *
+     * @return A new Thread instance that performs the dot printing operation.
+     */
+    private static @NotNull Thread getDotsThread() {
+        return new Thread(() -> {
+            while (!Thread.currentThread().isInterrupted()) {
+                try {
+                    for (int i = 0; i < 3; i++) {
+                        System.out.print(".");
+                        Thread.sleep(500);
+                    }
+                    for (int i = 0; i < 3; i++) System.out.print("\b");
+                    Thread.sleep(500);
+                } catch (InterruptedException e) {
+                    break;
+                }
+            }
+        });
+    }
 }

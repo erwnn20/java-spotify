@@ -21,7 +21,6 @@ public class Main {
         Account currentAccount = null;
 
         while (true) {
-            // clear screen
 
             while (currentAccount == null) {
                 action.setList(List.of("Connect", "Create a new account", "End program"));
@@ -34,13 +33,13 @@ public class Main {
                 int index = -1;
                 try {
                     index = input.nextInt() - 1;
-                    System.out.println();
 
                     if (index < 0 || index >= action.size()) throw new InputMismatchException();
                 } catch (InputMismatchException _) {
                     System.out.println("please enter a valid index, between 1 and " + action.size());
                     index = -1;
                 } finally {
+                    System.out.println();
                     switch (index) {
                         case 0 -> {
                             if (Account.getList().isEmpty()) System.out.println("No account to log in to");
@@ -52,13 +51,11 @@ public class Main {
                             System.exit(0);
                         }
                     }
-                    System.out.println();
                 }
             }
-            // clear screen
 
             action.setMessage("Select an action :");
-            if (currentAccount.getClass() == Admin.class) {
+            if (currentAccount instanceof Admin) {
                 action.setList(List.of("Create Element", "Modify Element", "Modify profile", "Log out"));
 
                 int index = action.select();
@@ -72,7 +69,7 @@ public class Main {
 
             //
 
-            if (currentAccount != null && currentAccount.getClass() == Artist.class) {
+            if (currentAccount instanceof Artist) {
                 action.setList(List.of("Create Single", "Create Album", "Modify Album", "Modify profile", "Log out"));
 
                 int index = action.select();
@@ -87,16 +84,17 @@ public class Main {
 
             //
 
-            if (currentAccount != null && currentAccount.getClass() == User.class) {
-                action.setList(List.of("Listen song", "Create a Playlist", "Modify a Playlist", "Modify profile", "Log out"));
-                // add search music
+            if (currentAccount instanceof User) {
+                action.setList(List.of("Search", "Listen song", "Create a Playlist", "Modify a Playlist", "Modify profile", "Log out"));
+
                 int index = action.select();
                 switch (index) {
-                    case 0 -> ((User) currentAccount).listen();
-                    case 1 -> ((User) currentAccount).createPlaylist();
-                    case 2 -> ((User) currentAccount).modifyPlaylist();
-                    case 3 -> currentAccount.modify();
-                    case 4 -> currentAccount = null;
+                    case 0 -> ((User) currentAccount).search();
+                    case 1 -> ((User) currentAccount).listen();
+                    case 2 -> ((User) currentAccount).createPlaylist();
+                    case 3 -> ((User) currentAccount).modifyPlaylist();
+                    case 4 -> currentAccount.modify();
+                    case 5 -> currentAccount = null;
                 }
             }
 
@@ -131,7 +129,6 @@ public class Main {
         User user1 = new User("user", null, null);
         User user2 = new User("user2", null, null);
         Admin admin = new Admin("admin", null, null);
-        Admin admin2 = new Admin("admin2", null, null);
 
         Artist billie_eilish = new Artist("Billie Eilish", null, null, null, "young artist");
         Artist artist1 = new Artist("Jsp 1", null, null, null, "artiste de teste n°1");
