@@ -8,6 +8,7 @@ import com.spotify.util.Action;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.io.IOException;
 import java.time.LocalDate;
 import java.time.Month;
 import java.time.Year;
@@ -342,9 +343,10 @@ public class Music implements Listenable {
      * </p>
      *
      * @return a formatted string representation of the time duration.
+     * @see Music#formatTime(int)
      */
     private String formatTime() {
-        return String.format("%d:%02d", this.getTime() / 60, this.getTime() % 60);
+        return Music.formatTime(this.getTime());
     }
 
     // utils methods
@@ -364,8 +366,32 @@ public class Music implements Listenable {
      */
     @Override
     public void listen(Account executor, boolean random) {
-        System.out.println(executor + " listening : " + this);
         this.addListener();
+        System.out.print(executor + " listening : " + this + " (press 'Enter' to stop)");
+
+        Thread dotsThread = Music.getDotsThread();
+
+        dotsThread.start();
+        long start = System.currentTimeMillis();
+        boolean userOut = false;
+
+        try {
+            long endTime = start + this.getTime() * 1000L;
+            while (System.currentTimeMillis() < endTime)
+                if (System.in.available() > 0) {
+                    Scanner scanner = new Scanner(System.in);
+                    scanner.nextLine();
+                    userOut = true;
+                    break;
+                }
+        } catch (IOException e) {
+            System.err.println("Error reading input: " + e.getMessage());
+        } finally {
+            dotsThread.interrupt();
+            if (!userOut) System.out.println();
+            int listeningTime = (int) ((System.currentTimeMillis() - start) / 1000);
+            System.out.println(executor + " to listen to " + this + " during " + Music.formatTime(listeningTime) + "/" + this.formatTime());
+        }
     }
 
     /**
@@ -490,7 +516,7 @@ public class Music implements Listenable {
         return this.getArtists().get(action.select());
     }
 
-    // static methods
+// static methods
 
     /**
      * Prompts the user to select a genre from the list of available genres.
@@ -736,4 +762,48 @@ public class Music implements Listenable {
         return newTitle;
     }
 
+    /**
+     * <p>
+     * Example of output:
+     * <pre>{@code
+     * 3:20
+     * }</pre>
+     * </p>
+     *
+     * @param seconds time in seconds that will be formated
+     * @return a formatted string representation of the time duration.
+     */
+    private static String formatTime(int seconds) {
+        return String.format("%d:%02d", seconds / 60, seconds % 60);
+    }
+
+    /**
+     * Returns a thread that prints ellipsis dots ("...") repeatedly until interrupted.
+     * <p>
+     * The thread runs in a loop printing dots to standard output every 500 milliseconds,
+     * totaling to three dots. After printing each set of dots, it erases them by printing
+     * backspace characters ("\b") and waits for another 500 milliseconds before printing
+     * the next set.
+     * <p>
+     * The thread can be interrupted externally to stop the continuous printing of dots.
+     * Upon interruption, the thread terminates gracefully.
+     *
+     * @return A new Thread instance that performs the dot printing operation.
+     */
+    private static @NotNull Thread getDotsThread() {
+        return new Thread(() -> {
+            while (!Thread.currentThread().isInterrupted()) {
+                try {
+                    for (int i = 0; i < 3; i++) {
+                        System.out.print(".");
+                        Thread.sleep(500);
+                    }
+                    for (int i = 0; i < 3; i++) System.out.print("\b");
+                    Thread.sleep(500);
+                } catch (InterruptedException e) {
+                    break;
+                }
+            }
+        });
+    }
 }
