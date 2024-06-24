@@ -516,7 +516,7 @@ public class Music implements Listenable {
         return this.getArtists().get(action.select());
     }
 
-// static methods
+    // static methods
 
     /**
      * Prompts the user to select a genre from the list of available genres.
