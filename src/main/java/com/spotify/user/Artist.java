@@ -321,8 +321,8 @@ public class Artist extends Account implements Listenable {
         try {
             executor.hasAccountRight(this);
 
-            if (!album.getOwner().equals(this))
-                throw new AccountRightException("Album (" + album.getTitle() + " by " + album.getOwner() + ") is not by this artist (" + this.getName() + ")");
+            if (!album.owner().equals(this))
+                throw new AccountRightException("Album (" + album.getTitle() + " by " + album.owner() + ") is not by this artist (" + this.getName() + ")");
         } catch (AccountRightException e) {
             System.out.println(e.getMessage());
             return;
