@@ -43,7 +43,7 @@ public class Playlist implements Listenable {
 
         if (discoverPlaylist != null)
             while (!Thread.currentThread().isInterrupted()) {
-                int playlistSize = Math.min(2, Music.getList().size());
+                int playlistSize = Math.min(10, Music.getList().size());
 
                 try {
                     List<Music> newPlaylist = new ArrayList<>();

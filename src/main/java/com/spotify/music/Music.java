@@ -29,7 +29,7 @@ public class Music implements Listenable {
     private int albumId;
     private Genre genre;
     private int time;
-    private int listeners;
+    private long listeners;
     private Map<String, Integer> releaseDateMap = new HashMap<>();
 
     private static final List<Music> list = new ArrayList<>();
@@ -70,7 +70,7 @@ public class Music implements Listenable {
         this.setGenre(genre);
         this.setTime(time);
         this.setReleaseDate(releaseDate);
-        this.setListeners(0);
+        this.setListeners(0L);
         this.setAlbum(album);
     }
 
@@ -185,7 +185,7 @@ public class Music implements Listenable {
         if (album != null) {
             this.setAlbumId(album.getId());
             album.add(this, false, new Admin(false));
-        } else this.setAlbumId(-1);
+        } else this.setAlbumId(0);
     }
 
     /**
@@ -223,7 +223,7 @@ public class Music implements Listenable {
     /**
      * @return the number of listeners of the music.
      */
-    public int getListeners() {
+    public long getListeners() {
         return listeners;
     }
 
@@ -232,7 +232,7 @@ public class Music implements Listenable {
      *
      * @param listeners the number of listeners to set.
      */
-    public void setListeners(int listeners) {
+    public void setListeners(long listeners) {
         this.listeners = listeners;
     }
 
@@ -363,7 +363,7 @@ public class Music implements Listenable {
      * Album: Album Title
      * Genre: POP
      * Time: 3:20
-     * Listeners: 100
+     * Listeners: 35 609 718
      * Release Date: 19 jun. 2024
      * }</pre>
      * </p>
@@ -384,7 +384,7 @@ public class Music implements Listenable {
         output.append(this.album() != null ? "Album: " + this.album().getTitle() : "No album").append("\n");
         output.append("Genre: ").append(this.getGenre() != null ? this.getGenre() : "No genre").append("\n");
         output.append("Time: ").append(this.formatTime()).append("\n");
-        output.append("Listeners: ").append(this.getListeners()).append("\n");
+        output.append("Listeners: ").append(this.formatListeners()).append("\n");
         output.append("Release Date: ").append(this.formatReleaseDate()).append("\n");
 
         return output.toString();
@@ -440,6 +440,31 @@ public class Music implements Listenable {
      */
     private String formatTime() {
         return Music.formatTime(this.getTime());
+    }
+
+    /**
+     * Formats the number of listeners associated with the music into a string representation.
+     * <p>
+     * Example of output:
+     * <pre>{@code
+     * 35 609 718
+     * }</pre>
+     * </p>
+     *
+     * @return a formatted string representation of the number of listeners
+     */
+    private @NotNull String formatListeners() {
+        String numberStr = String.valueOf(this.getListeners());
+        StringBuilder formattedNumber = new StringBuilder();
+
+        int length = numberStr.length();
+        for (int i = 0; i < length; i++) {
+            if (i > 0 && (length - i) % 3 == 0) {
+                formattedNumber.append(' ');
+            }
+            formattedNumber.append(numberStr.charAt(i));
+        }
+        return formattedNumber.toString();
     }
 
     // utils methods
