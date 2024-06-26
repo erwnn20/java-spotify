@@ -41,8 +41,8 @@
   "autorisation" : "PUBLIC",
   "ownerId" : 8,
   "collaboratorIds" : [ ],
-  "size" : 0,
-  "time" : 0
+  "size" : 1,
+  "time" : 204
 }, {
   "id" : 6,
   "title" : "Singles",
@@ -50,8 +50,8 @@
   "autorisation" : "PUBLIC",
   "ownerId" : 9,
   "collaboratorIds" : [ ],
-  "size" : 0,
-  "time" : 0
+  "size" : 1,
+  "time" : 198
 }, {
   "id" : 7,
   "title" : "Singles",
@@ -59,8 +59,8 @@
   "autorisation" : "PUBLIC",
   "ownerId" : 10,
   "collaboratorIds" : [ ],
-  "size" : 0,
-  "time" : 0
+  "size" : 1,
+  "time" : 243
 }, {
   "id" : 8,
   "title" : "Singles",
@@ -68,8 +68,8 @@
   "autorisation" : "PUBLIC",
   "ownerId" : 11,
   "collaboratorIds" : [ ],
-  "size" : 0,
-  "time" : 0
+  "size" : 1,
+  "time" : 247
 }, {
   "id" : 9,
   "title" : "Singles",
@@ -77,8 +77,8 @@
   "autorisation" : "PUBLIC",
   "ownerId" : 12,
   "collaboratorIds" : [ ],
-  "size" : 0,
-  "time" : 0
+  "size" : 1,
+  "time" : 233
 }, {
   "id" : 10,
   "title" : "Singles",
@@ -86,8 +86,8 @@
   "autorisation" : "PUBLIC",
   "ownerId" : 13,
   "collaboratorIds" : [ ],
-  "size" : 0,
-  "time" : 0
+  "size" : 1,
+  "time" : 204
 }, {
   "id" : 11,
   "title" : "Singles",
