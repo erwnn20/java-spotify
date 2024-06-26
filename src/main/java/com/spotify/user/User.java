@@ -263,14 +263,25 @@ public class User extends Account {
         }
     }
 
+    /**
+     * Saves the list of User objects to a JSON file.
+     * <p>
+     * This method retrieves the current list of User objects and saves them to a file named "user.json".
+     * It uses the Data.save method to perform the saving operation.
+     */
     public static void save() {
         Data.save(new ArrayList<>(User.getUserList()), "user.json");
     }
 
+    /**
+     * Loads the list of User objects from a JSON file.
+     * <p>
+     * This method loads User objects from a file named "user.json" and updates the User list.
+     * It uses the Data.loadUser method to perform the loading operation.
+     */
     public static void load() {
         String resourcePath = "user.json";
         Data.loadUser(resourcePath);
-        System.out.println(User.getUserList());
     }
 
     // listen methods

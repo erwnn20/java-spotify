@@ -491,6 +491,12 @@ public class Playlist implements Listenable {
         return null;
     }
 
+    /**
+     * Saves the list of Playlist objects, excluding those that are instances of Album, to a JSON file.
+     * This method retrieves the current list of Playlist objects, filters out those that are instances of Album,
+     * and saves the remaining playlists to a file named "playlist.json".
+     * It uses the Data.save method to perform the saving operation.
+     */
     public static void save() {
         List<Playlist> playlists = new ArrayList<>();
         for (Playlist playlist : Playlist.getList())
@@ -498,10 +504,15 @@ public class Playlist implements Listenable {
         Data.save(new ArrayList<>(playlists), "playlist.json");
     }
 
+    /**
+     * Loads the list of Playlist objects from a JSON file.
+     * <p>
+     * This method loads Playlist objects from a file named "playlist.json" and updates the Playlist list.
+     * It uses the Data.loadPlaylist method to perform the loading operation.
+     */
     public static void load() {
         String resourcePath = "playlist.json";
         Data.loadPlaylist(resourcePath);
-        System.out.println(Playlist.getList());
     }
 
 

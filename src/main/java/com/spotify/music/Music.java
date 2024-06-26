@@ -505,14 +505,24 @@ public class Music implements Listenable {
         return null;
     }
 
+    /**
+     * Saves the list of Music objects to a JSON file.
+     * This method retrieves the current list of Music objects and saves them to a file named "music.json".
+     * It uses the Data.save method to perform the saving operation.
+     */
     public static void save() {
         Data.save(new ArrayList<>(Music.getList()), "music.json");
     }
 
+    /**
+     * Loads the list of Music objects from a JSON file.
+     * <p>
+     * This method loads Music objects from a file named "music.json" and updates the Music list.
+     * It uses the Data.loadMusic method to perform the loading operation.
+     */
     public static void load() {
         String resourcePath = "music.json";
         Data.loadMusic(resourcePath);
-        System.out.println(Music.getList());
     }
 
 

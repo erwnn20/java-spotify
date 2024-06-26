@@ -336,14 +336,25 @@ public class Artist extends Account implements Listenable {
         }
     }
 
+    /**
+     * Saves the list of Artist objects to a JSON file.
+     * <p>
+     * This method retrieves the current list of Artist objects and saves them to a file named "artist.json".
+     * It uses the Data.save method to perform the saving operation.
+     */
     public static void save() {
         Data.save(new ArrayList<>(Artist.getArtistList()), "artist.json");
     }
 
+    /**
+     * Loads the list of Artist objects from a JSON file.
+     * <p>
+     * This method loads Artist objects from a file named "artist.json" and updates the Artist list.
+     * It uses the Data.loadArtist method to perform the loading operation.
+     */
     public static void load() {
         String resourcePath = "artist.json";
         Data.loadArtist(resourcePath);
-        System.out.println(Artist.getArtistList());
     }
 
 

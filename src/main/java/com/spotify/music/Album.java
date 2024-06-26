@@ -213,14 +213,24 @@ public class Album extends Playlist {
         return new Album(title, artist, collaborators, musicList, date);
     }
 
+    /**
+     * Saves the list of Album objects to a JSON file.
+     * <p>
+     * This method retrieves the current list of Album objects and saves them to a file named "album.json".
+     * It uses the Data.save method to perform the saving operation.
+     */
     public static void save() {
         Data.save(new ArrayList<>(Album.getAlbumList()), "album.json");
     }
 
+    /**
+     * Loads the list of Album objects from a JSON file.
+     * This method loads Album objects from a file named "album.json" and updates the Album list.
+     * It uses the Data.loadAlbum method to perform the loading operation.
+     */
     public static void load() {
         String resourcePath = "album.json";
         Data.loadAlbum(resourcePath);
-        System.out.println(Album.getAlbumList());
     }
 
 
