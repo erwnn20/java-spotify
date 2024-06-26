@@ -1,25 +1,137 @@
 [ {
-  "id" : 4,
-  "name" : "Billie Eilish",
-  "email" : "billie_eilish@spotify.com",
-  "password" : "12345",
-  "albumIds" : [ 8 ],
-  "singlesId" : 3,
-  "description" : "young artist"
+  "id" : 16,
+  "name" : "Tate McRae",
+  "email" : "tatemcrae.assistante@gmail.com",
+  "password" : "tatemcraenewartist0",
+  "albumIds" : [ 30 ],
+  "singlesId" : 13,
+  "description" : "Tate McRae est une chanteuse, compositrice et danseuse canadienne, née en 2003. Elle est devenue célèbre grâce à \"So You Think You Can Dance\" et son single à succès \"You Broke Me First\"."
 }, {
-  "id" : 5,
-  "name" : "Jsp 1",
-  "email" : "jsp_1@spotify.com",
-  "password" : "12345",
-  "albumIds" : [ 6, 7 ],
-  "singlesId" : 4,
-  "description" : "artiste de teste n°1"
+  "id" : 17,
+  "name" : "Gambi",
+  "email" : "gambi@gmail.fr",
+  "password" : "2018",
+  "albumIds" : [ 31 ],
+  "singlesId" : 14,
+  "description" : "Gambi est un rappeur français, né en 1998. Il est connu pour ses morceaux entraînants comme \"Hé oh\" et \"Popopop\". Gambi a rapidement gagné en popularité grâce à ses clips énergiques et son style unique."
 }, {
-  "id" : 6,
-  "name" : "Jsp 2",
-  "email" : "jsp_2@spotify.com",
-  "password" : "12345",
+  "id" : 18,
+  "name" : "Billie Eillish",
+  "email" : "billieeillish@gmail.com",
+  "password" : "newepdispo",
+  "albumIds" : [ 32 ],
+  "singlesId" : 15,
+  "description" : "Billie Eilish est une chanteuse et compositrice américaine, née en 2001. Elle est connue pour ses succès comme \"Bad Guy\" et \"Ocean Eyes\". Billie est célèbre pour son style unique et son approche innovante de la musique pop."
+}, {
+  "id" : 19,
+  "name" : "PLK",
+  "email" : "plk.torunee@gmail.fr",
+  "password" : "Ilpleutaparis",
+  "albumIds" : [ 33 ],
+  "singlesId" : 16,
+  "description" : "Billie Eilish est une chanteuse et compositrice américaine, née en 2001. Elle est connue pour ses succès comme \"Bad Guy\" et \"Ocean Eyes\". Billie est célèbre pour son style unique et son approche innovante de la musique pop."
+}, {
+  "id" : 20,
+  "name" : "Micheal Jackson",
+  "email" : "jacksonmichael@hotmail.com",
+  "password" : "Beat it",
   "albumIds" : [ ],
-  "singlesId" : 5,
-  "description" : ""
+  "singlesId" : 17,
+  "description" : "Michael Jackson, né en 1958 et décédé en 2009, était un chanteur, compositeur et danseur américain. Surnommé le \"Roi de la Pop\", il est célèbre pour des hits comme \"Thriller\", \"Billie Jean\" et \"Beat It\". Michael Jackson est reconnu pour ses performances scéniques impressionnantes et ses contributions révolutionnaires à la musique et à la danse."
+}, {
+  "id" : 21,
+  "name" : "The Weeknd",
+  "email" : "theWeeknd@gmail.com",
+  "password" : "best12",
+  "albumIds" : [ ],
+  "singlesId" : 18,
+  "description" : "Michael Jackson, né en 1958 et décédé en 2009, était un chanteur, compositeur et danseur américain. Surnommé le \"Roi de la Pop\", il est célèbre pour des hits comme \"Thriller\", \"Billie Jean\" et \"Beat It\". Michael Jackson est reconnu pour ses performances scéniques impressionnantes et ses contributions révolutionnaires à la musique et à la danse."
+}, {
+  "id" : 22,
+  "name" : "Bad Bunny",
+  "email" : "espana@gmail.com",
+  "password" : "lapin",
+  "albumIds" : [ ],
+  "singlesId" : 19,
+  "description" : "Bad Bunny, de son vrai nom Benito Antonio Martínez Ocasio, est un chanteur, rappeur et compositeur portoricain né en 1994. Il est célèbre pour ses hits comme \"Mía\", \"I Like It\" et \"Dakiti\". Connu pour son style unique et son influence sur la musique latine et reggaeton, Bad Bunny a acquis une renommée mondiale et de nombreux prix."
+}, {
+  "id" : 23,
+  "name" : "Eminem",
+  "email" : "newbegin",
+  "password" : "houdini",
+  "albumIds" : [ ],
+  "singlesId" : 20,
+  "description" : "Eminem, de son vrai nom Marshall Bruce Mathers III, est un rappeur, producteur et acteur américain né en 1972. Connu pour ses paroles percutantes et son flow exceptionnel, il est célèbre pour des albums comme \"The Slim Shady LP\", \"The Marshall Mathers LP\" et \"Recovery\". Eminem est considéré comme l'un des plus grands rappeurs de tous les temps et a remporté de nombreux Grammy Awards."
+}, {
+  "id" : 24,
+  "name" : "Patrick Sébastien",
+  "email" : "patrick.sebastien@hotmail.fr",
+  "password" : "mdp1234",
+  "albumIds" : [ ],
+  "singlesId" : 21,
+  "description" : "Patrick Sébastien, né Patrick Boutot en 1953, est un animateur de télévision, chanteur, imitateur et écrivain français. Il est célèbre pour avoir animé des émissions populaires comme \"Le Plus Grand Cabaret du Monde\" et \"Les Années Bonheur\". En tant que chanteur, il est connu pour des chansons festives comme \"Les Sardines\"."
+}, {
+  "id" : 25,
+  "name" : "Dj Snake",
+  "email" : "dj.snake@gmail.com",
+  "password" : "pardon my french",
+  "albumIds" : [ ],
+  "singlesId" : 22,
+  "description" : "DJ Snake, de son vrai nom William Sami Étienne Grigahcine, est un DJ et producteur français né en 1986. Il est célèbre pour ses succès internationaux tels que \"Turn Down for What\", \"Lean On\" avec Major Lazer et \"Taki Taki\" avec Selena Gomez, Ozuna et Cardi B. DJ Snake est reconnu pour son style de musique électronique influencé par le hip-hop, le trap et la musique pop."
+}, {
+  "id" : 26,
+  "name" : "SDM",
+  "email" : "sdm.gmail.com",
+  "password" : "SDMSDM",
+  "albumIds" : [ ],
+  "singlesId" : 23,
+  "description" : "SDM est un rappeur français de Clamart, signé sous le label 92i de Booba. Il s'est fait connaître avec des morceaux comme \"La Zone\" et \"Jack Fuego\". Son premier album, \"Ocho\" (2021), a reçu un bon accueil, consolidant sa place dans le rap français."
+}, {
+  "id" : 27,
+  "name" : "OBOY",
+  "email" : "oboy.oboy@hotmail.fr",
+  "password" : "yobo",
+  "albumIds" : [ ],
+  "singlesId" : 24,
+  "description" : "Oboy est un rappeur français d'origine malgache, connu pour son style mélodieux et ses paroles introspectives. Il s'est fait remarquer avec des titres comme \"Cobra\" et \"TDB\". Son premier album, \"Omega\" (2019), a solidifié sa place dans le rap français."
+}, {
+  "id" : 28,
+  "name" : "SCH",
+  "email" : "sch.gmail.fr",
+  "password" : "NAN",
+  "albumIds" : [ ],
+  "singlesId" : 25,
+  "description" : "SCH est un rappeur français de Marseille, connu pour son style sombre et ses paroles incisives. Il a gagné en popularité avec des albums comme \"A7\" et \"Deo Favente\". Son album \"JVLIVS\" a été un grand succès, confirmant sa place parmi les grands noms du rap français."
+}, {
+  "id" : 29,
+  "name" : "Niska",
+  "email" : "niska.rap@gmail.com",
+  "password" : "on sait jamais",
+  "albumIds" : [ ],
+  "singlesId" : 26,
+  "description" : "Niska est un rappeur français d'origine congolaise, célèbre pour ses flows énergiques et ses hits comme \"Réseaux\" et \"Matuidi Charo\". Il s'est imposé sur la scène du rap français avec des albums à succès tels que \"Commando\" et \"Mr Sal\"."
+}, {
+  "id" : 30,
+  "name" : "Heuss L'Enfoiré",
+  "email" : "heuss.gmail.com",
+  "password" : "enfoiré",
+  "albumIds" : [ ],
+  "singlesId" : 27,
+  "description" : "Heuss l'Enfoiré est un rappeur français originaire de Villeneuve-la-Garenne. Connu pour son style décalé et ses paroles humoristiques, il s'est fait remarquer avec des titres comme \"Khapta\" et \"Les Méchants\". Son album \"En esprit\" a rencontré un grand succès, le plaçant parmi les figures populaires du rap français."
+}, {
+  "id" : 31,
+  "name" : "Rim'K",
+  "email" : "rimrim@gmail.com",
+  "password" : "riri",
+  "albumIds" : [ ],
+  "singlesId" : 28,
+  "description" : "Rim'K est un rappeur français, membre du groupe légendaire 113. Originaire de Vitry-sur-Seine, il est connu pour ses textes authentiques et engagés. Il a sorti plusieurs albums solo à succès, comme \"Mutant\" et \"Fantôme\". Rim'K est une figure respectée du rap français, avec une carrière influente qui s'étend sur plusieurs décennies."
+}, {
+  "id" : 32,
+  "name" : "Hamza",
+  "email" : "hamza@gmail.com",
+  "password" : "hamzaaa1",
+  "albumIds" : [ ],
+  "singlesId" : 29,
+  "description" : "Hamza est un rappeur belge d'origine marocaine, connu pour son style trap mélodique et son utilisation autotune. Il s'est fait connaître avec des projets comme \"H-24\" et \"1994\". Son album \"Paradise\" a consolidé sa place sur la scène rap francophone."
 } ]

@@ -1,43 +1,57 @@
 [ {
-  "id" : 6,
-  "title" : "JSP",
-  "playlistIds" : [ 3, 4, 5 ],
+  "id" : 30,
+  "title" : "Think Later",
+  "playlistIds" : [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 ],
   "autorisation" : "PUBLIC",
-  "ownerId" : 5,
-  "collaboratorIds" : [ 6 ],
-  "size" : 3,
-  "time" : 705,
+  "ownerId" : 16,
+  "collaboratorIds" : [ ],
+  "size" : 14,
+  "time" : 2276,
   "releaseDateMap" : {
-    "month" : 4,
-    "year" : 2020,
-    "day" : 14
+    "month" : 12,
+    "year" : 2023,
+    "day" : 8
   }
 }, {
-  "id" : 7,
-  "title" : "First",
-  "playlistIds" : [ 6, 7 ],
+  "id" : 31,
+  "title" : "LA VIE EST BELLE",
+  "playlistIds" : [ 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29 ],
   "autorisation" : "PUBLIC",
-  "ownerId" : 5,
+  "ownerId" : 17,
   "collaboratorIds" : [ ],
-  "size" : 2,
-  "time" : 470,
+  "size" : 15,
+  "time" : 2538,
   "releaseDateMap" : {
     "month" : 7,
-    "year" : 2012,
-    "day" : 14
+    "year" : 2020,
+    "day" : 10
   }
 }, {
-  "id" : 8,
+  "id" : 32,
   "title" : "HIT ME HARD AND SOFT",
-  "playlistIds" : [ 1 ],
+  "playlistIds" : [ 30, 31, 32, 33, 34, 35, 36, 37, 38, 39 ],
   "autorisation" : "PUBLIC",
-  "ownerId" : 4,
+  "ownerId" : 18,
   "collaboratorIds" : [ ],
-  "size" : 1,
-  "time" : 303,
+  "size" : 10,
+  "time" : 2822,
   "releaseDateMap" : {
-    "month" : 4,
-    "year" : 2020,
-    "day" : 14
+    "month" : 5,
+    "year" : 2024,
+    "day" : 17
+  }
+}, {
+  "id" : 33,
+  "title" : "Enna Boost",
+  "playlistIds" : [ 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68 ],
+  "autorisation" : "PUBLIC",
+  "ownerId" : 19,
+  "collaboratorIds" : [ ],
+  "size" : 29,
+  "time" : 5503,
+  "releaseDateMap" : {
+    "month" : 11,
+    "year" : 2021,
+    "day" : 12
   }
 } ]

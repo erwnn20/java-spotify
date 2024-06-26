@@ -206,4 +206,14 @@ public class Admin extends Account {
         Data.save(new ArrayList<>(Admin.getAdminList()), "admin.json");
     }
 
+    /**
+     * Loads the list of Admin objects from a JSON file.
+     * <p>
+     * This method loads Admin objects from a file named "admin.json" and updates the Admin list.
+     * It uses the Data.loadAdmin method to perform the loading operation.
+     */
+    public static void load() {
+        String resourcePath = "admin.json";
+        Data.loadAdmin(resourcePath);
+    }
 }

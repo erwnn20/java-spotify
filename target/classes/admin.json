@@ -1,6 +1,16 @@
 [ {
+  "id" : 1,
+  "name" : "Corentin",
+  "email" : "corentin.reyleroux@ynov.com",
+  "password" : "admin.corentin"
+}, {
+  "id" : 2,
+  "name" : "Erwann",
+  "email" : "erwann.varlet@ynov.com",
+  "password" : "admin.erwann"
+}, {
   "id" : 3,
-  "name" : "admin",
-  "email" : "admin@spotify.com",
-  "password" : "12345"
+  "name" : "Daniel",
+  "email" : "danielCreatorofspotify@ynov.com",
+  "password" : "admin.daniel"
 } ]

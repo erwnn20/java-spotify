@@ -4,6 +4,7 @@ import com.spotify.data.Data;
 import com.spotify.user.Account;
 import com.spotify.user.AccountRightException;
 import com.spotify.user.Artist;
+import com.spotify.user.User;
 import com.spotify.util.Action;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -381,5 +382,17 @@ public class Album extends Playlist {
     public static void save() {
         Data.save(new ArrayList<>(Album.getAlbumList()), "album.json");
     }
+
+    /**
+     * Loads the list of Album objects from a JSON file.
+     * This method loads Album objects from a file named "album.json" and updates the Album list.
+     * It uses the Data.loadAlbum method to perform the loading operation.
+     */
+    public static void load() {
+        String resourcePath = "album.json";
+        Data.loadAlbum(resourcePath);
+    }
+
+
 
 }

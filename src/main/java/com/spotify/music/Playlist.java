@@ -869,4 +869,15 @@ public class Playlist implements Listenable {
         Data.save(new ArrayList<>(playlists), "playlist.json");
     }
 
+    /**
+     * Loads the list of Playlist objects from a JSON file.
+     * <p>
+     * This method loads Playlist objects from a file named "playlist.json" and updates the Playlist list.
+     * It uses the Data.loadPlaylist method to perform the loading operation.
+     */
+    public static void load() {
+        String resourcePath = "playlist.json";
+        Data.loadPlaylist(resourcePath);
+    }
+
 }
