@@ -17,7 +17,7 @@ Instructions to install the project locally :
 
 ### Prerequisites
 
-- Java 22
+- JDK 22
 - Maven 4.0
 
 ### Steps
