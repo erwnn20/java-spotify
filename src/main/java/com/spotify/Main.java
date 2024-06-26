@@ -15,6 +15,7 @@ import java.util.*;
 public class Main {
     public static void main(String[] args) {
         Main.loadData();
+        Playlist.startDiscoverPlaylist();
 
         Scanner input;
         Action action = new Action();
@@ -47,6 +48,7 @@ public class Main {
                         }
                         case 1 -> currentAccount = Account.create();
                         case 2 -> {
+                            Playlist.stopDiscoverPlaylist();
                             Main.saveData();
                             System.exit(0);
                         }
@@ -101,20 +103,8 @@ public class Main {
         }
     }
 
-    public static void main2(String[] args) {
-        createData();
-
-        User.save();
-        Admin.save();
-        Artist.save();
-        Playlist.save();
-        Album.save();
-        Music.save();
-    }
-
     private static void loadData() {
         createData();
-
         System.out.println();
     }
 
@@ -151,6 +141,10 @@ public class Main {
         Album album1 = new Album("HIT ME HARD AND SOFT", billie_eilish, null, List.of(music1), LocalDate.of(2020, 4, 14));
 
         Playlist playlist = new Playlist("playTest", user1, List.of(user2), List.of(music1, music2, music3));
+
+
+        Playlist discoverPlaylist = new Playlist("discover", user1,null, null );
+        discoverPlaylist.setId(-1);
     }
 
 }

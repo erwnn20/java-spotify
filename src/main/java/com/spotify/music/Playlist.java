@@ -30,6 +30,37 @@ public class Playlist implements Listenable {
     private static final List<Playlist> publicList = new ArrayList<>();
 
     /**
+     * A thread that continuously updates "Discover of the week" playlist with random music.
+     * <p>
+     * The thread get the {@code "Discover of the week"} playlist (identified by ID -1) and, if found,
+     * periodically updates it with a specified number of random music tracks from the
+     * available music list.
+     * </p>
+     */
+    private static final Thread discoverPlaylist = new Thread(() -> {
+        Playlist discoverPlaylist = Playlist.getById(-1);
+
+        if (discoverPlaylist != null)
+            while (!Thread.currentThread().isInterrupted()) {
+                int playlistSize = Math.min(2, Music.getList().size());
+
+                try {
+                    List<Music> newPlaylist = new ArrayList<>();
+                    for (int i = 0; i < playlistSize; i++) {
+                        int musicIndex = ThreadLocalRandom.current().nextInt(Music.getList().size());
+                        Music music = Music.getList().get(musicIndex);
+                        if (!newPlaylist.contains(music)) newPlaylist.add(music);
+                        else i--;
+                    }
+                    discoverPlaylist.setPlaylist(newPlaylist);
+                    Thread.sleep(1000 * 60 * 2);
+                } catch (InterruptedException e) {
+                    break;
+                }
+            }
+    });
+
+    /**
      * Enum representing the authorization level of the playlist.
      */
     public enum Autorisation {
@@ -786,6 +817,32 @@ public class Playlist implements Listenable {
                 return null;
             else System.out.println("Invalid input.\n");
         } while (true);
+    }
+
+    /**
+     * Starts the Discover playlist thread.
+     * <p>
+     * This method initiates the {@code discoverPlaylist} thread, which will start
+     * updating the "Discover of the week" playlist with random music tracks.
+     * </p>
+     *
+     * @see Playlist#discoverPlaylist
+     */
+    public static void startDiscoverPlaylist() {
+        Playlist.discoverPlaylist.start();
+    }
+
+    /**
+     * Stops the Discover playlist thread.
+     * <p>
+     * This method interrupts the {@code discoverPlaylist} thread, causing it to
+     * stop updating the "Discover" playlist.
+     * </p>
+     *
+     * @see Playlist#discoverPlaylist
+     */
+    public static void stopDiscoverPlaylist() {
+        Playlist.discoverPlaylist.interrupt();
     }
 
     /**
