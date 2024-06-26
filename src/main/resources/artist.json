@@ -5,7 +5,7 @@
   "password" : "tatemcraenewartist0",
   "albumIds" : [ 18 ],
   "singlesId" : 1,
-  "description" : "Tate McRae est une chanteuse, compositrice et danseuse canadienne, née en 2003. Elle est devenue célèbre grâce à \"So You Think You Can Dance\" et son single à succès \"You Broke Me First\"."
+  "description" : "Tate McRae est une chanteuse, compositrice et danseuse canadienne, née en 2003. \nElle est devenue célèbre grâce à \"So You Think You Can Dance\" et son single à succès \"You Broke Me First\"."
 }, {
   "id" : 5,
   "name" : "Gambi",
@@ -13,7 +13,7 @@
   "password" : "2018",
   "albumIds" : [ 19 ],
   "singlesId" : 2,
-  "description" : "Gambi est un rappeur français, né en 1998. Il est connu pour ses morceaux entraînants comme \"Hé oh\" et \"Popopop\". Gambi a rapidement gagné en popularité grâce à ses clips énergiques et son style unique."
+  "description" : "Gambi est un rappeur français, né en 1998. \nIl est connu pour ses morceaux entraînants comme \"Hé oh\" et \"Popopop\". \nGambi a rapidement gagné en popularité grâce à ses clips énergiques et son style unique."
 }, {
   "id" : 6,
   "name" : "Billie Eillish",
@@ -21,7 +21,7 @@
   "password" : "newepdispo",
   "albumIds" : [ 20 ],
   "singlesId" : 3,
-  "description" : "Billie Eilish est une chanteuse et compositrice américaine, née en 2001. Elle est connue pour ses succès comme \"Bad Guy\" et \"Ocean Eyes\". Billie est célèbre pour son style unique et son approche innovante de la musique pop."
+  "description" : "Billie Eilish est une chanteuse et compositrice américaine, née en 2001. \nElle est connue pour ses succès comme \"Bad Guy\" et \"Ocean Eyes\". \nBillie est célèbre pour son style unique et son approche innovante de la musique pop."
 }, {
   "id" : 7,
   "name" : "PLK",
@@ -29,7 +29,7 @@
   "password" : "Ilpleutaparis",
   "albumIds" : [ 21 ],
   "singlesId" : 4,
-  "description" : "Billie Eilish est une chanteuse et compositrice américaine, née en 2001. Elle est connue pour ses succès comme \"Bad Guy\" et \"Ocean Eyes\". Billie est célèbre pour son style unique et son approche innovante de la musique pop."
+  "description" : "PLK est un rappeur français de Clamart, reconnu pour ses paroles incisives et son style musical distinctif. \nIl a su captiver le public avec des projets comme \"Polak\" et \"Enna\", émergeant comme une figure prometteuse dans le paysage du rap français."
 }, {
   "id" : 8,
   "name" : "Micheal Jackson",
@@ -37,7 +37,7 @@
   "password" : "Beat it",
   "albumIds" : [ ],
   "singlesId" : 5,
-  "description" : "Michael Jackson, né en 1958 et décédé en 2009, était un chanteur, compositeur et danseur américain. Surnommé le \"Roi de la Pop\", il est célèbre pour des hits comme \"Thriller\", \"Billie Jean\" et \"Beat It\". Michael Jackson est reconnu pour ses performances scéniques impressionnantes et ses contributions révolutionnaires à la musique et à la danse."
+  "description" : "Michael Jackson, né en 1958 et décédé en 2009, était un chanteur, compositeur et danseur américain. \nSurnommé le \"Roi de la Pop\", il est célèbre pour des hits comme \"Thriller\", \"Billie Jean\" et \"Beat It\". \nMichael Jackson est reconnu pour ses performances scéniques impressionnantes et ses contributions révolutionnaires à la musique et à la danse."
 }, {
   "id" : 9,
   "name" : "The Weeknd",
@@ -45,7 +45,7 @@
   "password" : "best12",
   "albumIds" : [ ],
   "singlesId" : 6,
-  "description" : "Michael Jackson, né en 1958 et décédé en 2009, était un chanteur, compositeur et danseur américain. Surnommé le \"Roi de la Pop\", il est célèbre pour des hits comme \"Thriller\", \"Billie Jean\" et \"Beat It\". Michael Jackson est reconnu pour ses performances scéniques impressionnantes et ses contributions révolutionnaires à la musique et à la danse."
+  "description" : "The Weeknd, de son vrai nom Abel Tesfaye, est un chanteur, compositeur et producteur canadien d'origine éthiopienne, connu pour son style distinctif mêlant R&B, pop et électronique. \nIl a acquis une renommée mondiale avec des hits comme \"Blinding Lights\" et \"Can't Feel My Face\", et est souvent reconnu pour ses paroles introspectives et sa voix envoûtante."
 }, {
   "id" : 10,
   "name" : "Bad Bunny",
@@ -53,7 +53,7 @@
   "password" : "lapin",
   "albumIds" : [ ],
   "singlesId" : 7,
-  "description" : "Bad Bunny, de son vrai nom Benito Antonio Martínez Ocasio, est un chanteur, rappeur et compositeur portoricain né en 1994. Il est célèbre pour ses hits comme \"Mía\", \"I Like It\" et \"Dakiti\". Connu pour son style unique et son influence sur la musique latine et reggaeton, Bad Bunny a acquis une renommée mondiale et de nombreux prix."
+  "description" : "Bad Bunny, de son vrai nom Benito Antonio Martínez Ocasio, est un chanteur, rappeur et compositeur portoricain né en 1994. \nIl est célèbre pour ses hits comme \"Mía\", \"I Like It\" et \"Dakiti\". \nConnu pour son style unique et son influence sur la musique latine et reggaeton, Bad Bunny a acquis une renommée mondiale et de nombreux prix."
 }, {
   "id" : 11,
   "name" : "Eminem",
@@ -61,7 +61,7 @@
   "password" : "houdini",
   "albumIds" : [ ],
   "singlesId" : 8,
-  "description" : "Eminem, de son vrai nom Marshall Bruce Mathers III, est un rappeur, producteur et acteur américain né en 1972. Connu pour ses paroles percutantes et son flow exceptionnel, il est célèbre pour des albums comme \"The Slim Shady LP\", \"The Marshall Mathers LP\" et \"Recovery\". Eminem est considéré comme l'un des plus grands rappeurs de tous les temps et a remporté de nombreux Grammy Awards."
+  "description" : "Eminem, de son vrai nom Marshall Bruce Mathers III, est un rappeur, producteur et acteur américain né en 1972. \nConnu pour ses paroles percutantes et son flow exceptionnel, il est célèbre pour des albums comme \"The Slim Shady LP\", \"The Marshall Mathers LP\" et \"Recovery\". \nEminem est considéré comme l'un des plus grands rappeurs de tous les temps et a remporté de nombreux Grammy Awards."
 }, {
   "id" : 12,
   "name" : "Patrick Sébastien",
@@ -69,7 +69,7 @@
   "password" : "mdp1234",
   "albumIds" : [ ],
   "singlesId" : 9,
-  "description" : "Patrick Sébastien, né Patrick Boutot en 1953, est un animateur de télévision, chanteur, imitateur et écrivain français. Il est célèbre pour avoir animé des émissions populaires comme \"Le Plus Grand Cabaret du Monde\" et \"Les Années Bonheur\". En tant que chanteur, il est connu pour des chansons festives comme \"Les Sardines\"."
+  "description" : "Patrick Sébastien, né Patrick Boutot en 1953, est un animateur de télévision, chanteur, imitateur et écrivain français. \nIl est célèbre pour avoir animé des émissions populaires comme \"Le Plus Grand Cabaret du Monde\" et \"Les Années Bonheur\". \nEn tant que chanteur, il est connu pour des chansons festives comme \"Les Sardines\"."
 }, {
   "id" : 13,
   "name" : "Dj Snake",
@@ -77,7 +77,7 @@
   "password" : "pardon my french",
   "albumIds" : [ ],
   "singlesId" : 10,
-  "description" : "DJ Snake, de son vrai nom William Sami Étienne Grigahcine, est un DJ et producteur français né en 1986. Il est célèbre pour ses succès internationaux tels que \"Turn Down for What\", \"Lean On\" avec Major Lazer et \"Taki Taki\" avec Selena Gomez, Ozuna et Cardi B. DJ Snake est reconnu pour son style de musique électronique influencé par le hip-hop, le trap et la musique pop."
+  "description" : "DJ Snake, de son vrai nom William Sami Étienne Grigahcine, est un DJ et producteur français né en 1986. \nIl est célèbre pour ses succès internationaux tels que \"Turn Down for What\", \"Lean On\" avec Major Lazer et \"Taki Taki\" avec Selena Gomez, Ozuna et Cardi B. \nDJ Snake est reconnu pour son style de musique électronique influencé par le hip-hop, le trap et la musique pop."
 }, {
   "id" : 14,
   "name" : "SDM",
@@ -85,7 +85,7 @@
   "password" : "SDMSDM",
   "albumIds" : [ ],
   "singlesId" : 11,
-  "description" : "SDM est un rappeur français de Clamart, signé sous le label 92i de Booba. Il s'est fait connaître avec des morceaux comme \"La Zone\" et \"Jack Fuego\". Son premier album, \"Ocho\" (2021), a reçu un bon accueil, consolidant sa place dans le rap français."
+  "description" : "SDM est un rappeur français de Clamart, signé sous le label 92i de Booba. \nIl s'est fait connaître avec des morceaux comme \"La Zone\" et \"Jack Fuego\". \nSon premier album, \"Ocho\" (2021), a reçu un bon accueil, consolidant sa place dans le rap français."
 }, {
   "id" : 15,
   "name" : "OBOY",
@@ -93,7 +93,7 @@
   "password" : "yobo",
   "albumIds" : [ ],
   "singlesId" : 12,
-  "description" : "Oboy est un rappeur français d'origine malgache, connu pour son style mélodieux et ses paroles introspectives. Il s'est fait remarquer avec des titres comme \"Cobra\" et \"TDB\". Son premier album, \"Omega\" (2019), a solidifié sa place dans le rap français."
+  "description" : "Oboy est un rappeur français d'origine malgache, connu pour son style mélodieux et ses paroles introspectives. \nIl s'est fait remarquer avec des titres comme \"Cobra\" et \"TDB\". \nSon premier album, \"Omega\" (2019), a solidifié sa place dans le rap français."
 }, {
   "id" : 16,
   "name" : "SCH",
@@ -101,7 +101,7 @@
   "password" : "NAN",
   "albumIds" : [ ],
   "singlesId" : 13,
-  "description" : "SCH est un rappeur français de Marseille, connu pour son style sombre et ses paroles incisives. Il a gagné en popularité avec des albums comme \"A7\" et \"Deo Favente\". Son album \"JVLIVS\" a été un grand succès, confirmant sa place parmi les grands noms du rap français."
+  "description" : "SCH est un rappeur français de Marseille, connu pour son style sombre et ses paroles incisives. \nIl a gagné en popularité avec des albums comme \"A7\" et \"Deo Favente\". \nSon album \"JVLIVS\" a été un grand succès, confirmant sa place parmi les grands noms du rap français."
 }, {
   "id" : 17,
   "name" : "Niska",
@@ -109,7 +109,7 @@
   "password" : "on sait jamais",
   "albumIds" : [ ],
   "singlesId" : 14,
-  "description" : "Niska est un rappeur français d'origine congolaise, célèbre pour ses flows énergiques et ses hits comme \"Réseaux\" et \"Matuidi Charo\". Il s'est imposé sur la scène du rap français avec des albums à succès tels que \"Commando\" et \"Mr Sal\"."
+  "description" : "Niska est un rappeur français d'origine congolaise, célèbre pour ses flows énergiques et ses hits comme \"Réseaux\" et \"Matuidi Charo\". \nIl s'est imposé sur la scène du rap français avec des albums à succès tels que \"Commando\" et \"Mr Sal\"."
 }, {
   "id" : 18,
   "name" : "Heuss L'Enfoiré",
@@ -117,7 +117,7 @@
   "password" : "enfoiré",
   "albumIds" : [ ],
   "singlesId" : 15,
-  "description" : "Heuss l'Enfoiré est un rappeur français originaire de Villeneuve-la-Garenne. Connu pour son style décalé et ses paroles humoristiques, il s'est fait remarquer avec des titres comme \"Khapta\" et \"Les Méchants\". Son album \"En esprit\" a rencontré un grand succès, le plaçant parmi les figures populaires du rap français."
+  "description" : "Heuss l'Enfoiré est un rappeur français originaire de Villeneuve-la-Garenne. \nConnu pour son style décalé et ses paroles humoristiques, il s'est fait remarquer avec des titres comme \"Khapta\" et \"Les Méchants\". \nSon album \"En esprit\" a rencontré un grand succès, le plaçant parmi les figures populaires du rap français."
 }, {
   "id" : 19,
   "name" : "Rim'K",
@@ -125,7 +125,7 @@
   "password" : "riri",
   "albumIds" : [ ],
   "singlesId" : 16,
-  "description" : "Rim'K est un rappeur français, membre du groupe légendaire 113. Originaire de Vitry-sur-Seine, il est connu pour ses textes authentiques et engagés. Il a sorti plusieurs albums solo à succès, comme \"Mutant\" et \"Fantôme\". Rim'K est une figure respectée du rap français, avec une carrière influente qui s'étend sur plusieurs décennies."
+  "description" : "Rim'K est un rappeur français, membre du groupe légendaire 113. \nOriginaire de Vitry-sur-Seine, il est connu pour ses textes authentiques et engagés. \nIl a sorti plusieurs albums solo à succès, comme \"Mutant\" et \"Fantôme\". \nRim'K est une figure respectée du rap français, avec une carrière influente qui s'étend sur plusieurs décennies."
 }, {
   "id" : 20,
   "name" : "Hamza",
@@ -133,5 +133,5 @@
   "password" : "hamzaaa1",
   "albumIds" : [ ],
   "singlesId" : 17,
-  "description" : "Hamza est un rappeur belge d'origine marocaine, connu pour son style trap mélodique et son utilisation autotune. Il s'est fait connaître avec des projets comme \"H-24\" et \"1994\". Son album \"Paradise\" a consolidé sa place sur la scène rap francophone."
+  "description" : "Hamza est un rappeur belge d'origine marocaine, connu pour son style trap mélodique et son utilisation autotune. \nIl s'est fait connaître avec des projets comme \"H-24\" et \"1994\". \nSon album \"Paradise\" a consolidé sa place sur la scène rap francophone."
 } ]

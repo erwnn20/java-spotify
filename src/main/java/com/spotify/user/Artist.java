@@ -240,7 +240,8 @@ public class Artist extends Account implements Listenable {
      * Albums (3) :
      *     - Album1 - 14 apr. 2005 (10 titles, 45:30)
      *     ...
-     * Description : This is a sample artist description.
+     * Description :
+     *      This is a sample artist description.
      * }</pre>
      * </p>
      *
@@ -258,7 +259,7 @@ public class Artist extends Account implements Listenable {
         } else output.append("No albums\n");
 
 
-        if (!this.getDescription().isEmpty()) output.append("Description : ").append(this.getDescription());
+        if (!this.getDescription().isEmpty()) output.append("Description : \n\t").append(this.getDescription());
         output.append('\n');
 
         return output.toString();
@@ -323,7 +324,7 @@ public class Artist extends Account implements Listenable {
                 case 2 -> this.changePassword();
                 case 3 -> {
                     System.out.println("Current description :");
-                    System.out.println(this.getDescription() + '\n');
+                    System.out.println("\t" + this.getDescription() + '\n');
 
                     Scanner scanner = new Scanner(System.in);
                     StringBuilder description = new StringBuilder();
