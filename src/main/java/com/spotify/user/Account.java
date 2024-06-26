@@ -16,7 +16,7 @@ import java.util.regex.Pattern;
  * This class serves as a base for creating specific types of accounts.
  */
 public abstract class Account {
-    private int id = -1;
+    private int id = 0;
     private String name;
     private String email;
     private String password;

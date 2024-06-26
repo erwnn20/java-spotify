@@ -1,110 +1,11 @@
 [ {
-  "id" : 4,
-  "name" : "Aymeric",
-  "email" : "aymeric.moncla@ynov.com",
-  "password" : "mdp1234",
-  "playlistIds" : {
-    "likes" : 1
-  },
-  "premium" : false
-}, {
-  "id" : 5,
-  "name" : "Alexandre",
-  "email" : "alexandre.echazerreta@ynov.com",
-  "password" : "Warhammer",
-  "playlistIds" : {
-    "likes" : 2
-  },
-  "premium" : false
-}, {
-  "id" : 6,
-  "name" : "Melvin",
-  "email" : "melvin.favaro",
-  "password" : "mdp1234",
-  "playlistIds" : {
-    "likes" : 3
-  },
-  "premium" : false
-}, {
-  "id" : 7,
-  "name" : "Hildrich",
-  "email" : "hildrich.salmon@ynov.com",
-  "password" : "1234567890",
-  "playlistIds" : {
-    "likes" : 4
-  },
-  "premium" : false
-}, {
-  "id" : 8,
-  "name" : "Mathieu",
-  "email" : "mathieu.bouffil@ynov.com",
-  "password" : "execute29",
-  "playlistIds" : {
-    "likes" : 5
-  },
-  "premium" : false
-}, {
-  "id" : 9,
-  "name" : "Kyrian",
-  "email" : "kyrian.delaplace@ynov.com",
-  "password" : "mercipourl'infra",
-  "playlistIds" : {
-    "likes" : 6
-  },
-  "premium" : false
-}, {
-  "id" : 10,
-  "name" : "Flash",
-  "email" : "flash.McQueen@ynov.com",
-  "password" : "JeSuisRapide",
-  "playlistIds" : {
-    "likes" : 7
-  },
-  "premium" : false
-}, {
-  "id" : 11,
-  "name" : "Sarah",
-  "email" : "sarah.cameron@gmail.com",
-  "password" : "S5debutjuillet",
-  "playlistIds" : {
-    "likes" : 8
-  },
-  "premium" : false
-}, {
-  "id" : 12,
-  "name" : "Lionel",
-  "email" : "lionelandres.messi@world.com",
-  "password" : "roadtousa",
-  "playlistIds" : {
-    "likes" : 9
-  },
-  "premium" : false
-}, {
-  "id" : 13,
-  "name" : "Peter",
-  "email" : "peter.parker@hotmail.com",
-  "password" : "spiderman",
-  "playlistIds" : {
-    "likes" : 10
-  },
-  "premium" : false
-}, {
-  "id" : 14,
-  "name" : "Margot",
-  "email" : "robbiemargot@gmail.com",
-  "password" : "joker",
-  "playlistIds" : {
-    "likes" : 11
-  },
-  "premium" : false
-}, {
-  "id" : 15,
+  "id" : -1,
   "name" : "Spotify",
   "email" : "spotify.gmail.com",
   "password" : "azerty",
   "playlistIds" : {
-    "discovery of the week" : 34,
-    "likes" : 12
+    "discovery of the week" : -1,
+    "likes" : 22
   },
   "premium" : false
 } ]

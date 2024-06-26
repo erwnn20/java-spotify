@@ -25,6 +25,7 @@ public class Artist extends Account implements Listenable {
     private String description;
 
     private static final List<Artist> list = new ArrayList<>();
+    private static final String resourcesFile = "artist.json";
 
     /**
      * Default constructor for creating an Artist with default values.
@@ -536,7 +537,8 @@ public class Artist extends Account implements Listenable {
      * @see Data#save(List, String)
      */
     public static void save() {
-        Data.save(new ArrayList<>(Artist.getArtistList()), "artist.json");
+        Data.save(new ArrayList<>(Artist.getArtistList()), resourcesFile);
+        System.out.println("Artists saved to " + resourcesFile);
     }
 
     /**
@@ -546,11 +548,11 @@ public class Artist extends Account implements Listenable {
      * It uses the Data.loadArtist method to perform the loading operation.
      */
     public static void load() {
-        String resourcePath = "artist.json";
-        Data.loadArtist(resourcePath);
+        List<Artist> load = Data.loadArtist(resourcesFile);
+        if (load.size() == Artist.getArtistList().size())
+            System.out.println("Artists loaded");
+        else System.out.println("Error loading artists");
     }
-
-
 
 
 }

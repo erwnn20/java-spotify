@@ -51,7 +51,8 @@ public abstract class Data {
             if (inJson == null) {
                 throw new IllegalArgumentException("File not found: " + filepath);
             }
-            return mapper.readValue(inJson, new TypeReference<>() {});
+            return mapper.readValue(inJson, new TypeReference<>() {
+            });
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -68,7 +69,8 @@ public abstract class Data {
             if (inJson == null) {
                 throw new IllegalArgumentException("File not found: " + filepath);
             }
-            return mapper.readValue(inJson, new TypeReference<>() {});
+            return mapper.readValue(inJson, new TypeReference<>() {
+            });
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -85,7 +87,8 @@ public abstract class Data {
             if (inJson == null) {
                 throw new IllegalArgumentException("File not found: " + filepath);
             }
-            return mapper.readValue(inJson, new TypeReference<>() {});
+            return mapper.readValue(inJson, new TypeReference<>() {
+            });
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -102,7 +105,8 @@ public abstract class Data {
             if (inJson == null) {
                 throw new IllegalArgumentException("File not found: " + filepath);
             }
-            return mapper.readValue(inJson, new TypeReference<>() {});
+            return mapper.readValue(inJson, new TypeReference<>() {
+            });
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -119,7 +123,8 @@ public abstract class Data {
             if (inJson == null) {
                 throw new IllegalArgumentException("File not found: " + filepath);
             }
-            return mapper.readValue(inJson, new TypeReference<>() {});
+            return mapper.readValue(inJson, new TypeReference<>() {
+            });
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -129,7 +134,7 @@ public abstract class Data {
      * Saves a list of objects to a JSON file.
      *
      * @param objects the list of objects to save
-     * @param path the path to the JSON file relative to the resource path
+     * @param path    the path to the JSON file relative to the resource path
      */
     public static void save(List<Object> objects, String path) {
         final ObjectMapper MAPPER = new ObjectMapper();

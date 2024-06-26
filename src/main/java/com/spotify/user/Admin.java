@@ -27,6 +27,7 @@ public class Admin extends Account {
     private static final String password = "admin";
 
     private static final List<Admin> list = new ArrayList<>();
+    private static final String resourcesFile = "admin.json";
 
     /**
      * Default constructor for creating an Admin account.
@@ -203,7 +204,8 @@ public class Admin extends Account {
      * @see Data#save(List, String)
      */
     public static void save() {
-        Data.save(new ArrayList<>(Admin.getAdminList()), "admin.json");
+        Data.save(new ArrayList<>(Admin.getAdminList()), resourcesFile);
+        System.out.println("Admins saved to " + resourcesFile);
     }
 
     /**
@@ -213,7 +215,9 @@ public class Admin extends Account {
      * It uses the Data.loadAdmin method to perform the loading operation.
      */
     public static void load() {
-        String resourcePath = "admin.json";
-        Data.loadAdmin(resourcePath);
+        List<Admin> load = Data.loadAdmin(resourcesFile);
+        if (load.size() == Admin.getAdminList().size())
+            System.out.println("Admins loaded");
+        else System.out.println("Error loading admins");
     }
 }

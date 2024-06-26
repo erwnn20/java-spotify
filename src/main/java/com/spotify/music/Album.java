@@ -4,7 +4,6 @@ import com.spotify.data.Data;
 import com.spotify.user.Account;
 import com.spotify.user.AccountRightException;
 import com.spotify.user.Artist;
-import com.spotify.user.User;
 import com.spotify.util.Action;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -24,6 +23,7 @@ public class Album extends Playlist {
     private Map<String, Integer> releaseDateMap = new HashMap<>();
 
     private static final List<Album> list = new ArrayList<>();
+    private static final String resourcesFile = "album.json";
 
     /**
      * Default constructor for a new {@link Album}.
@@ -380,7 +380,8 @@ public class Album extends Playlist {
      * @see Data#save(List, String)
      */
     public static void save() {
-        Data.save(new ArrayList<>(Album.getAlbumList()), "album.json");
+        Data.save(new ArrayList<>(Album.getAlbumList()), resourcesFile);
+        System.out.println("Albums saved to " + resourcesFile);
     }
 
     /**
@@ -389,10 +390,10 @@ public class Album extends Playlist {
      * It uses the Data.loadAlbum method to perform the loading operation.
      */
     public static void load() {
-        String resourcePath = "album.json";
-        Data.loadAlbum(resourcePath);
+        List<Album> load = Data.loadAlbum(resourcesFile);
+        if (load.size() == Album.getAlbumList().size())
+            System.out.println("Albums loaded");
+        else System.out.println("Error loading albums");
     }
-
-
 
 }

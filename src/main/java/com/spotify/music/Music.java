@@ -5,7 +5,6 @@ import com.spotify.user.Account;
 import com.spotify.user.AccountRightException;
 import com.spotify.user.Admin;
 import com.spotify.user.Artist;
-import com.spotify.user.User;
 import com.spotify.util.Action;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -24,7 +23,7 @@ import java.util.*;
  * release date, and listener statistics.
  */
 public class Music implements Listenable {
-    private int id = -1;
+    private int id = 0;
     private String title;
     private List<Integer> artistIds;
     private int albumId;
@@ -34,6 +33,7 @@ public class Music implements Listenable {
     private Map<String, Integer> releaseDateMap = new HashMap<>();
 
     private static final List<Music> list = new ArrayList<>();
+    private static final String resourcesFile = "music.json";
 
     /**
      * Enumeration of music genres.
@@ -869,26 +869,6 @@ public class Music implements Listenable {
     }
 
     /**
-     * Saves the current list of musics to a JSON file named "music.json".
-     *
-     * @see Data#save(List, String)
-     */
-    public static void save() {
-        Data.save(new ArrayList<>(Music.getList()), "music.json");
-    }
-
-    /**
-     * Loads the list of Music objects from a JSON file.
-     * <p>
-     * This method loads Music objects from a file named "music.json" and updates the Music list.
-     * It uses the Data.loadMusic method to perform the loading operation.
-     */
-    public static void load() {
-        String resourcePath = "music.json";
-        Data.loadMusic(resourcePath);
-    }
-
-    /**
      * <p>
      * Example of output:
      * <pre>{@code
@@ -931,5 +911,28 @@ public class Music implements Listenable {
                 }
             }
         });
+    }
+
+    /**
+     * Saves the current list of musics to a JSON file named "music.json".
+     *
+     * @see Data#save(List, String)
+     */
+    public static void save() {
+        Data.save(new ArrayList<>(Music.getList()), resourcesFile);
+        System.out.println("Musics saved to " + resourcesFile);
+    }
+
+    /**
+     * Loads the list of Music objects from a JSON file.
+     * <p>
+     * This method loads Music objects from a file named "music.json" and updates the Music list.
+     * It uses the Data.loadMusic method to perform the loading operation.
+     */
+    public static void load() {
+        List<Music> load = Data.loadMusic(resourcesFile);
+        if (load.size() == Music.getList().size())
+            System.out.println("Musics loaded");
+        else System.out.println("Error loading musics");
     }
 }

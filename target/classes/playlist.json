@@ -1,107 +1,107 @@
 [ {
   "id" : 1,
-  "title" : "Likes",
+  "title" : "Singles",
   "playlistIds" : [ ],
-  "autorisation" : "PRIVATE",
+  "autorisation" : "PUBLIC",
   "ownerId" : 4,
   "collaboratorIds" : [ ],
   "size" : 0,
   "time" : 0
 }, {
   "id" : 2,
-  "title" : "Likes",
+  "title" : "Singles",
   "playlistIds" : [ ],
-  "autorisation" : "PRIVATE",
+  "autorisation" : "PUBLIC",
   "ownerId" : 5,
   "collaboratorIds" : [ ],
   "size" : 0,
   "time" : 0
 }, {
   "id" : 3,
-  "title" : "Likes",
+  "title" : "Singles",
   "playlistIds" : [ ],
-  "autorisation" : "PRIVATE",
+  "autorisation" : "PUBLIC",
   "ownerId" : 6,
   "collaboratorIds" : [ ],
   "size" : 0,
   "time" : 0
 }, {
   "id" : 4,
-  "title" : "Likes",
+  "title" : "Singles",
   "playlistIds" : [ ],
-  "autorisation" : "PRIVATE",
+  "autorisation" : "PUBLIC",
   "ownerId" : 7,
   "collaboratorIds" : [ ],
   "size" : 0,
   "time" : 0
 }, {
   "id" : 5,
-  "title" : "Likes",
+  "title" : "Singles",
   "playlistIds" : [ ],
-  "autorisation" : "PRIVATE",
+  "autorisation" : "PUBLIC",
   "ownerId" : 8,
   "collaboratorIds" : [ ],
   "size" : 0,
   "time" : 0
 }, {
   "id" : 6,
-  "title" : "Likes",
+  "title" : "Singles",
   "playlistIds" : [ ],
-  "autorisation" : "PRIVATE",
+  "autorisation" : "PUBLIC",
   "ownerId" : 9,
   "collaboratorIds" : [ ],
   "size" : 0,
   "time" : 0
 }, {
   "id" : 7,
-  "title" : "Likes",
+  "title" : "Singles",
   "playlistIds" : [ ],
-  "autorisation" : "PRIVATE",
+  "autorisation" : "PUBLIC",
   "ownerId" : 10,
   "collaboratorIds" : [ ],
   "size" : 0,
   "time" : 0
 }, {
   "id" : 8,
-  "title" : "Likes",
+  "title" : "Singles",
   "playlistIds" : [ ],
-  "autorisation" : "PRIVATE",
+  "autorisation" : "PUBLIC",
   "ownerId" : 11,
   "collaboratorIds" : [ ],
   "size" : 0,
   "time" : 0
 }, {
   "id" : 9,
-  "title" : "Likes",
+  "title" : "Singles",
   "playlistIds" : [ ],
-  "autorisation" : "PRIVATE",
+  "autorisation" : "PUBLIC",
   "ownerId" : 12,
   "collaboratorIds" : [ ],
   "size" : 0,
   "time" : 0
 }, {
   "id" : 10,
-  "title" : "Likes",
+  "title" : "Singles",
   "playlistIds" : [ ],
-  "autorisation" : "PRIVATE",
+  "autorisation" : "PUBLIC",
   "ownerId" : 13,
   "collaboratorIds" : [ ],
   "size" : 0,
   "time" : 0
 }, {
   "id" : 11,
-  "title" : "Likes",
+  "title" : "Singles",
   "playlistIds" : [ ],
-  "autorisation" : "PRIVATE",
+  "autorisation" : "PUBLIC",
   "ownerId" : 14,
   "collaboratorIds" : [ ],
   "size" : 0,
   "time" : 0
 }, {
   "id" : 12,
-  "title" : "Likes",
+  "title" : "Singles",
   "playlistIds" : [ ],
-  "autorisation" : "PRIVATE",
+  "autorisation" : "PUBLIC",
   "ownerId" : 15,
   "collaboratorIds" : [ ],
   "size" : 0,
@@ -152,119 +152,20 @@
   "size" : 0,
   "time" : 0
 }, {
-  "id" : 18,
-  "title" : "Singles",
+  "id" : 22,
+  "title" : "Likes",
   "playlistIds" : [ ],
-  "autorisation" : "PUBLIC",
+  "autorisation" : "PRIVATE",
   "ownerId" : 21,
   "collaboratorIds" : [ ],
   "size" : 0,
   "time" : 0
 }, {
-  "id" : 19,
-  "title" : "Singles",
-  "playlistIds" : [ ],
-  "autorisation" : "PUBLIC",
-  "ownerId" : 22,
-  "collaboratorIds" : [ ],
-  "size" : 0,
-  "time" : 0
-}, {
-  "id" : 20,
-  "title" : "Singles",
-  "playlistIds" : [ ],
-  "autorisation" : "PUBLIC",
-  "ownerId" : 23,
-  "collaboratorIds" : [ ],
-  "size" : 0,
-  "time" : 0
-}, {
-  "id" : 21,
-  "title" : "Singles",
-  "playlistIds" : [ ],
-  "autorisation" : "PUBLIC",
-  "ownerId" : 24,
-  "collaboratorIds" : [ ],
-  "size" : 0,
-  "time" : 0
-}, {
-  "id" : 22,
-  "title" : "Singles",
-  "playlistIds" : [ ],
-  "autorisation" : "PUBLIC",
-  "ownerId" : 25,
-  "collaboratorIds" : [ ],
-  "size" : 0,
-  "time" : 0
-}, {
-  "id" : 23,
-  "title" : "Singles",
-  "playlistIds" : [ ],
-  "autorisation" : "PUBLIC",
-  "ownerId" : 26,
-  "collaboratorIds" : [ ],
-  "size" : 0,
-  "time" : 0
-}, {
-  "id" : 24,
-  "title" : "Singles",
-  "playlistIds" : [ ],
-  "autorisation" : "PUBLIC",
-  "ownerId" : 27,
-  "collaboratorIds" : [ ],
-  "size" : 0,
-  "time" : 0
-}, {
-  "id" : 25,
-  "title" : "Singles",
-  "playlistIds" : [ ],
-  "autorisation" : "PUBLIC",
-  "ownerId" : 28,
-  "collaboratorIds" : [ ],
-  "size" : 0,
-  "time" : 0
-}, {
-  "id" : 26,
-  "title" : "Singles",
-  "playlistIds" : [ ],
-  "autorisation" : "PUBLIC",
-  "ownerId" : 29,
-  "collaboratorIds" : [ ],
-  "size" : 0,
-  "time" : 0
-}, {
-  "id" : 27,
-  "title" : "Singles",
-  "playlistIds" : [ ],
-  "autorisation" : "PUBLIC",
-  "ownerId" : 30,
-  "collaboratorIds" : [ ],
-  "size" : 0,
-  "time" : 0
-}, {
-  "id" : 28,
-  "title" : "Singles",
-  "playlistIds" : [ ],
-  "autorisation" : "PUBLIC",
-  "ownerId" : 31,
-  "collaboratorIds" : [ ],
-  "size" : 0,
-  "time" : 0
-}, {
-  "id" : 29,
-  "title" : "Singles",
-  "playlistIds" : [ ],
-  "autorisation" : "PUBLIC",
-  "ownerId" : 32,
-  "collaboratorIds" : [ ],
-  "size" : 0,
-  "time" : 0
-}, {
-  "id" : 34,
+  "id" : -1,
   "title" : "Discovery of the week",
   "playlistIds" : [ 2, 70, 71, 17, 69, 72, 32, 39, 73, 74 ],
   "autorisation" : "PUBLIC",
-  "ownerId" : 15,
+  "ownerId" : -1,
   "collaboratorIds" : [ ],
   "size" : 10,
   "time" : 2259

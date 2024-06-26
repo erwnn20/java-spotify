@@ -22,6 +22,7 @@ public class User extends Account {
     private boolean premium;
 
     private static final List<User> list = new ArrayList<>();
+    private static final String resourcesFile = "user.json";
 
     /**
      * Default constructor for nes User
@@ -469,7 +470,8 @@ public class User extends Account {
      * @see Data#save(List, String)
      */
     public static void save() {
-        Data.save(new ArrayList<>(User.getUserList()), "user.json");
+        Data.save(new ArrayList<>(User.getUserList()), resourcesFile);
+        System.out.println("Users saved to " + resourcesFile);
     }
 
     /**
@@ -479,8 +481,10 @@ public class User extends Account {
      * It uses the Data.loadUser method to perform the loading operation.
      */
     public static void load() {
-        String resourcePath = "user.json";
-        Data.loadUser(resourcePath);
+        List<User> load = Data.loadUser(resourcesFile);
+        if (load.size() == User.getUserList().size())
+            System.out.println("Users loaded");
+        else System.out.println("Error loading users");
     }
 
     // listen methods

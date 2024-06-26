@@ -17,7 +17,7 @@ import java.util.concurrent.ThreadLocalRandom;
  * </p>
  */
 public class Playlist implements Listenable {
-    private int id = -1;
+    private int id = 0;
     private String title;
     private List<Integer> playlistIds;
     private Autorisation autorisation;
@@ -28,6 +28,7 @@ public class Playlist implements Listenable {
 
     private static final List<Playlist> list = new ArrayList<>();
     private static final List<Playlist> publicList = new ArrayList<>();
+    private static final String resourcesFile = "playlist.json";
 
     /**
      * A thread that continuously updates "Discover of the week" playlist with random music.
@@ -592,7 +593,7 @@ public class Playlist implements Listenable {
                     System.out.println();
                 } while (true);
             else {
-                System.out.println("Error: " + executor.getName() + " is already added to this playlist");
+                System.out.println("Error: " + executor.getName() + " is already added to " + this);
                 return;
             }
         System.out.println(music.getTitle() + " added to " + this.getTitle());
@@ -866,7 +867,8 @@ public class Playlist implements Listenable {
         List<Playlist> playlists = new ArrayList<>();
         for (Playlist playlist : Playlist.getList())
             if (!(playlist instanceof Album)) playlists.add(playlist);
-        Data.save(new ArrayList<>(playlists), "playlist.json");
+        Data.save(new ArrayList<>(playlists), resourcesFile);
+        System.out.println("Playlists saved to " + resourcesFile);
     }
 
     /**
@@ -876,8 +878,10 @@ public class Playlist implements Listenable {
      * It uses the Data.loadPlaylist method to perform the loading operation.
      */
     public static void load() {
-        String resourcePath = "playlist.json";
-        Data.loadPlaylist(resourcePath);
+        List<Playlist> load = Data.loadPlaylist(resourcesFile);
+        if (load.size() == Playlist.getList().size())
+            System.out.println("Playlists loaded");
+        else System.out.println("Error loading playlists");
     }
 
 }
