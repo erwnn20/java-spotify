@@ -1,21 +1,411 @@
 [ {
   "id" : 1,
-  "title" : "Chihiro",
-  "artistIds" : [ 5 ],
-  "albumId" : 8,
+  "title" : "cut my hair",
+  "artistIds" : [ 16 ],
+  "albumId" : 30,
   "genre" : "POP",
-  "time" : 303,
+  "time" : 155,
   "listeners" : 0,
   "releaseDateMap" : {
-    "month" : 5,
-    "year" : 2024,
-    "day" : 17
+    "month" : 12,
+    "year" : 2023,
+    "day" : 8
   }
 }, {
   "id" : 2,
-  "title" : "music2",
-  "artistIds" : [ 5 ],
-  "albumId" : -1,
+  "title" : "greedy",
+  "artistIds" : [ 16 ],
+  "albumId" : 30,
+  "genre" : "POP",
+  "time" : 129,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 12,
+    "year" : 2023,
+    "day" : 8
+  }
+}, {
+  "id" : 3,
+  "title" : "run for the hills",
+  "artistIds" : [ 16 ],
+  "albumId" : 30,
+  "genre" : "POP",
+  "time" : 143,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 12,
+    "year" : 2023,
+    "day" : 8
+  }
+}, {
+  "id" : 4,
+  "title" : "hurt my feelings",
+  "artistIds" : [ 16 ],
+  "albumId" : 30,
+  "genre" : "POP",
+  "time" : 122,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 12,
+    "year" : 2023,
+    "day" : 8
+  }
+}, {
+  "id" : 5,
+  "title" : "grave",
+  "artistIds" : [ 16 ],
+  "albumId" : 30,
+  "genre" : "POP",
+  "time" : 193,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 12,
+    "year" : 2023,
+    "day" : 8
+  }
+}, {
+  "id" : 6,
+  "title" : "stay done",
+  "artistIds" : [ 16 ],
+  "albumId" : 30,
+  "genre" : "POP",
+  "time" : 171,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 12,
+    "year" : 2023,
+    "day" : 8
+  }
+}, {
+  "id" : 7,
+  "title" : "exes",
+  "artistIds" : [ 16 ],
+  "albumId" : 30,
+  "genre" : "POP",
+  "time" : 159,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 12,
+    "year" : 2023,
+    "day" : 8
+  }
+}, {
+  "id" : 8,
+  "title" : "we're not alike",
+  "artistIds" : [ 16 ],
+  "albumId" : 30,
+  "genre" : "POP",
+  "time" : 180,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 12,
+    "year" : 2023,
+    "day" : 8
+  }
+}, {
+  "id" : 9,
+  "title" : "calgary",
+  "artistIds" : [ 16 ],
+  "albumId" : 30,
+  "genre" : "POP",
+  "time" : 140,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 12,
+    "year" : 2023,
+    "day" : 8
+  }
+}, {
+  "id" : 10,
+  "title" : "messier",
+  "artistIds" : [ 16 ],
+  "albumId" : 30,
+  "genre" : "POP",
+  "time" : 237,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 12,
+    "year" : 2023,
+    "day" : 8
+  }
+}, {
+  "id" : 11,
+  "title" : "think later",
+  "artistIds" : [ 16 ],
+  "albumId" : 30,
+  "genre" : "POP",
+  "time" : 133,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 12,
+    "year" : 2023,
+    "day" : 8
+  }
+}, {
+  "id" : 12,
+  "title" : "guilty conscience",
+  "artistIds" : [ 16 ],
+  "albumId" : 30,
+  "genre" : "POP",
+  "time" : 152,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 12,
+    "year" : 2023,
+    "day" : 8
+  }
+}, {
+  "id" : 13,
+  "title" : "want that too",
+  "artistIds" : [ 16 ],
+  "albumId" : 30,
+  "genre" : "POP",
+  "time" : 190,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 12,
+    "year" : 2023,
+    "day" : 8
+  }
+}, {
+  "id" : 14,
+  "title" : "plastic that too",
+  "artistIds" : [ 16 ],
+  "albumId" : 30,
+  "genre" : "POP",
+  "time" : 172,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 12,
+    "year" : 2023,
+    "day" : 8
+  }
+}, {
+  "id" : 15,
+  "title" : "VIVRE",
+  "artistIds" : [ 17 ],
+  "albumId" : 31,
+  "genre" : "RAP",
+  "time" : 200,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 7,
+    "year" : 2020,
+    "day" : 10
+  }
+}, {
+  "id" : 16,
+  "title" : "MACINTOSH",
+  "artistIds" : [ 17 ],
+  "albumId" : 31,
+  "genre" : "RAP",
+  "time" : 145,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 7,
+    "year" : 2020,
+    "day" : 10
+  }
+}, {
+  "id" : 17,
+  "title" : "POPOPOP",
+  "artistIds" : [ 17 ],
+  "albumId" : 31,
+  "genre" : "RAP",
+  "time" : 155,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 7,
+    "year" : 2020,
+    "day" : 10
+  }
+}, {
+  "id" : 18,
+  "title" : "PUFF PUFF PUFF",
+  "artistIds" : [ 17 ],
+  "albumId" : 31,
+  "genre" : "RAP",
+  "time" : 163,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 7,
+    "year" : 2020,
+    "day" : 10
+  }
+}, {
+  "id" : 19,
+  "title" : "FESTIVAL",
+  "artistIds" : [ 17 ],
+  "albumId" : 31,
+  "genre" : "RAP",
+  "time" : 169,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 7,
+    "year" : 2020,
+    "day" : 10
+  }
+}, {
+  "id" : 20,
+  "title" : "BIENVENUE",
+  "artistIds" : [ 17 ],
+  "albumId" : 31,
+  "genre" : "RAP",
+  "time" : 179,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 7,
+    "year" : 2020,
+    "day" : 10
+  }
+}, {
+  "id" : 21,
+  "title" : "HE OH",
+  "artistIds" : [ 17 ],
+  "albumId" : 31,
+  "genre" : "RAP",
+  "time" : 172,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 7,
+    "year" : 2020,
+    "day" : 10
+  }
+}, {
+  "id" : 22,
+  "title" : "OUH",
+  "artistIds" : [ 17 ],
+  "albumId" : 31,
+  "genre" : "RAP",
+  "time" : 134,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 7,
+    "year" : 2020,
+    "day" : 10
+  }
+}, {
+  "id" : 23,
+  "title" : "J'DEVIENS FOU",
+  "artistIds" : [ 17 ],
+  "albumId" : 31,
+  "genre" : "RAP",
+  "time" : 169,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 7,
+    "year" : 2020,
+    "day" : 10
+  }
+}, {
+  "id" : 24,
+  "title" : "LA VIE EST BELLE",
+  "artistIds" : [ 17 ],
+  "albumId" : 31,
+  "genre" : "RAP",
+  "time" : 162,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 7,
+    "year" : 2020,
+    "day" : 10
+  }
+}, {
+  "id" : 25,
+  "title" : "LOIN D'ICI",
+  "artistIds" : [ 17 ],
+  "albumId" : 31,
+  "genre" : "RAP",
+  "time" : 143,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 7,
+    "year" : 2020,
+    "day" : 10
+  }
+}, {
+  "id" : 26,
+  "title" : "PARIS LA NUIT",
+  "artistIds" : [ 17 ],
+  "albumId" : 31,
+  "genre" : "RAP",
+  "time" : 183,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 7,
+    "year" : 2020,
+    "day" : 10
+  }
+}, {
+  "id" : 27,
+  "title" : "ON S'TAILLE",
+  "artistIds" : [ 17 ],
+  "albumId" : 31,
+  "genre" : "RAP",
+  "time" : 131,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 7,
+    "year" : 2020,
+    "day" : 10
+  }
+}, {
+  "id" : 28,
+  "title" : "COTE D'AZUR",
+  "artistIds" : [ 17 ],
+  "albumId" : 31,
+  "genre" : "RAP",
+  "time" : 201,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 7,
+    "year" : 2020,
+    "day" : 10
+  }
+}, {
+  "id" : 29,
+  "title" : "MERCI LA HESS",
+  "artistIds" : [ 17 ],
+  "albumId" : 31,
+  "genre" : "RAP",
+  "time" : 232,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 7,
+    "year" : 2020,
+    "day" : 10
+  }
+}, {
+  "id" : 30,
+  "title" : "SKNNY",
+  "artistIds" : [ 18 ],
+  "albumId" : 32,
+  "genre" : "POP",
+  "time" : 219,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 5,
+    "year" : 2024,
+    "day" : 17
+  }
+}, {
+  "id" : 31,
+  "title" : "LUNCH",
+  "artistIds" : [ 18 ],
+  "albumId" : 32,
+  "genre" : "POP",
+  "time" : 179,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 5,
+    "year" : 2024,
+    "day" : 17
+  }
+}, {
+  "id" : 32,
+  "title" : "CHIHIRO",
+  "artistIds" : [ 18 ],
+  "albumId" : 32,
   "genre" : "POP",
   "time" : 303,
   "listeners" : 0,
@@ -25,68 +415,549 @@
     "day" : 17
   }
 }, {
-  "id" : 3,
-  "title" : "music1",
-  "artistIds" : [ 6 ],
-  "albumId" : 6,
-  "genre" : "ROCK",
-  "time" : 235,
+  "id" : 33,
+  "title" : "BIRDS OF FEATHER",
+  "artistIds" : [ 18 ],
+  "albumId" : 32,
+  "genre" : "POP",
+  "time" : 210,
   "listeners" : 0,
   "releaseDateMap" : {
-    "month" : 4,
-    "year" : 2020,
-    "day" : 14
+    "month" : 5,
+    "year" : 2024,
+    "day" : 17
   }
 }, {
-  "id" : 4,
-  "title" : "Jsp1",
-  "artistIds" : [ 6 ],
-  "albumId" : 6,
-  "genre" : "ROCK",
-  "time" : 235,
+  "id" : 34,
+  "title" : "WILDFLOWER",
+  "artistIds" : [ 18 ],
+  "albumId" : 32,
+  "genre" : "POP",
+  "time" : 261,
   "listeners" : 0,
   "releaseDateMap" : {
-    "month" : 4,
-    "year" : 2020,
-    "day" : 14
+    "month" : 5,
+    "year" : 2024,
+    "day" : 17
   }
 }, {
-  "id" : 5,
-  "title" : "Jsp2",
-  "artistIds" : [ 6 ],
-  "albumId" : 6,
-  "genre" : "ROCK",
-  "time" : 235,
+  "id" : 35,
+  "title" : "THE GREATEST",
+  "artistIds" : [ 18 ],
+  "albumId" : 32,
+  "genre" : "POP",
+  "time" : 293,
   "listeners" : 0,
   "releaseDateMap" : {
-    "month" : 4,
-    "year" : 2020,
-    "day" : 14
+    "month" : 5,
+    "year" : 2024,
+    "day" : 17
   }
 }, {
-  "id" : 6,
-  "title" : "Jsp3",
-  "artistIds" : [ 6 ],
-  "albumId" : 7,
-  "genre" : "ROCK",
-  "time" : 235,
+  "id" : 36,
+  "title" : "L'AMOUR DE MA VIE",
+  "artistIds" : [ 18 ],
+  "albumId" : 32,
+  "genre" : "POP",
+  "time" : 533,
   "listeners" : 0,
   "releaseDateMap" : {
-    "month" : 4,
-    "year" : 2020,
-    "day" : 14
+    "month" : 5,
+    "year" : 2024,
+    "day" : 17
   }
 }, {
-  "id" : 7,
-  "title" : "Jsp4",
-  "artistIds" : [ 6 ],
-  "albumId" : 7,
-  "genre" : "ROCK",
-  "time" : 235,
+  "id" : 37,
+  "title" : "THE DINNER",
+  "artistIds" : [ 18 ],
+  "albumId" : 32,
+  "genre" : "POP",
+  "time" : 183,
   "listeners" : 0,
   "releaseDateMap" : {
-    "month" : 4,
+    "month" : 5,
+    "year" : 2024,
+    "day" : 17
+  }
+}, {
+  "id" : 38,
+  "title" : "BITTERSUITE",
+  "artistIds" : [ 18 ],
+  "albumId" : 32,
+  "genre" : "POP",
+  "time" : 298,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 5,
+    "year" : 2024,
+    "day" : 17
+  }
+}, {
+  "id" : 39,
+  "title" : "BLUE",
+  "artistIds" : [ 18 ],
+  "albumId" : 32,
+  "genre" : "POP",
+  "time" : 343,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 5,
+    "year" : 2024,
+    "day" : 17
+  }
+}, {
+  "id" : 40,
+  "title" : "Boost",
+  "artistIds" : [ 19 ],
+  "albumId" : 33,
+  "genre" : "RAP",
+  "time" : 239,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 11,
+    "year" : 2021,
+    "day" : 12
+  }
+}, {
+  "id" : 41,
+  "title" : "R.A.F",
+  "artistIds" : [ 19 ],
+  "albumId" : 33,
+  "genre" : "RAP",
+  "time" : 195,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 11,
+    "year" : 2021,
+    "day" : 12
+  }
+}, {
+  "id" : 42,
+  "title" : "En Ville",
+  "artistIds" : [ 19, 26 ],
+  "albumId" : 33,
+  "genre" : "RAP",
+  "time" : 213,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 11,
+    "year" : 2021,
+    "day" : 12
+  }
+}, {
+  "id" : 43,
+  "title" : "SI ca marche plus",
+  "artistIds" : [ 19 ],
+  "albumId" : 33,
+  "genre" : "RAP",
+  "time" : 169,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 11,
+    "year" : 2021,
+    "day" : 12
+  }
+}, {
+  "id" : 44,
+  "title" : "Attentat",
+  "artistIds" : [ 19, 27 ],
+  "albumId" : 33,
+  "genre" : "RAP",
+  "time" : 194,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 11,
+    "year" : 2021,
+    "day" : 12
+  }
+}, {
+  "id" : 45,
+  "title" : "Hubert et Said",
+  "artistIds" : [ 19 ],
+  "albumId" : 33,
+  "genre" : "RAP",
+  "time" : 196,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 11,
+    "year" : 2021,
+    "day" : 12
+  }
+}, {
+  "id" : 46,
+  "title" : "Perdu",
+  "artistIds" : [ 19 ],
+  "albumId" : 33,
+  "genre" : "RAP",
+  "time" : 103,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 11,
+    "year" : 2021,
+    "day" : 12
+  }
+}, {
+  "id" : 47,
+  "title" : "Amerique",
+  "artistIds" : [ 19 ],
+  "albumId" : 33,
+  "genre" : "RAP",
+  "time" : 162,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 11,
+    "year" : 2021,
+    "day" : 12
+  }
+}, {
+  "id" : 48,
+  "title" : "Incontrolables",
+  "artistIds" : [ 19, 28 ],
+  "albumId" : 33,
+  "genre" : "RAP",
+  "time" : 202,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 11,
+    "year" : 2021,
+    "day" : 12
+  }
+}, {
+  "id" : 49,
+  "title" : "A La Base",
+  "artistIds" : [ 19 ],
+  "albumId" : 33,
+  "genre" : "RAP",
+  "time" : 266,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 11,
+    "year" : 2021,
+    "day" : 12
+  }
+}, {
+  "id" : 50,
+  "title" : " 10 Millions",
+  "artistIds" : [ 19 ],
+  "albumId" : 33,
+  "genre" : "RAP",
+  "time" : 174,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 11,
+    "year" : 2021,
+    "day" : 12
+  }
+}, {
+  "id" : 51,
+  "title" : "Benef",
+  "artistIds" : [ 19 ],
+  "albumId" : 33,
+  "genre" : "RAP",
+  "time" : 190,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 11,
+    "year" : 2021,
+    "day" : 12
+  }
+}, {
+  "id" : 52,
+  "title" : "On sait jamais",
+  "artistIds" : [ 19, 29 ],
+  "albumId" : 33,
+  "genre" : "RAP",
+  "time" : 194,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 11,
+    "year" : 2021,
+    "day" : 12
+  }
+}, {
+  "id" : 53,
+  "title" : "Les comptes",
+  "artistIds" : [ 19 ],
+  "albumId" : 33,
+  "genre" : "RAP",
+  "time" : 172,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 11,
+    "year" : 2021,
+    "day" : 12
+  }
+}, {
+  "id" : 54,
+  "title" : "Billet d'20",
+  "artistIds" : [ 19 ],
+  "albumId" : 33,
+  "genre" : "RAP",
+  "time" : 202,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 11,
+    "year" : 2021,
+    "day" : 12
+  }
+}, {
+  "id" : 55,
+  "title" : "Degaine de bandit",
+  "artistIds" : [ 19 ],
+  "albumId" : 33,
+  "genre" : "RAP",
+  "time" : 170,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 11,
+    "year" : 2021,
+    "day" : 12
+  }
+}, {
+  "id" : 56,
+  "title" : "Dans les clips",
+  "artistIds" : [ 19 ],
+  "albumId" : 33,
+  "genre" : "RAP",
+  "time" : 188,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 11,
+    "year" : 2021,
+    "day" : 12
+  }
+}, {
+  "id" : 57,
+  "title" : "C'est mort",
+  "artistIds" : [ 19 ],
+  "albumId" : 33,
+  "genre" : "RAP",
+  "time" : 198,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 11,
+    "year" : 2021,
+    "day" : 12
+  }
+}, {
+  "id" : 58,
+  "title" : "Pourtant",
+  "artistIds" : [ 19 ],
+  "albumId" : 33,
+  "genre" : "RAP",
+  "time" : 191,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 11,
+    "year" : 2021,
+    "day" : 12
+  }
+}, {
+  "id" : 59,
+  "title" : "Mamie",
+  "artistIds" : [ 19 ],
+  "albumId" : 33,
+  "genre" : "RAP",
+  "time" : 206,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 11,
+    "year" : 2021,
+    "day" : 12
+  }
+}, {
+  "id" : 60,
+  "title" : "Alleluia",
+  "artistIds" : [ 19 ],
+  "albumId" : 33,
+  "genre" : "RAP",
+  "time" : 209,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 11,
+    "year" : 2021,
+    "day" : 12
+  }
+}, {
+  "id" : 61,
+  "title" : "Chandon et Moet",
+  "artistIds" : [ 19, 30 ],
+  "albumId" : 33,
+  "genre" : "RAP",
+  "time" : 236,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 11,
+    "year" : 2021,
+    "day" : 12
+  }
+}, {
+  "id" : 62,
+  "title" : "Calme",
+  "artistIds" : [ 19 ],
+  "albumId" : 33,
+  "genre" : "RAP",
+  "time" : 204,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 11,
+    "year" : 2021,
+    "day" : 12
+  }
+}, {
+  "id" : 63,
+  "title" : "La vie c'est marrant",
+  "artistIds" : [ 19 ],
+  "albumId" : 33,
+  "genre" : "RAP",
+  "time" : 135,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 11,
+    "year" : 2021,
+    "day" : 12
+  }
+}, {
+  "id" : 64,
+  "title" : "3 en 1",
+  "artistIds" : [ 19 ],
+  "albumId" : 33,
+  "genre" : "RAP",
+  "time" : 204,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 11,
+    "year" : 2021,
+    "day" : 12
+  }
+}, {
+  "id" : 65,
+  "title" : "Toutes générations",
+  "artistIds" : [ 19, 31 ],
+  "albumId" : 33,
+  "genre" : "RAP",
+  "time" : 179,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 11,
+    "year" : 2021,
+    "day" : 12
+  }
+}, {
+  "id" : 66,
+  "title" : "Au fond d'ma tête",
+  "artistIds" : [ 19 ],
+  "albumId" : 33,
+  "genre" : "RAP",
+  "time" : 164,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 11,
+    "year" : 2021,
+    "day" : 12
+  }
+}, {
+  "id" : 67,
+  "title" : "Pilote",
+  "artistIds" : [ 19, 32 ],
+  "albumId" : 33,
+  "genre" : "RAP",
+  "time" : 187,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 11,
+    "year" : 2021,
+    "day" : 12
+  }
+}, {
+  "id" : 68,
+  "title" : "Terrible",
+  "artistIds" : [ 19 ],
+  "albumId" : 33,
+  "genre" : "RAP",
+  "time" : 161,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 11,
+    "year" : 2021,
+    "day" : 12
+  }
+}, {
+  "id" : 69,
+  "title" : "Butterfly Effect",
+  "artistIds" : [ 25 ],
+  "albumId" : -1,
+  "genre" : "TRAP",
+  "time" : 204,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 7,
+    "year" : 2019,
+    "day" : 25
+  }
+}, {
+  "id" : 70,
+  "title" : "Beat It",
+  "artistIds" : [ 20 ],
+  "albumId" : -1,
+  "genre" : "ROCK",
+  "time" : 204,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 11,
+    "year" : 1982,
+    "day" : 30
+  }
+}, {
+  "id" : 71,
+  "title" : "Heartless",
+  "artistIds" : [ 21 ],
+  "albumId" : -1,
+  "genre" : "POP",
+  "time" : 198,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 3,
     "year" : 2020,
-    "day" : 14
+    "day" : 20
+  }
+}, {
+  "id" : 72,
+  "title" : "Titi Me Pregonto",
+  "artistIds" : [ 22 ],
+  "albumId" : -1,
+  "genre" : "RAP",
+  "time" : 243,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 5,
+    "year" : 2022,
+    "day" : 6
+  }
+}, {
+  "id" : 73,
+  "title" : "Houdini",
+  "artistIds" : [ 23 ],
+  "albumId" : -1,
+  "genre" : "RAP",
+  "time" : 247,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 5,
+    "year" : 2024,
+    "day" : 31
+  }
+}, {
+  "id" : 74,
+  "title" : "Tourner les serviettes",
+  "artistIds" : [ 24 ],
+  "albumId" : -1,
+  "genre" : "POP",
+  "time" : 233,
+  "listeners" : 0,
+  "releaseDateMap" : {
+    "month" : 1,
+    "year" : 2001,
+    "day" : 1
   }
 } ]

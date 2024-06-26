@@ -11,6 +11,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
 
+
 public class User extends Account {
     private Map<String, Integer> playlistIds = new HashMap<>();
     private boolean premium;
@@ -264,6 +265,12 @@ public class User extends Account {
 
     public static void save() {
         Data.save(new ArrayList<>(User.getUserList()), "user.json");
+    }
+
+    public static void load() {
+        String resourcePath = "user.json";
+        Data.loadUser(resourcePath);
+        System.out.println(User.getUserList());
     }
 
     // listen methods

@@ -498,4 +498,12 @@ public class Playlist implements Listenable {
         Data.save(new ArrayList<>(playlists), "playlist.json");
     }
 
+    public static void load() {
+        String resourcePath = "playlist.json";
+        Data.loadPlaylist(resourcePath);
+        System.out.println(Playlist.getList());
+    }
+
+
+
 }

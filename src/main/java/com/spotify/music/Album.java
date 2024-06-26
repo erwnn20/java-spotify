@@ -3,6 +3,7 @@ package com.spotify.music;
 import com.spotify.data.Data;
 import com.spotify.user.Account;
 import com.spotify.user.Artist;
+import com.spotify.user.User;
 import com.spotify.util.Action;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -215,5 +216,13 @@ public class Album extends Playlist {
     public static void save() {
         Data.save(new ArrayList<>(Album.getAlbumList()), "album.json");
     }
+
+    public static void load() {
+        String resourcePath = "album.json";
+        Data.loadAlbum(resourcePath);
+        System.out.println(Album.getAlbumList());
+    }
+
+
 
 }

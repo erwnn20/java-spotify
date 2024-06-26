@@ -340,4 +340,13 @@ public class Artist extends Account implements Listenable {
         Data.save(new ArrayList<>(Artist.getArtistList()), "artist.json");
     }
 
+    public static void load() {
+        String resourcePath = "artist.json";
+        Data.loadArtist(resourcePath);
+        System.out.println(Artist.getArtistList());
+    }
+
+
+
+
 }

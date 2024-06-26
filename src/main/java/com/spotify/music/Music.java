@@ -4,6 +4,7 @@ import com.spotify.data.Data;
 import com.spotify.user.Account;
 import com.spotify.user.Admin;
 import com.spotify.user.Artist;
+import com.spotify.user.User;
 import com.spotify.util.Action;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -29,7 +30,7 @@ public class Music implements Listenable {
     public enum Genre {
         CLASSIC, POP, ROCK, HIP_HOP, RAP,
         HOUSE, TECHNO, FOLK, BLUES, COUNTRY,
-        JAZZ
+        JAZZ, TRAP
     }
 
     public Music() {
@@ -508,4 +509,12 @@ public class Music implements Listenable {
         Data.save(new ArrayList<>(Music.getList()), "music.json");
     }
 
+    public static void load() {
+        String resourcePath = "music.json";
+        Data.loadMusic(resourcePath);
+        System.out.println(Music.getList());
+    }
+
+
 }
+

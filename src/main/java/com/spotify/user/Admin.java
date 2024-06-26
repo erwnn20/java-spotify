@@ -126,4 +126,9 @@ public class Admin extends Account {
         Data.save(new ArrayList<>(Admin.getAdminList()), "admin.json");
     }
 
+    public static void load() {
+        String resourcePath = "admin.json";
+        Data.loadAdmin(resourcePath);
+        System.out.println(Admin.getAdminList());
+    }
 }
