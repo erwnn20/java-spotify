@@ -47,7 +47,7 @@ public class User extends Account {
         this.setPremium(false);
 
         Playlist musicLike = new Playlist("Likes", this, null, null);
-        musicLike.setAutorisation(Playlist.Autorisation.PRIVATE);
+        musicLike.setAuthorisation(Playlist.Authorisation.PRIVATE);
 
         User.list.add(this);
     }
@@ -198,7 +198,7 @@ public class User extends Account {
         try {
             executor.hasAccountRight(this);
 
-            if (!(playlist.owner().equals(this) || playlist.collaborators().contains(this) || playlist.getAutorisation().equals(Playlist.Autorisation.PUBLIC)))
+            if (!(playlist.owner().equals(this) || playlist.collaborators().contains(this) || playlist.getAuthorisation().equals(Playlist.Authorisation.PUBLIC)))
                 throw new AccountRightException("Playlist (" + playlist.getTitle() + " by " + playlist.owner() + ") can't be added to playlist List of " + this.getName());
         } catch (AccountRightException e) {
             System.out.println(e.getMessage());

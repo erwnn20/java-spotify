@@ -9,7 +9,6 @@ import com.spotify.user.Artist;
 import com.spotify.user.User;
 import com.spotify.util.Action;
 
-import java.time.LocalDate;
 import java.util.*;
 
 public class Main {

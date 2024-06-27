@@ -20,7 +20,7 @@ public class Playlist implements Listenable {
     private int id = 0;
     private String title;
     private List<Integer> playlistIds;
-    private Autorisation autorisation;
+    private Authorisation authorisation;
     private int ownerId;
     private List<Integer> collaboratorIds;
     private int size;
@@ -64,7 +64,7 @@ public class Playlist implements Listenable {
     /**
      * Enum representing the authorization level of the playlist.
      */
-    public enum Autorisation {
+    public enum Authorisation {
         PUBLIC, PRIVATE
     }
 
@@ -89,7 +89,7 @@ public class Playlist implements Listenable {
 
         this.setTitle(title);
         this.setPlaylist(musicList);
-        this.setAutorisation(Autorisation.PUBLIC);
+        this.setAuthorisation(Authorisation.PUBLIC);
         this.setOwner(owner);
         this.setCollaborators(collaborators);
     }
@@ -178,19 +178,19 @@ public class Playlist implements Listenable {
     /**
      * @return the authorization level of the playlist
      */
-    public Autorisation getAutorisation() {
-        return autorisation;
+    public Authorisation getAuthorisation() {
+        return authorisation;
     }
 
     /**
      * Sets the authorization level (public or private) of the playlist.
      * Updates the public playlist list accordingly.
      *
-     * @param autorisation the new {@link Autorisation} level of the playlist
+     * @param authorisation the new {@link Authorisation} level of the playlist
      */
-    public void setAutorisation(@NotNull Autorisation autorisation) {
-        this.autorisation = autorisation;
-        if (this.getAutorisation().equals(Autorisation.PUBLIC)) publicList.add(this);
+    public void setAuthorisation(@NotNull Playlist.Authorisation authorisation) {
+        this.authorisation = authorisation;
+        if (this.getAuthorisation().equals(Authorisation.PUBLIC)) publicList.add(this);
         else publicList.remove(this);
     }
 
@@ -343,7 +343,7 @@ public class Playlist implements Listenable {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Playlist playlist = (Playlist) o;
-        return getId() == playlist.getId() && getOwnerId() == playlist.getOwnerId() && getSize() == playlist.getSize() && getTime() == playlist.getTime() && Objects.equals(getTitle(), playlist.getTitle()) && Objects.equals(getPlaylistIds(), playlist.getPlaylistIds()) && getAutorisation() == playlist.getAutorisation() && Objects.equals(getCollaboratorIds(), playlist.getCollaboratorIds());
+        return getId() == playlist.getId() && getOwnerId() == playlist.getOwnerId() && getSize() == playlist.getSize() && getTime() == playlist.getTime() && Objects.equals(getTitle(), playlist.getTitle()) && Objects.equals(getPlaylistIds(), playlist.getPlaylistIds()) && getAuthorisation() == playlist.getAuthorisation() && Objects.equals(getCollaboratorIds(), playlist.getCollaboratorIds());
     }
 
     /**
@@ -355,7 +355,7 @@ public class Playlist implements Listenable {
      */
     @Override
     public int hashCode() {
-        return Objects.hash(getId(), getTitle(), getPlaylistIds(), getAutorisation(), getOwnerId(), getCollaboratorIds(), getSize(), getTime());
+        return Objects.hash(getId(), getTitle(), getPlaylistIds(), getAuthorisation(), getOwnerId(), getCollaboratorIds(), getSize(), getTime());
     }
 
     // format methods
@@ -405,7 +405,7 @@ public class Playlist implements Listenable {
      *     - Song 1 by Artist A, Artist B - 19 jun. 2024 (Album: Album Title)
      *     - Song 2 by Artist C, Artist D - 19 jun. 2024 (No album)
      *     ...
-     * Autorisation: PUBLIC
+     * Authorisation: PUBLIC
      * Owner: John Doe
      * Collaborators: Jane Smith, Mike Johnson
      * }</pre>
@@ -424,7 +424,7 @@ public class Playlist implements Listenable {
             for (Music music : this.playlist()) output.append("\t- ").append(music.toSelect()).append('\n');
         else output.append("\tNo music in the playlist\n");
 
-        output.append("Autorisation: ").append(this.getAutorisation() != null ? this.getAutorisation().name() : "No autorisation").append("\n");
+        output.append("Authorisation: ").append(this.getAuthorisation() != null ? this.getAuthorisation().name() : "No authorisation").append("\n");
         output.append("Owner: ").append(this.owner() != null ? this.owner().toString() : "No owner").append("\n");
         output.append("Collaborators: ");
         if (this.collaborators() != null && !this.collaborators().isEmpty()) {
@@ -470,7 +470,7 @@ public class Playlist implements Listenable {
     @Override
     public void listen(Account executor, boolean random) {
         try {
-            if (this.getAutorisation().equals(Autorisation.PRIVATE))
+            if (this.getAuthorisation().equals(Authorisation.PRIVATE))
                 executor.hasPlaylistRight(this);
         } catch (AccountRightException e) {
             System.out.println(e.getMessage());
@@ -528,7 +528,7 @@ public class Playlist implements Listenable {
         while (true) {
             action.setMessage(this.toStringFull() + "\nWhat do you want to change ?");
             action.setList(List.of("Title", "Add music", "Remove music", "Add a collaborator", "Remove a collaborator",
-                    (this.getAutorisation() == Autorisation.PUBLIC) ? "Make the playlist private" : "Make the playlist public", "Exit"));
+                    (this.getAuthorisation() == Authorisation.PUBLIC) ? "Make the playlist private" : "Make the playlist public", "Exit"));
             int index = action.select();
 
             switch (index) {
@@ -538,8 +538,8 @@ public class Playlist implements Listenable {
                 case 3 -> this.addCollaborator(executor);
                 case 4 -> this.removeCollaborator();
                 case 5 -> {
-                    this.switchAutorisation();
-                    System.out.println("Authorisation is now " + this.getAutorisation() + '\n');
+                    this.switchAuthorisation();
+                    System.out.println("Authorisation is now " + this.getAuthorisation() + '\n');
                 }
                 case 6 -> {
                     return;
@@ -697,12 +697,12 @@ public class Playlist implements Listenable {
     /**
      * Toggles the authorization status of the playlist between public and private.
      */
-    private void switchAutorisation() {
-        if (this.getAutorisation() == Autorisation.PRIVATE) {
-            this.setAutorisation(Autorisation.PUBLIC);
+    private void switchAuthorisation() {
+        if (this.getAuthorisation() == Authorisation.PRIVATE) {
+            this.setAuthorisation(Authorisation.PUBLIC);
             publicList.add(this);
         } else {
-            this.setAutorisation(Autorisation.PRIVATE);
+            this.setAuthorisation(Authorisation.PRIVATE);
             publicList.remove(this);
         }
     }
